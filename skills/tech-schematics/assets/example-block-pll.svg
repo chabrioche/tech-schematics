@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Phase-locked loop</title>
+  <desc id="ts-desc">A phase-locked loop: a phase detector, a loop filter and a voltage-controlled oscillator, with a divider by N in the feedback path. The output frequency is N times the reference frequency.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+    .ts-paper { fill: #ffffff; }
+    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-dot   { fill: #000000; }
+    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
+    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-text  { font-size: 14px; fill: #000000; }
+    .ts-small { font-size: 12px; fill: #000000; }
+    .ts-var   { font-style: italic; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L8,3 L0,6 Z"/>
+    </marker>
+    <!-- Junction of wires -->
+    <circle id="junction" class="ts-dot" r="3"/>
+  </defs>
+
+  <!-- GRID: every block and every corner of a line is on a multiple of 20.
+       The forward path goes from left to right, the feedback path comes back under it. -->
+  <rect class="ts-paper" width="720" height="300"/>
+
+  <!-- SIGNALS: each line ends with an arrow on the side of a block -->
+  <path class="ts-flow" d="M40,100 H140"/>                    <!-- reference to the detector -->
+  <path class="ts-flow" d="M240,100 H300"/>                   <!-- detector to the filter -->
+  <path class="ts-flow" d="M400,100 H460"/>                   <!-- filter to the oscillator -->
+  <path class="ts-flow" d="M560,100 H680"/>                   <!-- output -->
+  <path class="ts-flow" d="M620,100 V220 H400"/>              <!-- output to the divider -->
+  <path class="ts-flow" d="M300,220 H190 V130"/>              <!-- divider to the detector -->
+
+  <!-- BLOCKS: a rectangle of 100 by 60, and its name on one or two lines -->
+  <rect class="ts-part" x="140" y="70" width="100" height="60"/>
+  <text class="ts-text ts-mid" x="190" y="96">Phase</text>
+  <text class="ts-text ts-mid" x="190" y="114">detector</text>
+  <rect class="ts-part" x="300" y="70" width="100" height="60"/>
+  <text class="ts-text ts-mid" x="350" y="96">Loop</text>
+  <text class="ts-text ts-mid" x="350" y="114">filter</text>
+  <rect class="ts-part" x="460" y="70" width="100" height="60"/>
+  <text class="ts-text ts-mid" x="510" y="105">VCO</text>
+  <rect class="ts-part" x="300" y="190" width="100" height="60"/>
+  <text class="ts-text ts-mid" x="350" y="225">&#247; <tspan class="ts-var">N</tspan></text>
+
+  <!-- JUNCTIONS: a dot where a signal goes to two places -->
+  <use href="#junction" x="620" y="100"/>
+
+  <!-- LABELS: the name of a signal is above its line -->
+  <text class="ts-text ts-mid" x="86" y="90"><tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">ref</tspan></text>
+  <text class="ts-text ts-mid" x="654" y="90"><tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">out</tspan></text>
+  <text class="ts-text ts-mid" x="240" y="210"><tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">out</tspan><tspan dy="-3"> / <tspan class="ts-var">N</tspan></tspan></text>
+
+  <!-- EQUATION -->
+  <text class="ts-text" x="460" y="272"><tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">out</tspan><tspan dy="-3"> = <tspan class="ts-var">N</tspan> <tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">ref</tspan></tspan></text>
+</svg>

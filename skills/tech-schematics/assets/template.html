@@ -28,6 +28,7 @@
     .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
     .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
     .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
     .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
     .ts-text  { font-size: 14px; fill: #000000; }
     .ts-small { font-size: 12px; fill: #000000; }
@@ -99,6 +100,20 @@
     <circle id="terminal" class="ts-part" r="3.5"/>
     <!-- Direction of a current: the arrow points to the right, its tip is at (0,0) -->
     <path id="current" class="ts-dot" d="M0,0 L-10,-4 V4 Z"/>
+    <!-- Logic gate (IEC 60617-12): inputs at (0,20) and (0,60), output at (40,40).
+         Write its function inside, at (20,28): &amp; is AND, &#8805;1 is OR, =1 is XOR, 1 is a buffer. -->
+    <rect id="gate" class="ts-part" width="40" height="80"/>
+    <!-- Negation: place it on the pin that is inverted, after the wires.
+         For an input, mirror it: transform="translate(x y) scale(-1 1)". -->
+    <circle id="bubble" class="ts-part" cx="5" r="5"/>
+    <!-- D flip-flop: D at (0,20), clock at (0,60), Q at (60,20), inverted Q at (60,60) -->
+    <g id="dff">
+      <rect class="ts-part" width="60" height="80"/>
+      <path class="ts-thin" d="M0,53 L10,60 L0,67"/>
+      <text class="ts-small" x="7" y="24">D</text>
+      <text class="ts-small ts-end" x="53" y="24">Q</text>
+      <text class="ts-small ts-end" x="53" y="64"><tspan text-decoration="overline">Q</tspan></text>
+    </g>
     <!-- One value of a bus, one clock period wide (60). Place it with x and y:
          x is the time where the value starts, y is the high level of the row. -->
     <path id="value" class="ts-part" d="M0,10 L4,0 H56 L60,10 L56,20 H4 Z"/>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 190" width="740" height="190" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Control register of an SPI controller</title>
+  <desc id="ts-desc">A 16-bit register SPI_CTRL at offset 0x00, with the fields DIV, IE, LSBF, CPHA, CPOL and EN, their access and their reset values.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+    .ts-paper { fill: #ffffff; }
+    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-dot   { fill: #000000; }
+    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
+    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-text  { font-size: 14px; fill: #000000; }
+    .ts-small { font-size: 12px; fill: #000000; }
+    .ts-var   { font-style: italic; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Hatching: a value that does not matter -->
+    <pattern id="ts-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="ts-paper" width="6" height="6"/>
+      <path class="ts-thin" d="M0,0 V6"/>
+    </pattern>
+  </defs>
+
+  <!-- GRID: one bit is 40 wide. The most significant bit is on the left.
+       Bit b starts at x = 80 + (15 - b) * 40. A field of n bits is n * 40 wide. -->
+  <rect class="ts-paper" width="740" height="190"/>
+
+  <!-- NAME OF THE REGISTER, and its address -->
+  <text class="ts-text" x="80" y="40">SPI_CTRL</text>
+  <text class="ts-text ts-end" x="720" y="40">Offset 0x00</text>
+
+  <!-- NAMES OF THE ROWS: right-aligned at x=70 -->
+  <text class="ts-small ts-end" x="70" y="72">Bit</text>
+  <text class="ts-small ts-end" x="70" y="104">Field</text>
+  <text class="ts-small ts-end" x="70" y="140">Access</text>
+  <text class="ts-small ts-end" x="70" y="160">Reset</text>
+
+  <!-- BIT NUMBERS: one above each bit -->
+  <text class="ts-small ts-mid" x="100" y="72">15</text>
+  <text class="ts-small ts-mid" x="140" y="72">14</text>
+  <text class="ts-small ts-mid" x="180" y="72">13</text>
+  <text class="ts-small ts-mid" x="220" y="72">12</text>
+  <text class="ts-small ts-mid" x="260" y="72">11</text>
+  <text class="ts-small ts-mid" x="300" y="72">10</text>
+  <text class="ts-small ts-mid" x="340" y="72">9</text>
+  <text class="ts-small ts-mid" x="380" y="72">8</text>
+  <text class="ts-small ts-mid" x="420" y="72">7</text>
+  <text class="ts-small ts-mid" x="460" y="72">6</text>
+  <text class="ts-small ts-mid" x="500" y="72">5</text>
+  <text class="ts-small ts-mid" x="540" y="72">4</text>
+  <text class="ts-small ts-mid" x="580" y="72">3</text>
+  <text class="ts-small ts-mid" x="620" y="72">2</text>
+  <text class="ts-small ts-mid" x="660" y="72">1</text>
+  <text class="ts-small ts-mid" x="700" y="72">0</text>
+
+  <!-- FIELDS, from the left. For each one: its rectangle, its name, its access, its reset value.
+       A reserved field is hatched and has no name. -->
+  <rect class="ts-hatch" x="80" y="80" width="160" height="40"/>
+  <text class="ts-small ts-mid" x="160" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="160" y="160">0</text>
+  <rect class="ts-part" x="240" y="80" width="160" height="40"/>
+  <text class="ts-small ts-mid" x="320" y="104">DIV</text>
+  <text class="ts-small ts-mid" x="320" y="140">RW</text>
+  <text class="ts-small ts-mid" x="320" y="160">0x0</text>
+  <rect class="ts-part" x="400" y="80" width="40" height="40"/>
+  <text class="ts-small ts-mid" x="420" y="104">IE</text>
+  <text class="ts-small ts-mid" x="420" y="140">RW</text>
+  <text class="ts-small ts-mid" x="420" y="160">0</text>
+  <rect class="ts-part" x="440" y="80" width="40" height="40"/>
+  <text class="ts-small ts-mid" x="460" y="104">LSBF</text>
+  <text class="ts-small ts-mid" x="460" y="140">RW</text>
+  <text class="ts-small ts-mid" x="460" y="160">0</text>
+  <rect class="ts-part" x="480" y="80" width="40" height="40"/>
+  <text class="ts-small ts-mid" x="500" y="104">CPHA</text>
+  <text class="ts-small ts-mid" x="500" y="140">RW</text>
+  <text class="ts-small ts-mid" x="500" y="160">0</text>
+  <rect class="ts-part" x="520" y="80" width="40" height="40"/>
+  <text class="ts-small ts-mid" x="540" y="104">CPOL</text>
+  <text class="ts-small ts-mid" x="540" y="140">RW</text>
+  <text class="ts-small ts-mid" x="540" y="160">0</text>
+  <rect class="ts-hatch" x="560" y="80" width="120" height="40"/>
+  <text class="ts-small ts-mid" x="620" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="620" y="160">0</text>
+  <rect class="ts-part" x="680" y="80" width="40" height="40"/>
+  <text class="ts-small ts-mid" x="700" y="104">EN</text>
+  <text class="ts-small ts-mid" x="700" y="140">RW</text>
+  <text class="ts-small ts-mid" x="700" y="160">0</text>
+</svg>

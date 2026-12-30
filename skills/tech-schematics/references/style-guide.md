@@ -19,6 +19,7 @@ quantities in italics.
 .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
 .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
 .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+.ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
 .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
 .ts-text  { font-size: 14px; fill: #000000; }
 .ts-small { font-size: 12px; fill: #000000; }
@@ -38,10 +39,11 @@ quantities in italics.
 | `ts-part` | The body of a part, or a value of a bus: a white shape with a black outline. |
 | `ts-dot` | A filled shape: a junction, an arrow head. |
 | `ts-thin` | A thin line: an extension line, the bar of a fraction, an axis, a sign in a symbol. |
-| `ts-ref` | A dashed line from the one edge that a parameter is measured from. |
-| `ts-guide` | A dotted line on each active edge of a clock. |
+| `ts-ref` | A dashed line: the edge that a parameter is measured from, a lifeline, an asymptote. |
+| `ts-guide` | A dotted line: an active edge of a clock, a grid line of a plot. |
 | `ts-dim` | A dimension line, with an arrow head at each end. |
-| `ts-hatch` | A hatched shape: a value that does not matter. |
+| `ts-flow` | A line that ends with an arrow head: a signal between two blocks, a transition, a message, a step. |
+| `ts-hatch` | A hatched shape: a value that does not matter, a reserved field. |
 | `ts-text` | A label. |
 | `ts-small` | A smaller label: a value, a timing parameter, a value of a bus. |
 | `ts-var` | A quantity, in italics. On a `<tspan>`. |

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gain of a first-order low-pass filter</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+  figure { margin: 0 auto; max-width: 640px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: #000000; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 290" width="640" height="290" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Gain of a first-order low-pass filter</title>
+  <desc id="ts-desc">The gain in decibels against the frequency, from 10 Hz to 100 kHz. The gain is 0 dB at low frequency, -3 dB at the cut-off frequency of 1 kHz, then falls by 20 dB per decade.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+    .ts-paper { fill: #ffffff; }
+    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-dot   { fill: #000000; }
+    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
+    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-text  { font-size: 14px; fill: #000000; }
+    .ts-small { font-size: 12px; fill: #000000; }
+    .ts-var   { font-style: italic; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: the frame goes from x=100 to x=580 and from y=50 to y=230.
+       The frequency axis is logarithmic: one decade is 120. x = 100 + 120 * log10(f / 10 Hz).
+       The gain axis is linear: 1 dB is 3. y = 80 - 3 * gain. -->
+  <rect class="ts-paper" width="640" height="290"/>
+
+  <!-- GRID LINES: one dotted line for each value that has a number on an axis -->
+  <path class="ts-guide" d="M220,50 V230 M340,50 V230 M460,50 V230"/>
+  <path class="ts-guide" d="M100,80 H580 M100,140 H580 M100,200 H580"/>
+
+  <!-- ASYMPTOTES: dashed straight lines. They meet at the cut-off frequency. -->
+  <path class="ts-ref" d="M100,80 H340 L580,200"/>
+
+  <!-- CURVE: computed from the formula of the caption, one point every 10 on the x axis -->
+  <path class="ts-wire" d="M100,80.0 L110,80.0 L120,80.0 L130,80.0 L140,80.0 L150,80.0 L160,80.0 L170,80.0 L180,80.0 L190,80.0 L200,80.1 L210,80.1 L220,80.1 L230,80.2 L240,80.3 L250,80.4 L260,80.6 L270,80.9 L280,81.2 L290,81.8 L300,82.5 L310,83.6 L320,85.0 L330,86.8 L340,89.0 L350,91.8 L360,95.0 L370,98.6 L380,102.5 L390,106.8 L400,111.2 L410,115.9 L420,120.6 L430,125.4 L440,130.3 L450,135.2 L460,140.1 L470,145.1 L480,150.1 L490,155.0 L500,160.0 L510,165.0 L520,170.0 L530,175.0 L540,180.0 L550,185.0 L560,190.0 L570,195.0 L580,200.0"/>
+
+  <!-- FRAME: draw it after the curve -->
+  <rect class="ts-thin" x="100" y="50" width="480" height="180"/>
+
+  <!-- A POINT to show, with its text -->
+  <circle class="ts-dot" cx="340" cy="89" r="3"/>
+  <text class="ts-small ts-end" x="330" y="108">&#8722;3 dB at <tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">c</tspan></text>
+  <text class="ts-small" x="476" y="128">&#8722;20 dB/decade</text>
+
+  <!-- NUMBERS ON THE AXES -->
+  <text class="ts-small ts-mid" x="100" y="248">10</text>
+  <text class="ts-small ts-mid" x="220" y="248">100</text>
+  <text class="ts-small ts-mid" x="340" y="248">1 k</text>
+  <text class="ts-small ts-mid" x="460" y="248">10 k</text>
+  <text class="ts-small ts-mid" x="580" y="248">100 k</text>
+  <text class="ts-small ts-end" x="92" y="84">0</text>
+  <text class="ts-small ts-end" x="92" y="144">&#8722;20</text>
+  <text class="ts-small ts-end" x="92" y="204">&#8722;40</text>
+
+  <!-- NAMES OF THE AXES: the quantity in italics, its unit in brackets. Both are horizontal. -->
+  <text class="ts-text ts-mid" x="340" y="274"><tspan class="ts-var">f</tspan> (Hz)</text>
+  <text class="ts-text" x="100" y="38">|<tspan class="ts-var">H</tspan>| (dB)</text>
+</svg>
+  <figcaption><b>Fig. 1.</b> Gain of a first-order low-pass filter, |<i>H</i>| = 1 / &#8730;(1 + (<i>f</i> / <i>f</i><sub>c</sub>)<sup>2</sup>), with <i>f</i><sub>c</sub> = 1 kHz. The dashed lines are the asymptotes.</figcaption>
+</figure>
+</body>
+</html>

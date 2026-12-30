@@ -3,7 +3,8 @@
 Every symbol is a definition to copy into the `<defs>` of the schematic, then to place with `<use>`.
 `assets/template.svg` has all of them. `assets/symbols.svg` shows them.
 
-The circuit symbols follow IEC 60617: a resistor is a rectangle.
+The circuit symbols follow IEC 60617: a resistor is a rectangle, and a logic gate is a rectangle with its
+function inside.
 
 ## How to place a symbol
 
@@ -35,6 +36,9 @@ A symbol is drawn from its first pin, at (0,0), or from its centre. All its pins
 | `#junction` | Junction of wires | its centre |
 | `#terminal` | Input or output of the schematic | its centre |
 | `#current` | Direction of a current | its tip, it points to the right |
+| `#gate` | Logic gate, a rectangle of 40 by 80 | inputs (0,20) and (0,60), output (40,40), from its top left corner |
+| `#bubble` | Negation of a pin | the pin that it inverts |
+| `#dff` | D flip-flop | D (0,20), clock (0,60), Q (60,20), inverted Q (60,60) |
 | `#value` | One value of a bus, 60 wide | x is its start, y is the high level |
 | `#ts-arrow` | Arrow head, used by `ts-dim` | a marker, not placed with `<use>` |
 | `#ts-hatch` | Hatching, used by `ts-hatch` | a pattern, not placed with `<use>` |
@@ -147,6 +151,35 @@ A symbol is drawn from its first pin, at (0,0), or from its centre. All its pins
 ```svg
 <!-- Direction of a current: the arrow points to the right, its tip is at (0,0) -->
 <path id="current" class="ts-dot" d="M0,0 L-10,-4 V4 Z"/>
+```
+
+### gate
+
+```svg
+<!-- Logic gate (IEC 60617-12): inputs at (0,20) and (0,60), output at (40,40).
+     Write its function inside, at (20,28): &amp; is AND, &#8805;1 is OR, =1 is XOR, 1 is a buffer. -->
+<rect id="gate" class="ts-part" width="40" height="80"/>
+```
+
+### bubble
+
+```svg
+<!-- Negation: place it on the pin that is inverted, after the wires.
+     For an input, mirror it: transform="translate(x y) scale(-1 1)". -->
+<circle id="bubble" class="ts-part" cx="5" r="5"/>
+```
+
+### dff
+
+```svg
+<!-- D flip-flop: D at (0,20), clock at (0,60), Q at (60,20), inverted Q at (60,60) -->
+<g id="dff">
+  <rect class="ts-part" width="60" height="80"/>
+  <path class="ts-thin" d="M0,53 L10,60 L0,67"/>
+  <text class="ts-small" x="7" y="24">D</text>
+  <text class="ts-small ts-end" x="53" y="24">Q</text>
+  <text class="ts-small ts-end" x="53" y="64"><tspan text-decoration="overline">Q</tspan></text>
+</g>
 ```
 
 ### value
