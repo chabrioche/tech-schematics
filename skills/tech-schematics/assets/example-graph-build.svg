@@ -65,12 +65,12 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,250 H720"/>
-  <rect class="ts-part" x="128" y="267" width="30" height="16"/>
-  <text class="ts-text" x="166" y="280">source</text>
-  <rect class="ts-tool" x="238" y="267" width="30" height="16"/>
-  <text class="ts-text" x="276" y="280">built file</text>
-  <rect class="ts-main" x="377" y="267" width="30" height="16"/>
-  <text class="ts-text" x="415" y="280">result</text>
-  <path class="ts-flow" d="M486,275 H516"/>
-  <text class="ts-text" x="524" y="280">is needed by</text>
+  <rect class="ts-part" x="148" y="267" width="30" height="16"/>
+  <text class="ts-text" x="186" y="280">source</text>
+  <rect class="ts-tool" x="256" y="267" width="30" height="16"/>
+  <text class="ts-text" x="294" y="280">built file</text>
+  <rect class="ts-main" x="373" y="267" width="30" height="16"/>
+  <text class="ts-text" x="411" y="280">result</text>
+  <path class="ts-flow" d="M474,275 H504"/>
+  <text class="ts-text" x="512" y="280">is needed by</text>
 </svg>

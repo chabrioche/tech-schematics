@@ -67,8 +67,8 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,330 H620"/>
-  <rect class="ts-main" x="159" y="347" width="30" height="16"/>
-  <text class="ts-text" x="197" y="360">boards in a class of 10 mV</text>
-  <path class="ts-ref" d="M414,355 H444"/>
-  <text class="ts-text" x="452" y="360">mean</text>
+  <rect class="ts-main" x="166" y="347" width="30" height="16"/>
+  <text class="ts-text" x="204" y="360">boards in a class of 10 mV</text>
+  <path class="ts-ref" d="M401,355 H431"/>
+  <text class="ts-text" x="439" y="360">mean</text>
 </svg>

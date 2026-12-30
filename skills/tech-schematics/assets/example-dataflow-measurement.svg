@@ -67,10 +67,10 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,270 H740"/>
-  <rect class="ts-tool" x="189" y="287" width="30" height="16"/>
-  <text class="ts-text" x="227" y="300">outside the system</text>
-  <rect class="ts-main" x="386" y="287" width="30" height="16"/>
-  <text class="ts-text" x="424" y="300">process</text>
-  <path class="ts-flow" d="M503,295 H533"/>
-  <text class="ts-text" x="541" y="300">data</text>
+  <rect class="ts-tool" x="198" y="287" width="30" height="16"/>
+  <text class="ts-text" x="236" y="300">outside the system</text>
+  <rect class="ts-main" x="382" y="287" width="30" height="16"/>
+  <text class="ts-text" x="420" y="300">process</text>
+  <path class="ts-flow" d="M497,295 H527"/>
+  <text class="ts-text" x="535" y="300">data</text>
 </svg>

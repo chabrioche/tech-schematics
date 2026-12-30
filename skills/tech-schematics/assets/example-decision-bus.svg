@@ -67,8 +67,8 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,290 H700"/>
-  <rect class="ts-main" x="257" y="307" width="30" height="16"/>
-  <text class="ts-text" x="295" y="320">question</text>
-  <rect class="ts-tool" x="381" y="307" width="30" height="16"/>
-  <text class="ts-text" x="419" y="320">result</text>
+  <rect class="ts-main" x="264" y="307" width="30" height="16"/>
+  <text class="ts-text" x="302" y="320">question</text>
+  <rect class="ts-tool" x="383" y="307" width="30" height="16"/>
+  <text class="ts-text" x="421" y="320">result</text>
 </svg>

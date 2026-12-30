@@ -58,10 +58,10 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,300 H680"/>
-  <rect class="ts-part" x="170" y="317" width="30" height="16"/>
-  <text class="ts-text" x="208" y="330">your code</text>
-  <rect class="ts-main" x="302" y="317" width="30" height="16"/>
-  <text class="ts-text" x="340" y="330">libraries</text>
-  <rect class="ts-tool" x="433" y="317" width="30" height="16"/>
-  <text class="ts-text" x="471" y="330">hardware</text>
+  <rect class="ts-part" x="179" y="317" width="30" height="16"/>
+  <text class="ts-text" x="217" y="330">your code</text>
+  <rect class="ts-main" x="307" y="317" width="30" height="16"/>
+  <text class="ts-text" x="345" y="330">libraries</text>
+  <rect class="ts-tool" x="424" y="317" width="30" height="16"/>
+  <text class="ts-text" x="462" y="330">hardware</text>
 </svg>

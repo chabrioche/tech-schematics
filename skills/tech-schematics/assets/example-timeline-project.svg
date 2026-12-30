@@ -65,6 +65,6 @@
   <path class="ts-light" d="M20,170 H740"/>
   <circle class="ts-main" cx="299" cy="195" r="7"/>
   <text class="ts-text" x="322" y="200">now</text>
-  <circle class="ts-part" cx="387" cy="195" r="7"/>
-  <text class="ts-text" x="410" y="200">milestone</text>
+  <circle class="ts-part" cx="391" cy="195" r="7"/>
+  <text class="ts-text" x="414" y="200">milestone</text>
 </svg>
