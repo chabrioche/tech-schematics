@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 880 300" width="880" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">States of the window controller</title>
+  <desc id="ts-desc">Four states in a ring: WAIT, OPEN, HOLD and CLOSE. The window opens when the temperature is above 28 degrees Celsius and closes when it is under 24. The limit switches top and bottom end each move.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the centre of each state is on a multiple of 20. A state is a circle of radius 40.
+       Leave at least 120 between two states, for the arrow and its condition. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="879" height="299"/>
+
+  <!-- TRANSITIONS: each one starts and ends on a circle. Draw them before the states. -->
+  <path class="ts-flow" d="M50,120 H100"/>                                   <!-- reset to WAIT -->
+  <path class="ts-flow" d="M180,120 H300"/>                                  <!-- WAIT to OPEN -->
+  <path class="ts-flow" d="M380,120 H500"/>                                  <!-- OPEN to HOLD -->
+  <path class="ts-flow" d="M580,120 H700"/>                                  <!-- HOLD to CLOSE -->
+  <path class="ts-flow" d="M740,160 C740,240 140,240 140,160"/>              <!-- CLOSE to WAIT -->
+
+  <!-- RESET: a dot, and an arrow to the first state -->
+  <circle class="ts-dot" cx="46" cy="120" r="4"/>
+
+  <!-- STATES: a circle, its name, and its outputs under the name -->
+  <circle class="ts-part" cx="140" cy="120" r="40"/>
+  <text class="ts-name ts-mid" x="140" y="118">WAIT</text>
+  <text class="ts-small ts-mid" x="140" y="136">motor off</text>
+  <circle class="ts-main" cx="340" cy="120" r="40"/>
+  <text class="ts-name ts-mid" x="340" y="118">OPEN</text>
+  <text class="ts-small ts-mid" x="340" y="136">motor up</text>
+  <circle class="ts-part" cx="540" cy="120" r="40"/>
+  <text class="ts-name ts-mid" x="540" y="118">HOLD</text>
+  <text class="ts-small ts-mid" x="540" y="136">motor off</text>
+  <circle class="ts-main" cx="740" cy="120" r="40"/>
+  <text class="ts-name ts-mid" x="740" y="118">CLOSE</text>
+  <text class="ts-small ts-mid" x="740" y="136">motor down</text>
+
+  <!-- CONDITIONS: one beside each arrow, and never on it.
+       An arrow without a condition is always taken. -->
+  <text class="ts-small ts-mid" x="74" y="110">reset</text>
+  <text class="ts-small ts-mid" x="240" y="110"><tspan class="ts-var">T</tspan> &gt; 28 &#176;C</text>
+  <text class="ts-small ts-mid" x="440" y="110">top = 1</text>
+  <text class="ts-small ts-mid" x="640" y="110"><tspan class="ts-var">T</tspan> &lt; 24 &#176;C</text>
+  <text class="ts-small ts-mid" x="440" y="210">bottom = 1</text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,250 H860"/>
+  <circle class="ts-part" cx="305" cy="275" r="7"/>
+  <text class="ts-text" x="328" y="280">the motor is off</text>
+  <circle class="ts-main" cx="463" cy="275" r="7"/>
+  <text class="ts-text" x="486" y="280">the motor runs</text>
+</svg>

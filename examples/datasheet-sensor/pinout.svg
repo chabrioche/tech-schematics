@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 600 300" width="600" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Pins of the TH-12 temperature sensor</title>
+  <desc id="ts-desc">The eight pins of the TH-12 temperature sensor in an SOIC-8 package, seen from the top: CS, SCLK, MOSI, GND on the left, VDD, NC, INT, MISO on the right.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one pin every 40. The pins are numbered as on the package:
+       down the left side, then up the right side. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="599" height="299"/>
+
+  <!-- PACKAGE: a rectangle, a notch at the top and a dot beside pin 1 -->
+  <rect class="ts-part" x="220" y="60" width="160" height="200"/>
+  <path class="ts-part" d="M290,60 a10,10 0 0 0 20,0"/>
+  <circle class="ts-dot" cx="232" cy="76" r="3"/>
+  <text class="ts-name ts-mid" x="300" y="174">SOIC-8</text>
+  <text class="ts-small ts-mid" x="300" y="192">top view</text>
+
+  <!-- PINS: for each one, its line, its number above the line, its name inside the package,
+       and its function outside. A bar above a name says that the pin is active low. -->
+  <path class="ts-wire" d="M180,100 H220"/>
+  <text class="ts-small ts-mid" x="200" y="94">1</text>
+  <text class="ts-text" x="230" y="105"><tspan text-decoration="overline">CS</tspan></text>
+  <text class="ts-small ts-end" x="170" y="104">Chip select</text>
+  <path class="ts-wire" d="M180,140 H220"/>
+  <text class="ts-small ts-mid" x="200" y="134">2</text>
+  <text class="ts-text" x="230" y="145">SCLK</text>
+  <text class="ts-small ts-end" x="170" y="144">Serial clock</text>
+  <path class="ts-wire" d="M180,180 H220"/>
+  <text class="ts-small ts-mid" x="200" y="174">3</text>
+  <text class="ts-text" x="230" y="185">MOSI</text>
+  <text class="ts-small ts-end" x="170" y="184">Data input</text>
+  <path class="ts-wire" d="M180,220 H220"/>
+  <text class="ts-small ts-mid" x="200" y="214">4</text>
+  <text class="ts-text" x="230" y="225">GND</text>
+  <text class="ts-small ts-end" x="170" y="224">Ground</text>
+  <path class="ts-wire" d="M380,100 H420"/>
+  <text class="ts-small ts-mid" x="400" y="94">8</text>
+  <text class="ts-text ts-end" x="370" y="105">VDD</text>
+  <text class="ts-small" x="430" y="104">Supply</text>
+  <path class="ts-wire" d="M380,140 H420"/>
+  <text class="ts-small ts-mid" x="400" y="134">7</text>
+  <text class="ts-text ts-end" x="370" y="145">NC</text>
+  <text class="ts-small" x="430" y="144">Not connected</text>
+  <path class="ts-wire" d="M380,180 H420"/>
+  <text class="ts-small ts-mid" x="400" y="174">6</text>
+  <text class="ts-text ts-end" x="370" y="185"><tspan text-decoration="overline">INT</tspan></text>
+  <text class="ts-small" x="430" y="184">Alert interrupt</text>
+  <path class="ts-wire" d="M380,220 H420"/>
+  <text class="ts-small ts-mid" x="400" y="214">5</text>
+  <text class="ts-text ts-end" x="370" y="225">MISO</text>
+  <text class="ts-small" x="430" y="224">Data output</text>
+</svg>

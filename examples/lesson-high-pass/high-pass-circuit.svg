@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 340" width="640" height="340" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">RC high-pass filter</title>
+  <desc id="ts-desc">A source, a capacitor C of 100 nF in series and a resistor R of 10 kilohms to ground. The output is across the resistor. The cut-off frequency is 1 over 2 pi R C, about 159 Hz.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- SYMBOLS (IEC 60617): each one is drawn from its first pin, at (0,0), or from its centre.
+       Place one with <use href="#name" x="..." y="..."/>.
+       Turn one with transform="translate(x y) rotate(90)". -->
+  <defs>
+    <!-- Resistor: pins at (0,0) and (80,0) -->
+    <g id="resistor">
+      <path class="ts-wire" d="M0,0 H20 M60,0 H80"/>
+      <rect class="ts-part" x="20" y="-8" width="40" height="16"/>
+    </g>
+    <!-- Capacitor: pins at (0,0) and (40,0) -->
+    <g id="capacitor">
+      <path class="ts-wire" d="M0,0 H17 M23,0 H40 M17,-12 V12 M23,-12 V12"/>
+    </g>
+    <!-- Voltage source, alternating: the centre is at (0,0), the pins are at (0,-20) and (0,20) -->
+    <g id="source-ac">
+      <circle class="ts-part" r="20"/>
+      <path class="ts-thin" d="M-10,0 q5,-12 10,0 t10,0"/>
+    </g>
+    <!-- Ground: pin at (0,0) -->
+    <g id="ground">
+      <path class="ts-wire" d="M0,0 V10 M-12,10 H12 M-7,15 H7 M-2,20 H2"/>
+    </g>
+    <!-- Junction of wires -->
+    <circle id="junction" class="ts-dot" r="3"/>
+    <!-- Terminal: an input or an output of the schematic -->
+    <circle id="terminal" class="ts-part" r="3.5"/>
+  </defs>
+
+  <!-- GRID: every pin and every corner of a wire is on a multiple of 20. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="639" height="339"/>
+
+  <!-- WIRES: horizontal and vertical only -->
+  <path class="ts-wire" d="M100,160 V100 H220"/>              <!-- source to the capacitor -->
+  <path class="ts-wire" d="M100,200 V240"/>                   <!-- source to ground -->
+  <path class="ts-wire" d="M260,100 H460"/>                   <!-- capacitor to the output -->
+  <path class="ts-wire" d="M360,100 V140"/>                   <!-- output node to the resistor -->
+  <path class="ts-wire" d="M360,220 V240"/>                   <!-- resistor to ground -->
+
+  <!-- PARTS -->
+  <use href="#source-ac" x="100" y="180"/>
+  <use href="#ground" x="100" y="240"/>
+  <use href="#capacitor" x="220" y="100"/>
+  <use href="#resistor" transform="translate(360 140) rotate(90)"/>
+  <use href="#ground" x="360" y="240"/>
+
+  <!-- JUNCTIONS, TERMINALS AND CURRENTS: draw them after the wires -->
+  <use href="#junction" x="360" y="100"/>
+  <use href="#terminal" x="460" y="100"/>
+
+  <!-- LABELS: horizontal, and never on a line.
+       A quantity is in italics, its index is upright and lower: v<sub>in</sub>. A unit is upright. -->
+  <text class="ts-text" x="130" y="184"><tspan class="ts-var">v</tspan><tspan class="ts-sub" dy="3">in</tspan></text>
+  <text class="ts-small ts-mid" x="86" y="158">+</text>
+  <text class="ts-text ts-mid" x="460" y="84"><tspan class="ts-var">v</tspan><tspan class="ts-sub" dy="3">out</tspan></text>
+  <text class="ts-text ts-mid" x="240" y="132"><tspan class="ts-var">C</tspan></text>
+  <text class="ts-small ts-mid" x="240" y="150">100 nF</text>
+  <text class="ts-text" x="378" y="178"><tspan class="ts-var">R</tspan></text>
+  <text class="ts-small" x="378" y="196">10 k&#937;</text>
+
+  <!-- EQUATION: a fraction is two texts and one thin line -->
+  <text class="ts-text" x="420" y="266"><tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">c</tspan></text>
+  <text class="ts-text" x="442" y="266">=</text>
+  <text class="ts-text ts-mid" x="484" y="257">1</text>
+  <path class="ts-thin" d="M460,262 H508"/>
+  <text class="ts-text ts-mid" x="484" y="277">2&#960;<tspan class="ts-var">RC</tspan></text>
+  <text class="ts-text" x="516" y="266">&#8776; 159 Hz</text>
+</svg>

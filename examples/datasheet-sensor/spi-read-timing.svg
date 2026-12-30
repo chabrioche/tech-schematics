@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 820 460" width="820" height="460" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">One byte on the SPI bus of the TH-12, in mode 0</title>
+  <desc id="ts-desc">SCLK, CS, MOSI and MISO for one byte in SPI mode 0, most significant bit first. The data change on the falling edge of SCLK and are sampled on its rising edge. Five timing parameters: tc, tCSS, tsu, th, tv.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+    <!-- Hatching: a value that does not matter -->
+    <pattern id="ts-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path class="ts-thin" d="M0,0 V6"/>
+    </pattern>
+    <!-- One value of a bus, one clock period wide (60). Place it with x and y:
+         x is the time where the value starts, y is the high level of the row. -->
+    <path id="value" class="ts-part" d="M0,10 L4,0 H56 L60,10 L56,20 H4 Z"/>
+  </defs>
+
+  <!-- GRID: time goes left to right, from x=160. One clock period is 60.
+       A row is 80 high. In a row, the high level is 20 above the low level.
+       An edge of a signal takes 8: it goes from 4 before its time to 4 after it.
+       An edge of the clock takes no time.
+       SPI mode 0: the clock rises at 220 + 60 k and falls at 250 + 60 k. The data change on the falling edge
+       and are sampled on the rising edge. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="819" height="459"/>
+
+  <!-- REFERENCE LINE: a thin dashed line at an edge that a parameter is measured from, here the rising
+       edge that samples D4. Draw it before the rows. -->
+  <path class="ts-ref" d="M400,90 V238"/>
+
+  <!-- SIGNAL NAMES: right-aligned at x=140 -->
+  <text class="ts-text ts-end" x="140" y="95">SCLK</text>
+  <text class="ts-text ts-end" x="140" y="175"><tspan text-decoration="overline">CS</tspan></text>
+  <text class="ts-text ts-end" x="140" y="255">MOSI</text>
+  <text class="ts-text ts-end" x="140" y="335">MISO</text>
+
+  <!-- ROW 1, a clock. High is 80, low is 100. The clock is ideal: its edges are vertical. -->
+  <path class="ts-wire" d="M160,100 H220 V80 H250 V100 H280 V80 H310 V100 H340 V80 H370 V100 H400 V80 H430 V100 H460 V80 H490 V100 H520 V80 H550 V100 H580 V80 H610 V100 H640 V80 H670 V100 H780"/>
+
+  <!-- ROW 2, a signal of one bit. High is 160, low is 180. -->
+  <path class="ts-wire" d="M160,160 L186,160 L194,180 L726,180 L734,160 L780,160"/>
+
+  <!-- ROW 3, a bus that the controller drives. High is 240. The first bit starts when CS falls,
+       and each next one starts on a falling edge of the clock. -->
+  <path class="ts-hatch" d="M160,240 H186 L190,250 L186,260 H160"/>
+  <use href="#value" x="190" y="240"/><text class="ts-small ts-mid" x="220" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">7</tspan></text>
+  <use href="#value" x="250" y="240"/><text class="ts-small ts-mid" x="280" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">6</tspan></text>
+  <use href="#value" x="310" y="240"/><text class="ts-small ts-mid" x="340" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">5</tspan></text>
+  <use href="#value" x="370" y="240"/><text class="ts-small ts-mid" x="400" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">4</tspan></text>
+  <use href="#value" x="430" y="240"/><text class="ts-small ts-mid" x="460" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">3</tspan></text>
+  <use href="#value" x="490" y="240"/><text class="ts-small ts-mid" x="520" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">2</tspan></text>
+  <use href="#value" x="550" y="240"/><text class="ts-small ts-mid" x="580" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">1</tspan></text>
+  <use href="#value" x="610" y="240"/><text class="ts-small ts-mid" x="640" y="254"><tspan class="ts-var">D</tspan><tspan class="ts-sub" dy="2">0</tspan></text>
+  <path class="ts-hatch" d="M780,240 H674 L670,250 L674,260 H780"/>
+
+  <!-- ROW 4, a bus that the sensor drives: it changes 15 after the falling edge. High is 320.
+       A line at mid level is a line that nobody drives (high impedance). -->
+  <path class="ts-wire" d="M160,330 H205"/>
+  <use href="#value" x="205" y="320"/><text class="ts-small ts-mid" x="235" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">7</tspan></text>
+  <use href="#value" x="265" y="320"/><text class="ts-small ts-mid" x="295" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">6</tspan></text>
+  <use href="#value" x="325" y="320"/><text class="ts-small ts-mid" x="355" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">5</tspan></text>
+  <use href="#value" x="385" y="320"/><text class="ts-small ts-mid" x="415" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">4</tspan></text>
+  <use href="#value" x="445" y="320"/><text class="ts-small ts-mid" x="475" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">3</tspan></text>
+  <use href="#value" x="505" y="320"/><text class="ts-small ts-mid" x="535" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">2</tspan></text>
+  <use href="#value" x="565" y="320"/><text class="ts-small ts-mid" x="595" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">1</tspan></text>
+  <path class="ts-part" d="M625,330 L629,320 H741 L745,330 L741,340 H629 Z"/><text class="ts-small ts-mid" x="685" y="334"><tspan class="ts-var">Q</tspan><tspan class="ts-sub" dy="2">0</tspan></text>
+  <path class="ts-wire" d="M745,330 H780"/>
+  <text class="ts-small ts-mid" x="180" y="322">Hi-Z</text>
+
+  <!-- GUIDES: a dotted line on each falling edge of the clock, the edge where the data change,
+       through all the rows. It shows which changes follow the edge, and how late.
+       Draw them after the rows, and keep every text clear of them. -->
+  <path class="ts-guide" d="M250,90 V346 M310,90 V346 M370,90 V346 M430,90 V346 M490,90 V346 M550,90 V346 M610,90 V346 M670,90 V346"/>
+
+  <!-- TIMING PARAMETERS: for each one, two thin extension lines, one dimension line
+       with two arrow heads, and a name. If the space is under 30, put the name beside it.
+       If it is under 20, draw the two arrows from the outside, as for tv. -->
+  <path class="ts-thin" d="M280,56 V76 M340,56 V76"/>
+  <path class="ts-dim" d="M280,60 H340"/>
+  <text class="ts-small ts-mid" x="310" y="52"><tspan class="ts-var">t</tspan><tspan class="ts-sub" dy="3">c</tspan></text>
+
+  <path class="ts-thin" d="M190,126 V156 M220,104 V134"/>
+  <path class="ts-dim" d="M190,130 H220"/>
+  <text class="ts-small ts-end" x="184" y="134"><tspan class="ts-var">t</tspan><tspan class="ts-sub" dy="3">CSS</tspan></text>
+
+  <path class="ts-thin" d="M370,206 V236 M430,206 V236"/>
+  <path class="ts-dim" d="M370,210 H400"/>
+  <path class="ts-dim" d="M400,210 H430"/>
+  <text class="ts-small ts-mid" x="385" y="202"><tspan class="ts-var">t</tspan><tspan class="ts-sub" dy="3">su</tspan></text>
+  <text class="ts-small ts-mid" x="415" y="202"><tspan class="ts-var">t</tspan><tspan class="ts-sub" dy="3">h</tspan></text>
+
+  <path class="ts-thin" d="M565,286 V316"/>
+  <path class="ts-thin" d="M532,290 H550" marker-end="url(#ts-arrow)"/>
+  <path class="ts-thin" d="M583,290 H565" marker-end="url(#ts-arrow)"/>
+  <text class="ts-small" x="587" y="294"><tspan class="ts-var">t</tspan><tspan class="ts-sub" dy="3">v</tspan></text>
+
+  <!-- TIME AXIS -->
+  <path class="ts-thin" d="M160,380 H790" marker-end="url(#ts-arrow)"/>
+  <text class="ts-text" x="798" y="384"><tspan class="ts-var">t</tspan></text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,410 H800"/>
+  <rect class="ts-hatch" x="210" y="427" width="30" height="16"/>
+  <text class="ts-text" x="248" y="440">value that does not matter</text>
+  <path class="ts-guide" d="M439,435 H469"/>
+  <text class="ts-text" x="477" y="440">falling edge of SCLK</text>
+</svg>

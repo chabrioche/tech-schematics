@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 440" width="640" height="440" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Bode plot of the RC high-pass filter</title>
+  <desc id="ts-desc">The gain and the phase of a first-order high-pass filter with a cut-off frequency of 159 Hz, from 1 Hz to 10 kHz. The gain rises by 20 dB per decade, is 3 dB under 0 at the cut-off frequency, then stays at 0 dB. The phase goes from 90 degrees to 0, and is 45 degrees at the cut-off frequency.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: two frames with the same frequency axis, from x=100 to x=580. The axis is logarithmic:
+       one decade is 120. x = 100 + 120 * log10(f / 1 Hz). The cut-off frequency, 159 Hz, is at x=364.2.
+       Gain frame, y=40 to y=160: 1 dB is 2. y = 60 - 2 * gain.
+       Phase frame, y=200 to y=320: 1 degree is 1. y = 310 - phase. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="639" height="439"/>
+
+  <!-- GRID LINES: one light line for each value that has a number on an axis -->
+  <path class="ts-light" d="M220,40 V160 M340,40 V160 M460,40 V160 M100,60 H580 M100,100 H580 M100,140 H580"/>
+  <path class="ts-light" d="M220,200 V320 M340,200 V320 M460,200 V320 M100,220 H580 M100,265 H580 M100,310 H580"/>
+
+  <!-- THE FREQUENCY THAT MATTERS: one dotted line through both frames -->
+  <path class="ts-guide" d="M364.2,40 V320"/>
+
+  <!-- CURVES: computed from the formulas, four points for each octave. Asymptotes are dashed. -->
+  <path class="ts-ref" d="M100,148.1 L364.2,60 H580"/>
+  <path class="ts-wire" d="M100,148.1 L110,144.7 L120,141.4 L130,138.1 L140,134.7 L150,131.4 L160,128.1 L170,124.7 L180,121.4 L190,118.1 L200,114.8 L210,111.4 L220,108.1 L230,104.8 L240,101.5 L250,98.2 L260,94.9 L270,91.6 L280,88.4 L290,85.2 L300,82.1 L310,79.1 L320,76.2 L330,73.5 L340,71 L350,68.7 L360,66.8 L370,65.1 L380,63.8 L390,62.7 L400,62 L410,61.4 L420,61 L430,60.7 L440,60.5 L450,60.3 L460,60.2 L470,60.1 L480,60.1 L490,60.1 L500,60 L510,60 L520,60 L530,60 L540,60 L550,60 L560,60 L570,60 L580,60"/>
+  <path class="ts-wire" d="M100,220.4 L110,220.4 L120,220.5 L130,220.6 L140,220.8 L150,220.9 L160,221.1 L170,221.4 L180,221.7 L190,222 L200,222.5 L210,223 L220,223.6 L230,224.4 L240,225.3 L250,226.4 L260,227.7 L270,229.3 L280,231.2 L290,233.5 L300,236.3 L310,239.5 L320,243.2 L330,247.4 L340,252.1 L350,257.3 L360,262.7 L370,268.2 L380,273.5 L390,278.6 L400,283.3 L410,287.4 L420,291.1 L430,294.2 L440,296.9 L450,299.1 L460,301 L470,302.5 L480,303.8 L490,304.9 L500,305.8 L510,306.5 L520,307.1 L530,307.6 L540,308 L550,308.4 L560,308.7 L570,308.9 L580,309.1"/>
+
+  <!-- FRAMES: draw them after the curves -->
+  <rect class="ts-thin" x="100" y="40" width="480" height="120"/>
+  <rect class="ts-thin" x="100" y="200" width="480" height="120"/>
+
+  <!-- POINTS to show, with their text -->
+  <circle class="ts-dot" cx="364.2" cy="66" r="3"/>
+  <text class="ts-small" x="374" y="84">&#8722;3 dB</text>
+  <circle class="ts-dot" cx="364.2" cy="265" r="3"/>
+  <text class="ts-small" x="374" y="258">45&#176;</text>
+  <text class="ts-small" x="236" y="124">+20 dB/decade</text>
+
+  <!-- NUMBERS ON THE AXES -->
+  <text class="ts-small ts-end" x="92" y="64">0</text>
+  <text class="ts-small ts-end" x="92" y="104">&#8722;20</text>
+  <text class="ts-small ts-end" x="92" y="144">&#8722;40</text>
+  <text class="ts-small ts-end" x="92" y="224">90</text>
+  <text class="ts-small ts-end" x="92" y="269">45</text>
+  <text class="ts-small ts-end" x="92" y="314">0</text>
+  <text class="ts-small ts-mid" x="100" y="338">1</text>
+  <text class="ts-small ts-mid" x="220" y="338">10</text>
+  <text class="ts-small ts-mid" x="340" y="338">100</text>
+  <text class="ts-small ts-mid" x="460" y="338">1 k</text>
+  <text class="ts-small ts-mid" x="580" y="338">10 k</text>
+
+  <!-- NAMES OF THE AXES: the quantity in italics, its unit in brackets -->
+  <text class="ts-text" x="100" y="30">|<tspan class="ts-var">H</tspan>| (dB)</text>
+  <text class="ts-text" x="100" y="190">arg <tspan class="ts-var">H</tspan> (degrees)</text>
+  <text class="ts-text ts-mid" x="340" y="364"><tspan class="ts-var">f</tspan> (Hz)</text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,390 H620"/>
+  <path class="ts-wire" d="M110,415 H140"/>
+  <text class="ts-text" x="148" y="420">exact curve</text>
+  <path class="ts-ref" d="M248,415 H278"/>
+  <text class="ts-text" x="286" y="420">asymptotes</text>
+  <path class="ts-guide" d="M385,415 H415"/>
+  <text class="ts-text" x="423" y="420">cut-off frequency</text>
+</svg>
