@@ -53,15 +53,18 @@ schematic has its own look. The same agent adapts a good example well.
   </tr>
 </table>
 
-### A circuit
+### The schematics
 
-<p><img alt="A non-inverting amplifier with its source, its feedback divider and the equation of its gain" src="skills/tech-schematics/assets/example-circuit-op-amp.svg" width="640"></p>
+Each type has a complete example. Click one to open it.
 
-### A timing diagram
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="skills/tech-schematics/assets/example-circuit-op-amp.svg"><img alt="A non-inverting amplifier with its source, its feedback divider and the equation of its gain" src="skills/tech-schematics/assets/example-circuit-op-amp.svg" width="100%"></a><br><b>Circuit</b><br><sub>Parts, wires and the equation</sub></td>
+    <td align="center" width="50%"><a href="skills/tech-schematics/assets/example-timing-spi.svg"><img alt="One byte on an SPI bus in mode 1, with five timing parameters" src="skills/tech-schematics/assets/example-timing-spi.svg" width="100%"></a><br><b>Timing diagram</b><br><sub>Signals on a clock, with their parameters</sub></td>
+  </tr>
+</table>
 
-<p><img alt="One byte on an SPI bus in mode 1, with five timing parameters" src="skills/tech-schematics/assets/example-timing-spi.svg" width="820"></p>
-
-More types will come: register maps, logic, state machines, block diagrams.
+More types will come: register maps, logic, state machines, block diagrams. Each new type adds a cell to this table.
 
 ```mermaid
 flowchart LR
