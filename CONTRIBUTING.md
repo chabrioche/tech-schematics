@@ -40,7 +40,8 @@ plugin.json                    # The plugin, in the Agent Plugins format: Codex,
 .claude-plugin/                # The plugin and its marketplace for Claude Code
 .agents/plugins/               # The marketplace for Codex
 gemini-extension.json          # The extension for Gemini CLI
-package.json, hooks/           # The plugin for OpenCode
+package.json, hooks/           # The plugin for OpenCode, and the hook of Claude Code that gives the rule
+FIGURES.md                     # The rule that tells an agent when to use the skill, given to each session
 docs/install.md                # How to install the skill in each agent
 docs/images/                   # The images of the README
 tests/test_assets.py           # The checks of the files of the skill

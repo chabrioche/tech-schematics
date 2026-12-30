@@ -2,9 +2,23 @@
 
 The skill is the folder [`skills/tech-schematics`](../skills/tech-schematics). It follows the
 [Agent Skills](https://agentskills.io) format, and the repository is also a plugin for the agents that have plugins.
-A plugin adds the skill and nothing else: no command, no server, no hook on your tools.
+A plugin adds the skill, and one short rule that tells your agent when to use it. It adds no command, no server and no
+hook on your tools.
 
 Choose one way. After the install, start a new session and ask for a schematic.
+
+## When your agent uses the skill
+
+You do not need to name the skill. Your agent reads its description, and loads it when you ask for a diagram, and
+when it writes a document that a figure makes clearer.
+
+A small model can forget a skill that you did not ask for. So the plugins for Claude Code, Gemini CLI and OpenCode 1
+also give [one short rule](../FIGURES.md) to each session. With another agent, copy this rule into the `AGENTS.md`
+file of your project, or the file that your agent reads at the start of a session:
+
+```sh
+curl -sL https://raw.githubusercontent.com/chabrioche/tech-schematics/main/FIGURES.md >> AGENTS.md
+```
 
 ## Any agent
 

@@ -62,6 +62,23 @@ class Manifests(unittest.TestCase):
         # A bin/ folder stops the install on claude.ai, and the skill needs no command.
         self.assertFalse((ROOT / "bin").exists())
 
+    def test_the_rule_reaches_each_session(self):
+        """FIGURES.md tells the agent when to use the skill. Each plugin that can gives it to the session."""
+        rule = (ROOT / "FIGURES.md").read_text(encoding="utf-8")
+        self.assertIn(f"`{NAME}`", rule)
+        self.assertLessEqual(len(rule), 700, "the rule is in every session: keep it short")
+        self.assertEqual(load("gemini-extension.json")["contextFileName"], "FIGURES.md")
+        hooks = load("hooks/hooks.json")["hooks"]
+        self.assertEqual(set(hooks), {"SessionStart"})
+        commands = [h["command"] for entry in hooks["SessionStart"] for h in entry["hooks"]]
+        self.assertEqual(commands, ['cat "${CLAUDE_PLUGIN_ROOT}/FIGURES.md"'])
+        self.assertIn("FIGURES.md", (ROOT / "docs/install.md").read_text(encoding="utf-8"))
+
+    def test_the_description_says_when_to_use_the_skill(self):
+        header = SKILL.read_text(encoding="utf-8").split("---")[1]
+        for words in ("Use it every time", "Use it also when the user does not ask", "instead of Mermaid"):
+            self.assertIn(words, header)
+
     def test_the_documents_install_this_plugin(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs/install.md").read_text(encoding="utf-8")
         for line in (
@@ -116,6 +133,7 @@ class OpenCode(unittest.TestCase):
             console.log(JSON.stringify(config))
         """)
         self.assertEqual(config["skills"]["paths"], ["/mine", str(ROOT / "skills")])
+        self.assertEqual(config["instructions"], [str(ROOT / "FIGURES.md")])
 
 
 if __name__ == "__main__":
