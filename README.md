@@ -4,28 +4,6 @@
 
 </div>
 
-**Give your agent a good example, and it draws a schematic that you can publish.**
-
-`tech-schematics` is a skill for coding agents. It holds 26 diagrams that are ready to adapt, from a circuit
-to a class diagram, in the style of a figure in a scientific article. Your agent copies the closest one, changes it to show your
-design, and gives you an HTML file and an SVG file.
-
-## Why
-
-An agent that draws from an empty file places every line itself. Wires miss their pins, labels overlap, and each
-schematic has its own look. The same agent adapts a good example well.
-
-- **An example, not a blank page.** Each type of schematic has a complete example, written to be changed.
-- **One style.** Thin dark lines, white boxes, two pale tints that have a meaning, a key, numbered steps: every
-  schematic looks like a figure of the same paper. A dark version is one block of style away.
-- **Nothing to install.** No tool, no script, no network. A schematic is one text file that opens in a browser.
-- **Rules that keep it true.** Each type has its conventions and its check list: where the signal goes, which
-  edge changes the data, what the agent must not invent.
-
-> [!NOTE]
-> The agent draws what you describe. It does not simulate the circuit or check the timing: check the values and
-> the parameters against your design.
-
 ## What it draws
 
 <table>
