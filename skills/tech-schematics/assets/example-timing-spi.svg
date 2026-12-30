@@ -1,22 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 820 420" width="820" height="420" role="img" aria-labelledby="ts-title ts-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 820 460" width="820" height="460" role="img" aria-labelledby="ts-title ts-desc">
   <title id="ts-title">SPI transfer, mode 1</title>
   <desc id="ts-desc">One byte on an SPI bus with CPOL = 0 and CPHA = 1, most significant bit first, with the timing parameters tc, tCSS, tsu, th and tv.</desc>
   <style>
     /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
-    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
-    .ts-paper { fill: #ffffff; }
-    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-dot   { fill: #000000; }
-    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
-    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
-    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-text  { font-size: 14px; fill: #000000; }
-    .ts-small { font-size: 12px; fill: #000000; }
-    .ts-var   { font-style: italic; }
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
     .ts-sub   { font-size: 70%; font-style: normal; }
     .ts-mid   { text-anchor: middle; }
     .ts-end   { text-anchor: end; }
@@ -24,12 +29,11 @@
 
   <defs>
     <!-- Arrow head of a dimension line or of an axis -->
-    <marker id="ts-arrow" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-      <path class="ts-dot" d="M0,0 L8,3 L0,6 Z"/>
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
     </marker>
     <!-- Hatching: a value that does not matter -->
     <pattern id="ts-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect class="ts-paper" width="6" height="6"/>
       <path class="ts-thin" d="M0,0 V6"/>
     </pattern>
     <!-- One value of a bus, one clock period wide (60). Place it with x and y:
@@ -41,7 +45,7 @@
        A row is 80 high. In a row, the high level is 20 above the low level.
        An edge of a signal takes 8: it goes from 4 before its time to 4 after it.
        An edge of the clock takes no time. -->
-  <rect class="ts-paper" width="820" height="420"/>
+  <rect class="ts-paper" x="0.5" y="0.5" width="819" height="459"/>
 
   <!-- REFERENCE LINE: a thin dashed line at an edge that a parameter is measured from.
        Draw it before the rows, so that a bus value hides the line behind its text. -->
@@ -116,4 +120,11 @@
   <!-- TIME AXIS -->
   <path class="ts-thin" d="M160,380 H790" marker-end="url(#ts-arrow)"/>
   <text class="ts-text" x="798" y="384"><tspan class="ts-var">t</tspan></text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,410 H800"/>
+  <rect class="ts-hatch" x="194" y="427" width="30" height="16"/>
+  <text class="ts-text" x="232" y="440">value that does not matter</text>
+  <path class="ts-guide" d="M449,435 H479"/>
+  <text class="ts-text" x="487" y="440">rising edge of SCLK</text>
 </svg>

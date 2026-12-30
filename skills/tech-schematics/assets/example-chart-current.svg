@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 270" width="640" height="270" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Supply current in each mode</title>
+  <desc id="ts-desc">A bar chart of the supply current in milliamperes: 24 in run mode, 9 in idle mode, 3 in sleep mode, 1 in standby mode.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: the bars stand on the axis at y=220. 1 mA is 6: a bar of value v is 6 * v high.
+       One bar every 120, 60 wide, from x=160. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="639" height="269"/>
+
+  <!-- GRID LINES: one light line for each number on the axis -->
+  <path class="ts-light" d="M100,160 H580 M100,100 H580 M100,40 H580"/>
+
+  <!-- BARS: the value above, the name under the axis -->
+  <rect class="ts-main" x="130" y="76" width="60" height="144"/>
+  <text class="ts-small ts-mid" x="160" y="70">24</text>
+  <text class="ts-text ts-mid" x="160" y="240">Run</text>
+  <rect class="ts-main" x="250" y="166" width="60" height="54"/>
+  <text class="ts-small ts-mid" x="280" y="160">9</text>
+  <text class="ts-text ts-mid" x="280" y="240">Idle</text>
+  <rect class="ts-main" x="370" y="202" width="60" height="18"/>
+  <text class="ts-small ts-mid" x="400" y="196">3</text>
+  <text class="ts-text ts-mid" x="400" y="240">Sleep</text>
+  <rect class="ts-main" x="490" y="214" width="60" height="6"/>
+  <text class="ts-small ts-mid" x="520" y="208">1</text>
+  <text class="ts-text ts-mid" x="520" y="240">Standby</text>
+
+  <!-- AXES: draw them after the bars -->
+  <path class="ts-thin" d="M100,40 V220 H580"/>
+
+  <!-- NUMBERS, and the name of the axis with its unit -->
+  <text class="ts-small ts-end" x="92" y="224">0</text>
+  <text class="ts-small ts-end" x="92" y="164">10</text>
+  <text class="ts-small ts-end" x="92" y="104">20</text>
+  <text class="ts-small ts-end" x="92" y="44">30</text>
+  <text class="ts-text" x="100" y="26">Supply current (mA)</text>
+</svg>

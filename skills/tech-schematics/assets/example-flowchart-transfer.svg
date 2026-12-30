@@ -1,22 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 440 440" width="440" height="440" role="img" aria-labelledby="ts-title ts-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 440 490" width="440" height="490" role="img" aria-labelledby="ts-title ts-desc">
   <title id="ts-title">Transfer of one byte</title>
   <desc id="ts-desc">A flowchart: write the byte to TXDATA, wait until BUSY is 0, read RXDATA.</desc>
   <style>
     /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
-    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
-    .ts-paper { fill: #ffffff; }
-    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-dot   { fill: #000000; }
-    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
-    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
-    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-text  { font-size: 14px; fill: #000000; }
-    .ts-small { font-size: 12px; fill: #000000; }
-    .ts-var   { font-style: italic; }
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
     .ts-sub   { font-size: 70%; font-style: normal; }
     .ts-mid   { text-anchor: middle; }
     .ts-end   { text-anchor: end; }
@@ -24,13 +29,13 @@
 
   <defs>
     <!-- Arrow head of a dimension line or of an axis -->
-    <marker id="ts-arrow" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-      <path class="ts-dot" d="M0,0 L8,3 L0,6 Z"/>
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
     </marker>
   </defs>
 
   <!-- GRID: the main path goes down, on x=180. One step every 80. Every corner is on a multiple of 20. -->
-  <rect class="ts-paper" width="440" height="440"/>
+  <rect class="ts-paper" x="0.5" y="0.5" width="439" height="489"/>
 
   <!-- ARROWS: each one ends on the side of a shape, or on another arrow for a loop -->
   <path class="ts-flow" d="M180,60 V100"/>
@@ -40,9 +45,9 @@
   <path class="ts-flow" d="M260,220 H340 V160 H180"/>         <!-- the loop: wait -->
 
   <!-- START AND END: a rounded rectangle -->
-  <rect class="ts-part" x="120" y="20" width="120" height="40" rx="20"/>
+  <rect class="ts-tool" x="120" y="20" width="120" height="40" rx="20"/>
   <text class="ts-text ts-mid" x="180" y="45">Start</text>
-  <rect class="ts-part" x="120" y="380" width="120" height="40" rx="20"/>
+  <rect class="ts-tool" x="120" y="380" width="120" height="40" rx="20"/>
   <text class="ts-text ts-mid" x="180" y="405">End</text>
 
   <!-- ACTIONS: a rectangle -->
@@ -52,10 +57,19 @@
   <text class="ts-text ts-mid" x="180" y="325">Read RXDATA</text>
 
   <!-- DECISION: a diamond, 160 wide and 80 high, with a question -->
-  <path class="ts-part" d="M180,180 L260,220 L180,260 L100,220 Z"/>
+  <path class="ts-main" d="M180,180 L260,220 L180,260 L100,220 Z"/>
   <text class="ts-text ts-mid" x="180" y="225">BUSY = 0 ?</text>
 
   <!-- ANSWERS: one beside each arrow that leaves a decision -->
   <text class="ts-small" x="268" y="212">no</text>
   <text class="ts-small" x="188" y="282">yes</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,440 H420"/>
+  <rect class="ts-tool" x="48" y="457" width="30" height="16"/>
+  <text class="ts-text" x="86" y="470">start, end</text>
+  <rect class="ts-part" x="186" y="457" width="30" height="16"/>
+  <text class="ts-text" x="224" y="470">action</text>
+  <rect class="ts-main" x="296" y="457" width="30" height="16"/>
+  <text class="ts-text" x="334" y="470">decision</text>
 </svg>

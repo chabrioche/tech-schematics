@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestones of a hardware project</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 760px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #101a33; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 760 220" width="760" height="220" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Milestones of a hardware project</title>
+  <desc id="ts-desc">A timeline with four milestones: specification in January, prototype in March, validation in June, production in September. The project is at the prototype.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: time goes from left to right on one axis, at y=110. One milestone every 180, from x=110.
+       If the dates are far from regular, place each one at its true date and say the scale. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="759" height="219"/>
+
+  <!-- AXIS: a line with an arrow. Draw it first. -->
+  <path class="ts-flow" d="M40,110 H730"/>
+
+  <!-- MILESTONES: a circle on the axis, its name and a few words above, its date under the axis.
+       The tinted circle is where the project is now. -->
+  <circle class="ts-part" cx="110" cy="110" r="7"/>
+  <text class="ts-name ts-mid" x="110" y="68">Specification</text>
+  <text class="ts-small ts-mid" x="110" y="86">frozen</text>
+  <text class="ts-text ts-mid" x="110" y="140">January</text>
+  <circle class="ts-main" cx="290" cy="110" r="7"/>
+  <text class="ts-name ts-mid" x="290" y="68">Prototype</text>
+  <text class="ts-small ts-mid" x="290" y="86">first boards</text>
+  <text class="ts-text ts-mid" x="290" y="140">March</text>
+  <circle class="ts-part" cx="470" cy="110" r="7"/>
+  <text class="ts-name ts-mid" x="470" y="68">Validation</text>
+  <text class="ts-small ts-mid" x="470" y="86">tests and fixes</text>
+  <text class="ts-text ts-mid" x="470" y="140">June</text>
+  <circle class="ts-part" cx="650" cy="110" r="7"/>
+  <text class="ts-name ts-mid" x="650" y="68">Production</text>
+  <text class="ts-small ts-mid" x="650" y="86">first batch</text>
+  <text class="ts-text ts-mid" x="650" y="140">September</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,170 H740"/>
+  <circle class="ts-main" cx="299" cy="195" r="7"/>
+  <text class="ts-text" x="322" y="200">now</text>
+  <circle class="ts-part" cx="387" cy="195" r="7"/>
+  <text class="ts-text" x="410" y="200">milestone</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Milestones of a hardware project, on one year.</figcaption>
+</figure>
+</body>
+</html>

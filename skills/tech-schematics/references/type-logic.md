@@ -28,6 +28,7 @@ For a gate with more than two inputs, draw a taller rectangle of class `ts-part`
 - **Every pin and every corner of a wire is on a multiple of 20.** Wires are horizontal or vertical.
 - **Wires that touch have a `junction` dot. Wires that cross without a dot do not touch.** Move a gate to avoid a
   crossing when you can. Some functions need a few.
+- **Gates are white.** A logic schematic has no tint and no key.
 - **A wire never goes along the side of a gate,** and never behind one.
 
 ## Rules that keep the schematic true

@@ -6,33 +6,38 @@
 <title>Control register of an SPI controller</title>
 <style>
   /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
-  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
   figure { margin: 0 auto; max-width: 740px; }
   svg    { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: #000000; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #101a33; text-align: center; }
 </style>
 </head>
 <body>
 <figure>
-<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 190" width="740" height="190" role="img" aria-labelledby="ts-title ts-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 230" width="740" height="230" role="img" aria-labelledby="ts-title ts-desc">
   <title id="ts-title">Control register of an SPI controller</title>
   <desc id="ts-desc">A 16-bit register SPI_CTRL at offset 0x00, with the fields DIV, IE, LSBF, CPHA, CPOL and EN, their access and their reset values.</desc>
   <style>
     /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
-    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
-    .ts-paper { fill: #ffffff; }
-    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-dot   { fill: #000000; }
-    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
-    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
-    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-text  { font-size: 14px; fill: #000000; }
-    .ts-small { font-size: 12px; fill: #000000; }
-    .ts-var   { font-style: italic; }
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
     .ts-sub   { font-size: 70%; font-style: normal; }
     .ts-mid   { text-anchor: middle; }
     .ts-end   { text-anchor: end; }
@@ -41,17 +46,16 @@
   <defs>
     <!-- Hatching: a value that does not matter -->
     <pattern id="ts-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect class="ts-paper" width="6" height="6"/>
       <path class="ts-thin" d="M0,0 V6"/>
     </pattern>
   </defs>
 
   <!-- GRID: one bit is 40 wide. The most significant bit is on the left.
        Bit b starts at x = 80 + (15 - b) * 40. A field of n bits is n * 40 wide. -->
-  <rect class="ts-paper" width="740" height="190"/>
+  <rect class="ts-paper" x="0.5" y="0.5" width="739" height="229"/>
 
   <!-- NAME OF THE REGISTER, and its address -->
-  <text class="ts-text" x="80" y="40">SPI_CTRL</text>
+  <text class="ts-name" x="80" y="40">SPI_CTRL</text>
   <text class="ts-text ts-end" x="720" y="40">Offset 0x00</text>
 
   <!-- NAMES OF THE ROWS: right-aligned at x=70 -->
@@ -110,8 +114,13 @@
   <text class="ts-small ts-mid" x="700" y="104">EN</text>
   <text class="ts-small ts-mid" x="700" y="140">RW</text>
   <text class="ts-small ts-mid" x="700" y="160">0</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,180 H720"/>
+  <rect class="ts-hatch" x="322" y="197" width="30" height="16"/>
+  <text class="ts-text" x="360" y="210">reserved</text>
 </svg>
-  <figcaption><b>Fig. 1.</b> Control register SPI_CTRL of an SPI controller, 16 bits. Hatched fields are reserved: write 0, ignore on read.</figcaption>
+  <figcaption><b>Figure 1.</b> Control register SPI_CTRL of an SPI controller, 16 bits. Hatched fields are reserved: write 0, ignore on read.</figcaption>
 </figure>
 </body>
 </html>

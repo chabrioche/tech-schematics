@@ -22,7 +22,8 @@ into rows of 16 or 32 bits.
 | The bit numbers | One above each bit, centred. |
 | The access | Under the field: RW, RO, WO, W1C. A dash for a reserved field. |
 | The reset value | Under the access. One digit for one bit, hexadecimal for more. |
-| The name and the address | Above, the name on the left, the offset on the right. |
+| The name and the address | Above, the name on the left in bold (`ts-name`), the offset on the right. |
+| The key | One sample of the hatching, with "reserved". |
 
 ## Rules that keep the map true
 
@@ -39,6 +40,7 @@ into rows of 16 or 32 bits.
 2. The names of the rows.
 3. The bit numbers.
 4. The fields, from the left, each with its access and its reset value.
+5. The key, if a field is reserved.
 
 ## Anti-patterns
 

@@ -3,20 +3,25 @@
   <desc id="ts-desc">The eight pins of a serial flash memory in an SOIC-8 package, seen from the top: CS, DO, WP, GND on the left, VCC, HOLD, CLK, DI on the right.</desc>
   <style>
     /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
-    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
-    .ts-paper { fill: #ffffff; }
-    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-dot   { fill: #000000; }
-    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
-    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
-    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-text  { font-size: 14px; fill: #000000; }
-    .ts-small { font-size: 12px; fill: #000000; }
-    .ts-var   { font-style: italic; }
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
     .ts-sub   { font-size: 70%; font-style: normal; }
     .ts-mid   { text-anchor: middle; }
     .ts-end   { text-anchor: end; }
@@ -24,13 +29,13 @@
 
   <!-- GRID: one pin every 40. The pins are numbered as on the package:
        down the left side, then up the right side. -->
-  <rect class="ts-paper" width="560" height="300"/>
+  <rect class="ts-paper" x="0.5" y="0.5" width="559" height="299"/>
 
   <!-- PACKAGE: a rectangle, a notch at the top and a dot beside pin 1 -->
   <rect class="ts-part" x="200" y="60" width="160" height="200"/>
   <path class="ts-part" d="M270,60 a10,10 0 0 0 20,0"/>
   <circle class="ts-dot" cx="212" cy="76" r="3"/>
-  <text class="ts-small ts-mid" x="280" y="176">SOIC-8</text>
+  <text class="ts-name ts-mid" x="280" y="174">SOIC-8</text>
   <text class="ts-small ts-mid" x="280" y="192">top view</text>
 
   <!-- PINS: for each one, its line, its number above the line, its name inside the package,

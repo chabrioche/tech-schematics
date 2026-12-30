@@ -14,9 +14,10 @@ sequence diagram. More than about 12 shapes: cut the procedure.
 
 | Thing | How |
 | --- | --- |
-| The start, the end | A rectangle of 120 by 40 with `rx="20"`. |
+| The start, the end | A rectangle of 120 by 40 with `rx="20"`, of class `ts-tool`. |
 | An action | A rectangle of 200 by 40, with a verb first: "Read RXDATA". |
-| A decision | A diamond, 160 wide and 80 high, with a short question that has two answers. |
+| A decision | A diamond of class `ts-main`, 160 wide and 80 high, with a short question that has two answers. |
+| The key | Three samples: start and end, action, decision. |
 | An arrow | A line of class `ts-flow`, from the side of a shape to the side of the next one. |
 | A loop | An arrow that ends on another arrow, between two shapes. |
 | An answer | "yes" or "no" in `ts-small`, beside each arrow that leaves a decision. |
@@ -37,6 +38,7 @@ sequence diagram. More than about 12 shapes: cut the procedure.
 3. Actions.
 4. Decisions.
 5. Answers.
+6. The key.
 
 ## Anti-patterns
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 190" width="720" height="190" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Data model of a measurement system</title>
+  <desc id="ts-desc">Three tables: device, sensor and reading. One device has many sensors, and one sensor has many readings.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: a table is 190 wide. Its name is in a band of 30, then one line of 22 for each column:
+       the name of the column, its type, and PK (primary key) or FK (foreign key). -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="189"/>
+
+  <!-- RELATIONS: a line from the key of a table to the column that refers to it,
+       with 1 at the side of the key and N at the other side. Draw them first. -->
+  <path class="ts-wire" d="M210,74 H235 V96 H265"/>
+  <path class="ts-wire" d="M455,74 H480 V96 H510"/>
+  <text class="ts-small ts-mid" x="222" y="68">1</text>
+  <text class="ts-small ts-mid" x="252" y="90">N</text>
+  <text class="ts-small ts-mid" x="467" y="68">1</text>
+  <text class="ts-small ts-mid" x="497" y="90">N</text>
+
+  <!-- TABLES -->
+  <rect class="ts-part" x="20" y="30" width="190" height="104"/>
+  <rect class="ts-tool" x="20" y="30" width="190" height="30"/>
+  <text class="ts-name ts-mid" x="115" y="51">device</text>
+  <text class="ts-small" x="30" y="78">id</text><text class="ts-small" x="116" y="78">integer</text><text class="ts-small ts-end" x="200" y="78">PK</text>
+  <text class="ts-small" x="30" y="100">name</text><text class="ts-small" x="116" y="100">text</text><text class="ts-small ts-end" x="200" y="100"></text>
+  <text class="ts-small" x="30" y="122">model</text><text class="ts-small" x="116" y="122">text</text><text class="ts-small ts-end" x="200" y="122"></text>
+  <rect class="ts-part" x="265" y="30" width="190" height="104"/>
+  <rect class="ts-tool" x="265" y="30" width="190" height="30"/>
+  <text class="ts-name ts-mid" x="360" y="51">sensor</text>
+  <text class="ts-small" x="275" y="78">id</text><text class="ts-small" x="361" y="78">integer</text><text class="ts-small ts-end" x="445" y="78">PK</text>
+  <text class="ts-small" x="275" y="100">device_id</text><text class="ts-small" x="361" y="100">integer</text><text class="ts-small ts-end" x="445" y="100">FK</text>
+  <text class="ts-small" x="275" y="122">kind</text><text class="ts-small" x="361" y="122">text</text><text class="ts-small ts-end" x="445" y="122"></text>
+  <rect class="ts-part" x="510" y="30" width="190" height="126"/>
+  <rect class="ts-tool" x="510" y="30" width="190" height="30"/>
+  <text class="ts-name ts-mid" x="605" y="51">reading</text>
+  <text class="ts-small" x="520" y="78">id</text><text class="ts-small" x="606" y="78">integer</text><text class="ts-small ts-end" x="690" y="78">PK</text>
+  <text class="ts-small" x="520" y="100">sensor_id</text><text class="ts-small" x="606" y="100">integer</text><text class="ts-small ts-end" x="690" y="100">FK</text>
+  <text class="ts-small" x="520" y="122">time</text><text class="ts-small" x="606" y="122">timestamp</text><text class="ts-small ts-end" x="690" y="122"></text>
+  <text class="ts-small" x="520" y="144">value</text><text class="ts-small" x="606" y="144">real</text><text class="ts-small ts-end" x="690" y="144"></text>
+</svg>

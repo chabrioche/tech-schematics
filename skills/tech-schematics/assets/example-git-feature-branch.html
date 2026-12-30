@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A feature branch and its merge</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 720px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #101a33; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 260" width="720" height="260" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">A feature branch and its merge</title>
+  <desc id="ts-desc">A history of commits. The branch feature/dma starts from the second commit of main, has two commits, and is merged into main. The next commit of main has the tag v1.1.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one branch for each row, 70 apart. main is at y=80. Time goes from left to right:
+       one commit every 100 or more. A commit is a circle of radius 8. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="259"/>
+
+  <!-- BRANCHES: one line for each branch, and a curve where a branch starts or is merged. Draw them first. -->
+  <path class="ts-wire" d="M100,80 H660"/>
+  <path class="ts-wire" d="M200,80 C250,80 250,150 300,150 H420 C470,150 470,80 520,80"/>
+
+  <!-- COMMITS: the tint says the branch -->
+  <circle class="ts-part" cx="100" cy="80" r="8"/>
+  <circle class="ts-part" cx="200" cy="80" r="8"/>
+  <circle class="ts-part" cx="520" cy="80" r="8"/>
+  <circle class="ts-part" cx="620" cy="80" r="8"/>
+  <circle class="ts-main" cx="300" cy="150" r="8"/>
+  <circle class="ts-main" cx="420" cy="150" r="8"/>
+
+  <!-- NAMES OF THE BRANCHES: in bold, at the left of main, and under the first commit of another branch -->
+  <text class="ts-name ts-end" x="80" y="86">main</text>
+  <text class="ts-name" x="290" y="196">feature/dma</text>
+
+  <!-- MESSAGES: a few words above each commit of main, and under each commit of another branch -->
+  <text class="ts-small ts-mid" x="100" y="60">Start</text>
+  <text class="ts-small ts-mid" x="200" y="60">Add the driver</text>
+  <text class="ts-small ts-mid" x="520" y="60">Merge</text>
+  <text class="ts-small ts-mid" x="300" y="176">Add DMA</text>
+  <text class="ts-small ts-mid" x="420" y="176">Fix a timeout</text>
+
+  <!-- TAG: a small box above its commit -->
+  <rect class="ts-tool" x="596" y="34" width="48" height="22"/>
+  <text class="ts-small ts-mid" x="620" y="49">v1.1</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,210 H700"/>
+  <circle class="ts-part" cx="155" cy="235" r="7"/>
+  <text class="ts-text" x="178" y="240">commit of main</text>
+  <circle class="ts-main" cx="323" cy="235" r="7"/>
+  <text class="ts-text" x="346" y="240">commit of the branch</text>
+  <rect class="ts-tool" x="520" y="227" width="30" height="16"/>
+  <text class="ts-text" x="558" y="240">tag</text>
+</svg>
+  <figcaption><b>Figure 1.</b> A feature branch and its merge into the main branch.</figcaption>
+</figure>
+</body>
+</html>

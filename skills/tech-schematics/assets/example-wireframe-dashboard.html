@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page of a test dashboard</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 680px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #101a33; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 680 400" width="680" height="400" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Page of a test dashboard</title>
+  <desc id="ts-desc">A wireframe of a web page: a header with the name of the product and a button, a menu on the left, two numbers at the top of the content, and a chart under them.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: the page goes from (40,30) to (640,370). Every side is on a multiple of 10.
+       A wireframe shows where things are, not how they look: no colour of the product, no real picture. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="679" height="399"/>
+
+  <!-- PAGE: its frame, then its zones. A tinted zone is a zone of navigation. -->
+  <rect class="ts-part" x="40" y="30" width="600" height="340"/>
+  <rect class="ts-tool" x="40" y="30" width="600" height="50"/>
+  <rect class="ts-tool" x="40" y="80" width="150" height="290"/>
+
+  <!-- HEADER: the name of the product, and a button (a rectangle with round corners) -->
+  <text class="ts-name" x="60" y="61">Test bench</text>
+  <rect class="ts-main" x="530" y="42" width="90" height="26" rx="13"/>
+  <text class="ts-small ts-mid" x="575" y="59">Run again</text>
+
+  <!-- MENU: one line of text for each entry. The current entry is in bold. -->
+  <text class="ts-name" x="60" y="116">Results</text>
+  <text class="ts-text" x="60" y="146">History</text>
+  <text class="ts-text" x="60" y="176">Boards</text>
+  <text class="ts-text" x="60" y="206">Settings</text>
+
+  <!-- CONTENT: cards with a real example of text, and a crossed rectangle for a chart or a picture -->
+  <rect class="ts-part" x="210" y="100" width="200" height="70"/>
+  <text class="ts-small" x="224" y="122">Tests passed</text>
+  <text class="ts-name" x="224" y="152">128 of 131</text>
+  <rect class="ts-part" x="420" y="100" width="200" height="70"/>
+  <text class="ts-small" x="434" y="122">Duration</text>
+  <text class="ts-name" x="434" y="152">4 min 12 s</text>
+  <rect class="ts-part" x="210" y="180" width="410" height="170"/>
+  <path class="ts-light" d="M210,180 L620,350 M620,180 L210,350"/>
+  <text class="ts-small ts-mid" x="415" y="200">Chart: tests passed for each run</text>
+
+  <!-- NUMBERS: one for each zone that the text explains -->
+  <circle class="ts-tag" cx="40" cy="30" r="9"/><text class="ts-small ts-mid" x="40" y="34">1</text>
+  <circle class="ts-tag" cx="40" cy="80" r="9"/><text class="ts-small ts-mid" x="40" y="84">2</text>
+  <circle class="ts-tag" cx="210" cy="100" r="9"/><text class="ts-small ts-mid" x="210" y="104">3</text>
+  <circle class="ts-tag" cx="210" cy="180" r="9"/><text class="ts-small ts-mid" x="210" y="184">4</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Wireframe of a test dashboard. (1) Header. (2) Menu. (3) Numbers of the last run. (4) Chart.</figcaption>
+</figure>
+</body>
+</html>

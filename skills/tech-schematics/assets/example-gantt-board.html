@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule of a board</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 760px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #101a33; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Schedule of a board</title>
+  <desc id="ts-desc">A schedule on eight weeks: specification in weeks 1 and 2, schematic in weeks 2 to 4, layout in weeks 4 to 6, firmware in weeks 3 to 7, tests in weeks 6 to 8, and the release at the end of week 8.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one week is 65 wide, from x=180. One task every 34, from y=70. A bar is 20 high.
+       A task that starts in week a and ends in week b goes from 180 + 65 * (a - 1), and is 65 * (b - a + 1) wide. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="759" height="339"/>
+
+  <!-- TIME: the name of each week, and a light line between two weeks -->
+  <text class="ts-small ts-mid" x="212" y="52">W1</text>
+  <text class="ts-small ts-mid" x="277" y="52">W2</text>
+  <text class="ts-small ts-mid" x="342" y="52">W3</text>
+  <text class="ts-small ts-mid" x="407" y="52">W4</text>
+  <text class="ts-small ts-mid" x="472" y="52">W5</text>
+  <text class="ts-small ts-mid" x="537" y="52">W6</text>
+  <text class="ts-small ts-mid" x="602" y="52">W7</text>
+  <text class="ts-small ts-mid" x="667" y="52">W8</text>
+  <path class="ts-light" d="M180,60 V270 M245,60 V270 M310,60 V270 M375,60 V270 M440,60 V270 M505,60 V270 M570,60 V270 M635,60 V270 M700,60 V270"/>
+
+  <!-- TASKS, from the first to start. The name ends at x=166. The tint says who does the task: see the key. -->
+  <text class="ts-text ts-end" x="166" y="85">Specification</text>
+  <rect class="ts-main" x="180" y="70" width="130" height="20"/>
+  <text class="ts-text ts-end" x="166" y="119">Schematic</text>
+  <rect class="ts-main" x="245" y="104" width="195" height="20"/>
+  <text class="ts-text ts-end" x="166" y="153">Layout</text>
+  <rect class="ts-main" x="375" y="138" width="195" height="20"/>
+  <text class="ts-text ts-end" x="166" y="187">Firmware</text>
+  <rect class="ts-tool" x="310" y="172" width="325" height="20"/>
+  <text class="ts-text ts-end" x="166" y="221">Tests</text>
+  <rect class="ts-tool" x="505" y="206" width="195" height="20"/>
+
+  <!-- MILESTONE: a diamond at its date, on its own row -->
+  <text class="ts-text ts-end" x="166" y="255">Release</text>
+  <path class="ts-dot" d="M700,240 L710,250 L700,260 L690,250 Z"/>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,290 H740"/>
+  <rect class="ts-main" x="233" y="307" width="30" height="16"/>
+  <text class="ts-text" x="271" y="320">hardware team</text>
+  <rect class="ts-tool" x="394" y="307" width="30" height="16"/>
+  <text class="ts-text" x="432" y="320">software team</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Schedule of a board on eight weeks. The diamond is the release.</figcaption>
+</figure>
+</body>
+</html>

@@ -10,7 +10,7 @@ flowchart.
 
 - **One participant every 240,** from x=120. With more than three, use 180.
 - **Time goes down.** The first message is at y=120, then one message every 40.
-- **A participant is a rectangle of 140 by 40** at the top, centred on its lifeline.
+- **A participant is a rectangle of 150 by 40** at the top, centred on its lifeline, with its name in bold.
 - **Order the participants so that most arrows are short:** the one that starts on the left.
 
 ## How to draw each thing
@@ -21,6 +21,8 @@ flowchart.
 | A request, an event | A solid arrow (`ts-flow`) from one lifeline to another. |
 | An answer | A dashed arrow: `ts-ref` with `marker-end="url(#ts-arrow)"`. |
 | The text of a message | Above its arrow, centred, in `ts-small`. A few words. |
+| The number of a message | A small circle at the start of the space above the arrow, 22 from the lifeline at the left. |
+| The kind of a participant | A tint, with a key: for example software, the block that the document is about, a device. |
 | A delay, a repeat | A text in brackets at the left of the lifelines, at the height where it happens. |
 
 ## Rules that keep the diagram true
@@ -36,7 +38,8 @@ flowchart.
 
 1. Lifelines.
 2. Participants.
-3. Messages, from top to bottom, each with its text.
+3. Messages, from top to bottom, each with its number and its text.
+4. The key: the two kinds of arrows, then the tints.
 
 ## Anti-patterns
 

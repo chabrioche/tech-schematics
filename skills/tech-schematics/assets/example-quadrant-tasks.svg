@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Value and effort of four tasks</title>
+  <desc id="ts-desc">A chart with two axes, effort and value, cut in four parts. Unit tests: high value, low effort. New bootloader: high value, high effort. Rename files: low value, low effort. Custom linker: low value, high effort.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: a square of 320 from (140,40), cut in four by two light lines.
+       Each axis has a name, and a word at each end. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="599" height="399"/>
+
+  <!-- THE FOUR PARTS: the tinted one is the part to look at first -->
+  <rect class="ts-main" x="140" y="40" width="160" height="160"/>
+  <path class="ts-light" d="M300,40 V360 M140,200 H460"/>
+  <path class="ts-wire" d="M140,40 H460 V360"/>
+  <text class="ts-name" x="150" y="62">Do first</text>
+  <text class="ts-name ts-end" x="450" y="62">Plan</text>
+  <text class="ts-name" x="150" y="350">Later</text>
+  <text class="ts-name ts-end" x="450" y="350">Avoid</text>
+
+  <!-- AXES -->
+  <path class="ts-flow" d="M140,360 H490"/>
+  <path class="ts-flow" d="M140,360 V20"/>
+  <text class="ts-text ts-mid" x="300" y="386">Effort</text>
+  <text class="ts-small" x="140" y="378">low</text>
+  <text class="ts-small ts-end" x="460" y="378">high</text>
+  <text class="ts-text ts-end" x="126" y="204">Value</text>
+  <text class="ts-small ts-end" x="130" y="356">low</text>
+  <text class="ts-small ts-end" x="130" y="48">high</text>
+
+  <!-- POINTS: a dot and its name, at its right or at its left, on no line -->
+  <circle class="ts-dot" cx="210" cy="120" r="4"/><text class="ts-text" x="219" y="125">Unit tests</text>
+  <circle class="ts-dot" cx="430" cy="110" r="4"/><text class="ts-text ts-end" x="421" y="115">New bootloader</text>
+  <circle class="ts-dot" cx="190" cy="250" r="4"/><text class="ts-text" x="199" y="255">Rename files</text>
+  <circle class="ts-dot" cx="430" cy="280" r="4"/><text class="ts-text ts-end" x="421" y="285">Custom linker</text>
+</svg>
