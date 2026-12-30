@@ -1,10 +1,8 @@
+<div align="center">
+
 <h1><img alt="Tech Schematics" src="docs/images/banner.svg" width="100%"></h1>
 
-<a href="https://github.com/chabrioche/tech-schematics/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chabrioche/tech-schematics/actions/workflows/ci.yml/badge.svg?branch=main" height="26"></a>
-<a href="https://agentskills.io"><img alt="An Agent Skill" src="docs/images/badges/agent-skill.svg" height="26"></a>
-<img alt="Output: HTML and SVG" src="docs/images/badges/output.svg" height="26">
-<img alt="Needs nothing to install" src="docs/images/badges/needs.svg" height="26">
-<a href="LICENSE"><img alt="License: MIT" src="docs/images/badges/license.svg" height="26"></a>
+</div>
 
 **Give your agent a good example, and it draws a schematic that you can publish.**
 
@@ -78,18 +76,6 @@ Each type has a complete example. Click one to open it.
   </tr>
 </table>
 
-Each type has its rules and its check list in the skill. A new type adds a cell to this table.
-
-```mermaid
-flowchart LR
-    ask["Your request"] --> choose["Choose<br/>the type"]
-    choose --> read["Read<br/>its rules"]
-    read --> copy["Copy<br/>the example"]
-    copy --> adapt["Adapt<br/>on the grid"]
-    adapt --> check["Check<br/>the list"]
-    check --> out["HTML file<br/>and SVG file"]
-```
-
 ## Install
 
 The skill is the folder [`skills/tech-schematics`](skills/tech-schematics). It follows the
@@ -103,34 +89,6 @@ cp -r tech-schematics/skills/tech-schematics <your-project>/.opencode/skills/   
 ```
 
 For another agent, see where it reads its skills.
-
-## Use it
-
-Ask in your own words, and give the names and the values:
-
-> Draw the schematic of an inverting amplifier with R1 = 2.2 kΩ and R2 = 22 kΩ, for the README.
-
-> Draw the timing diagram of a write on our SPI bus, mode 0, 16 bits, with the setup and hold times of the datasheet.
-
-> Draw the register map of `SPI_CTRL` from `rtl/spi_regs.sv`, and the state machine of the transmitter.
-
-Your agent chooses the type, reads its rules, copies the example and adapts it. It gives you two files:
-
-```text
-docs/inverting-amplifier.svg     the drawing, to put in a document
-docs/inverting-amplifier.html    the same drawing in a page, with its caption
-```
-
-## Good to know
-
-- **It is not a CAD tool.** There is no netlist, no simulation and no electrical rule check.
-- **Check what you get.** The agent can look at the file, but it does not always see the image. Open the HTML
-  file before you publish it.
-- **Ten types.** If no type fits your request, the agent says so. It does not force it into one.
-- **A plot is an ideal curve.** It comes from a formula, not from measured data.
-- **Black and white.** The style is made for print. To change it, edit one block: see the
-  [style guide](skills/tech-schematics/references/style-guide.md).
-- **Resistors and gates are rectangles.** The symbols follow IEC 60617: an AND gate is a box with `&`.
 
 ## Learn more
 
