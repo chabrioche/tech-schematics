@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-vectors-sum.svg` and `.html`: two vectors, their sum and the parallelogram.
+- `assets/example-vectors-sum.svg`: two vectors, their sum and the parallelogram.
+  Its caption: "**Figure 1.** Sum of two vectors. *u* + *v* is the diagonal of the parallelogram built on *u* and
+  *v*."

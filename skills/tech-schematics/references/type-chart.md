@@ -49,4 +49,5 @@
 
 ## Example
 
-- `assets/example-chart-current.svg` and `.html`: four bars with their values.
+- `assets/example-chart-current.svg`: four bars with their values.
+  Its caption: "**Figure 1.** Supply current of a board in each power mode. Example values."

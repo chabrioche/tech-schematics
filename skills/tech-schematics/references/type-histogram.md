@@ -49,4 +49,5 @@
 
 ## Example
 
-- `assets/example-histogram-output-voltage.svg` and `.html`: nine classes and the mean.
+- `assets/example-histogram-output-voltage.svg`: nine classes and the mean.
+  Its caption: "**Figure 1.** Output voltage of 79 boards. Example values."

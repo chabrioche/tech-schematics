@@ -47,4 +47,6 @@
 
 ## Example
 
-- `assets/example-stack-transfer.svg` and `.html`: three frames, the stack pointer and the free memory.
+- `assets/example-stack-transfer.svg`: three frames, the stack pointer and the free memory.
+  Its caption: "**Figure 1.** Call stack during a transfer. `main()` called `read_sensor()`, which called
+  `spi_transfer()`."

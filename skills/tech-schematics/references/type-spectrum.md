@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-spectrum-square-wave.svg` and `.html`: the first five odd harmonics of a square wave.
+- `assets/example-spectrum-square-wave.svg`: the first five odd harmonics of a square wave.
+  Its caption: "**Figure 1.** Spectrum of a square wave of frequency *f*<sub>0</sub>. Only the odd harmonics exist,
+  and the harmonic *k* has an amplitude of 1/*k*."

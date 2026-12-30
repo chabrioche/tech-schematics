@@ -79,5 +79,7 @@ transfer, draw the first and the last periods and cut the middle with two short 
 
 ## Example
 
-- `assets/example-timing-spi.svg` and `.html`: one byte on an SPI bus in mode 1, with the guides on the rising
+- `assets/example-timing-spi.svg`: one byte on an SPI bus in mode 1, with the guides on the rising
   edges, a delayed MISO, and five timing parameters.
+  Its caption: "**Figure 1.** Transfer of one byte on an SPI bus in mode 1 (CPOL = 0, CPHA = 1), most significant
+  bit first. Both data lines change after a rising edge of SCLK and are sampled on the falling edge."

@@ -46,4 +46,5 @@
 
 ## Example
 
-- `assets/example-decision-bus.svg` and `.html`: two questions and three results.
+- `assets/example-decision-bus.svg`: two questions and three results.
+  Its caption: "**Figure 1.** Choice of a serial bus. Start at the top, and follow the answers."

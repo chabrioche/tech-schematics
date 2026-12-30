@@ -82,7 +82,7 @@ in print. Colour is an option: see "Add a colour" below.
 - **A `transform` is only for a symbol** that is placed with `<use>`. For any other shape that turns, compute its
   points.
 - **One arrow has one meaning.** For an exchange, draw two arrows, one in each direction.
-- **No title in the drawing.** The title goes in `<title>`, and the caption goes in the `.html` file, as
+- **No title in the drawing.** The title goes in `<title>`, and the caption is not in the file: you give it as text, as
   "Figure 1. ...". The first sentence says what the figure shows, the next one says how to read it.
 - **Keep the frame.** The first shape is the `ts-paper` rectangle, half a unit inside the drawing:
   `<rect class="ts-paper" x="0.5" y="0.5" width="W-1" height="H-1"/>`. Leave at least 20 between the frame and

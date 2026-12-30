@@ -47,4 +47,5 @@
 
 ## Example
 
-- `assets/example-numberline-interval.svg` and `.html`: an interval with one end in it and one end out of it.
+- `assets/example-numberline-interval.svg`: an interval with one end in it and one end out of it.
+  Its caption: "**Figure 1.** The interval [&minus;1, 3) on the number line."

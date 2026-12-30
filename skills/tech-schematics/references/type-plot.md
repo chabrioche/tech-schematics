@@ -61,5 +61,7 @@ behaviour. For data, use a plotting tool.
 
 ## Example
 
-- `assets/example-plot-low-pass.svg` and `.html`: the gain of a first-order low-pass filter on a logarithmic
+- `assets/example-plot-low-pass.svg`: the gain of a first-order low-pass filter on a logarithmic
   frequency axis, with its asymptotes and its −3 dB point.
+  Its caption: "**Figure 1.** Gain of a first-order low-pass filter, |*H*| = 1 / &#8730;(1 + (*f* /
+  *f*<sub>c</sub>)<sup>2</sup>), with *f*<sub>c</sub> = 1 kHz. The dashed lines are the asymptotes."

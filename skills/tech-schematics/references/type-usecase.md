@@ -45,4 +45,5 @@
 
 ## Example
 
-- `assets/example-usecase-test-bench.svg` and `.html`: two actors and four use cases.
+- `assets/example-usecase-test-bench.svg`: two actors and four use cases.
+  Its caption: "**Figure 1.** Who uses the test bench, and for what."

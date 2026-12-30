@@ -45,4 +45,6 @@
 
 ## Example
 
-- `assets/example-pipeline-release.svg` and `.html`: five numbered stages, a failure path and a key.
+- `assets/example-pipeline-release.svg`: five numbered stages, a failure path and a key.
+  Its caption: "**Figure 1.** Pipeline of a firmware release. (1) to (4) run alone on each change. (5) starts when
+  a person approves it."

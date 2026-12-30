@@ -46,4 +46,5 @@
 
 ## Example
 
-- `assets/example-memory-microcontroller.svg` and `.html`: three regions, two reserved spaces and a key.
+- `assets/example-memory-microcontroller.svg`: three regions, two reserved spaces and a key.
+  Its caption: "**Figure 1.** Memory map of a microcontroller. The heights are not to scale."

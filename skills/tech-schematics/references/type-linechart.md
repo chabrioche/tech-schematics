@@ -49,4 +49,6 @@
 
 ## Example
 
-- `assets/example-linechart-build-time.svg` and `.html`: six values, a limit and a key.
+- `assets/example-linechart-build-time.svg`: six values, a limit and a key.
+  Its caption: "**Figure 1.** Build time for each version. Example values. Version 1.3 went above the limit, and
+  version 1.4 added a cache."

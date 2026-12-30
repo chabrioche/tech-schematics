@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-probability-test.svg` and `.html`: two events of two outcomes, and the four results.
+- `assets/example-probability-test.svg`: two events of two outcomes, and the four results.
+  Its caption: "**Figure 1.** A test on a production line. An alarm has a probability of 0.019 + 0.0294 = 0.0484.
+  Example values."

@@ -60,5 +60,7 @@ diagram.
 
 ## Example
 
-- `assets/example-block-pll.svg` and `.html`: a phase-locked loop with three blocks in the forward path, a
+- `assets/example-block-pll.svg`: a phase-locked loop with three blocks in the forward path, a
   divider in the feedback path, and its equation.
+  Its caption: "**Figure 1.** Phase-locked loop. When the loop is locked, the two inputs of the phase detector have
+  the same frequency."

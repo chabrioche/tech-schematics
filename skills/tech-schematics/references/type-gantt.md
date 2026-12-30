@@ -48,4 +48,5 @@
 
 ## Example
 
-- `assets/example-gantt-board.svg` and `.html`: five tasks on eight weeks, two teams and one milestone.
+- `assets/example-gantt-board.svg`: five tasks on eight weeks, two teams and one milestone.
+  Its caption: "**Figure 1.** Schedule of a board on eight weeks. The diamond is the release."

@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-cycle-test-bench.svg` and `.html`: four numbered steps and the condition that ends the loop.
+- `assets/example-cycle-test-bench.svg`: four numbered steps and the condition that ends the loop.
+  Its caption: "**Figure 1.** Loop of a test bench. (1) Write a test. (2) Simulate. (3) Compare. (4) Fix the
+  design, then start again."

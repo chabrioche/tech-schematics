@@ -50,4 +50,6 @@
 
 ## Example
 
-- `assets/example-bode-low-pass.svg` and `.html`: the gain and the phase of a first-order low-pass filter.
+- `assets/example-bode-low-pass.svg`: the gain and the phase of a first-order low-pass filter.
+  Its caption: "**Figure 1.** Bode plot of a first-order low-pass filter, *H* = 1 / (1 + j *f* / *f*<sub>c</sub>),
+  with *f*<sub>c</sub> = 1 kHz."

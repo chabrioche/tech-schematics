@@ -43,4 +43,5 @@
 
 ## Example
 
-- `assets/example-nested-shift-register.svg` and `.html`: four levels, with the innermost one tinted.
+- `assets/example-nested-shift-register.svg`: four levels, with the innermost one tinted.
+  Its caption: "**Figure 1.** Where the shift register is. Each part is inside the one around it."

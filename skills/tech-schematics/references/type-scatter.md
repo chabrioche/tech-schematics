@@ -47,4 +47,6 @@
 
 ## Example
 
-- `assets/example-scatter-offset.svg` and `.html`: twelve measures and their fitted line.
+- `assets/example-scatter-offset.svg`: twelve measures and their fitted line.
+  Its caption: "**Figure 1.** Offset voltage of an amplifier against the temperature, with the line fitted by least
+  squares. Example values."

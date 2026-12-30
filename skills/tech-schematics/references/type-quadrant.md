@@ -45,4 +45,5 @@
 
 ## Example
 
-- `assets/example-quadrant-tasks.svg` and `.html`: four tasks on two axes.
+- `assets/example-quadrant-tasks.svg`: four tasks on two axes.
+  Its caption: "**Figure 1.** Value and effort of four tasks. Example positions."

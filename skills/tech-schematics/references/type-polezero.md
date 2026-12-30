@@ -48,4 +48,6 @@
 
 ## Example
 
-- `assets/example-polezero-filter.svg` and `.html`: two complex poles and one real zero in the left half of the plane.
+- `assets/example-polezero-filter.svg`: two complex poles and one real zero in the left half of the plane.
+  Its caption: "**Figure 1.** Poles and zero of a second-order filter. All the poles are in the left half of the
+  plane: the filter is stable."

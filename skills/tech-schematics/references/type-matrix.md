@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-matrix-buses.svg` and `.html`: three things compared on four criteria.
+- `assets/example-matrix-buses.svg`: three things compared on four criteria.
+  Its caption: "**Figure 1.** Three serial buses. Speeds are orders of magnitude: check the datasheet of each
+  part."

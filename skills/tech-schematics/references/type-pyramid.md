@@ -46,4 +46,5 @@
 
 ## Example
 
-- `assets/example-pyramid-tests.svg` and `.html`: three levels, with a note for each.
+- `assets/example-pyramid-tests.svg`: three levels, with a note for each.
+  Its caption: "**Figure 1.** Levels of tests. A wide level has many tests: write most of the tests at the base."

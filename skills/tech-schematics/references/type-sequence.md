@@ -56,4 +56,6 @@ flowchart.
 
 ## Example
 
-- `assets/example-sequence-flash-read.svg` and `.html`: three participants and six messages, with two answers.
+- `assets/example-sequence-flash-read.svg`: three participants and six messages, with two answers.
+  Its caption: "**Figure 1.** Read of the identifier of a serial flash memory. Solid arrows are requests, dashed
+  arrows are answers."

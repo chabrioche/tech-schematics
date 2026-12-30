@@ -61,5 +61,7 @@ For a gate with more than two inputs, draw a taller rectangle of class `ts-part`
 
 ## Example
 
-- `assets/example-logic-full-adder.svg` and `.html`: a full adder with five gates, two crossings and its two
+- `assets/example-logic-full-adder.svg`: a full adder with five gates, two crossings and its two
   equations.
+  Its caption: "**Figure 1.** Full adder. Symbols as in IEC 60617-12: =1 is an exclusive OR, &amp; is an AND,
+  &#8805;1 is an OR."

@@ -48,4 +48,5 @@
 
 ## Example
 
-- `assets/example-geometry-right-triangle.svg` and `.html`: a right triangle with its points, its sides, one angle and two relations.
+- `assets/example-geometry-right-triangle.svg`: a right triangle with its points, its sides, one angle and two relations.
+  Its caption: "**Figure 1.** A right triangle *ABC*. The side *c* is the hypotenuse."

@@ -49,4 +49,6 @@
 
 ## Example
 
-- `assets/example-truth-majority.svg` and `.html`: a function of three inputs, its table, its map with three groups and its equation.
+- `assets/example-truth-majority.svg`: a function of three inputs, its table, its map with three groups and its equation.
+  Its caption: "**Figure 1.** Truth table and Karnaugh map of the majority function. Each group of the map gives
+  one term of the equation."

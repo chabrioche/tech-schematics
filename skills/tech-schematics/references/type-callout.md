@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-callout-transfer.svg` and `.html`: six lines of C with three notes.
+- `assets/example-callout-transfer.svg`: six lines of C with three notes.
+  Its caption: "**Figure 1.** Transfer of one byte, in C. (1) Start the transfer. (2) Wait until the bus is free.
+  (3) Read the byte that came back."

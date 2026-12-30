@@ -62,5 +62,7 @@ into rows of 16 or 32 bits.
 
 ## Example
 
-- `assets/example-register-spi-ctrl.svg` and `.html`: a control register of 16 bits: five flags, one field of 4 bits and seven
+- `assets/example-register-spi-ctrl.svg`: a control register of 16 bits: five flags, one field of 4 bits and seven
   reserved bits, each in its own cell.
+  Its caption: "**Figure 1.** Control register SPI_CTRL of an SPI controller, 16 bits. Each bit has its own cell,
+  and DIV is one field of 4 bits. Hatched bits are reserved: write 0, ignore on read."

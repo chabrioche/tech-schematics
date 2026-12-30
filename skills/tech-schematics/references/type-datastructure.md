@@ -48,4 +48,6 @@
 
 ## Example
 
-- `assets/example-datastructure-linked-list.svg` and `.html`: a list of three nodes, its head and its end.
+- `assets/example-datastructure-linked-list.svg`: a list of three nodes, its head and its end.
+  Its caption: "**Figure 1.** A linked list of three nodes. To read the list, start at `head` and follow the
+  pointers until `null`."

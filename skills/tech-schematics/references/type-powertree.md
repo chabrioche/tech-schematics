@@ -48,4 +48,6 @@
 
 ## Example
 
-- `assets/example-powertree-sensor-board.svg` and `.html`: an input, two converters and three loads.
+- `assets/example-powertree-sensor-board.svg`: an input, two converters and three loads.
+  Its caption: "**Figure 1.** Power tree of a sensor board. The current under a converter is the most that it can
+  give. Example values."
