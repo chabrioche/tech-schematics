@@ -1,6 +1,6 @@
 {
   "name": "tech-schematics",
   "version": "0.1.0",
-  "description": "Draws clean technical schematics in the style of a scientific publication, from examples that your agent adapts: circuits, timing diagrams, block diagrams, state machines and more, as SVG files.",
+  "description": "Agent skill that draws technical diagrams as SVG files, in the style of a figure in a scientific article: circuit diagrams, timing diagrams, block diagrams, state machines, flowcharts, sequence diagrams and more than 50 other types, each from an example that your agent adapts.",
   "contextFileName": "FIGURES.md"
 }

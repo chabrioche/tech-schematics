@@ -1,6 +1,22 @@
 {
   "name": "tech-schematics",
-  "description": "A skill that draws technical schematics. This file is for the OpenCode plugin.",
+  "description": "Agent skill that draws technical diagrams as SVG files. This file is for the OpenCode plugin.",
+  "keywords": [
+    "agent-skill",
+    "skill",
+    "diagram",
+    "schematic",
+    "svg",
+    "technical-documentation",
+    "circuit-diagram",
+    "timing-diagram",
+    "block-diagram",
+    "state-machine",
+    "flowchart",
+    "sequence-diagram",
+    "electronics",
+    "scientific-figure"
+  ],
   "version": "0.1.0",
   "private": true,
   "main": "./hooks/opencode.mjs",

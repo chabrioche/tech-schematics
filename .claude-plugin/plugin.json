@@ -1,10 +1,28 @@
 {
   "name": "tech-schematics",
   "displayName": "Tech Schematics",
-  "description": "Draws clean technical schematics in the style of a scientific publication, from examples that your agent adapts: circuits, timing diagrams, block diagrams, state machines and more, as SVG files.",
-  "author": { "name": "Pierre", "url": "https://github.com/chabrioche" },
+  "description": "Agent skill that draws technical diagrams as SVG files, in the style of a figure in a scientific article: circuit diagrams, timing diagrams, block diagrams, state machines, flowcharts, sequence diagrams and more than 50 other types, each from an example that your agent adapts.",
+  "author": {
+    "name": "Pierre",
+    "url": "https://github.com/chabrioche"
+  },
   "homepage": "https://github.com/chabrioche/tech-schematics",
   "repository": "https://github.com/chabrioche/tech-schematics",
   "license": "MIT",
-  "keywords": ["schematic", "diagram", "svg", "electronics", "documentation"]
+  "keywords": [
+    "agent-skill",
+    "skill",
+    "diagram",
+    "schematic",
+    "svg",
+    "technical-documentation",
+    "circuit-diagram",
+    "timing-diagram",
+    "block-diagram",
+    "state-machine",
+    "flowchart",
+    "sequence-diagram",
+    "electronics",
+    "scientific-figure"
+  ]
 }
