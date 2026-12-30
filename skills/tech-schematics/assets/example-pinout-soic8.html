@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pins of a serial flash memory</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+  figure { margin: 0 auto; max-width: 560px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: #000000; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 560 300" width="560" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Pins of a serial flash memory</title>
+  <desc id="ts-desc">The eight pins of a serial flash memory in an SOIC-8 package, seen from the top: CS, DO, WP, GND on the left, VCC, HOLD, CLK, DI on the right.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+    .ts-paper { fill: #ffffff; }
+    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-dot   { fill: #000000; }
+    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
+    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-text  { font-size: 14px; fill: #000000; }
+    .ts-small { font-size: 12px; fill: #000000; }
+    .ts-var   { font-style: italic; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one pin every 40. The pins are numbered as on the package:
+       down the left side, then up the right side. -->
+  <rect class="ts-paper" width="560" height="300"/>
+
+  <!-- PACKAGE: a rectangle, a notch at the top and a dot beside pin 1 -->
+  <rect class="ts-part" x="200" y="60" width="160" height="200"/>
+  <path class="ts-part" d="M270,60 a10,10 0 0 0 20,0"/>
+  <circle class="ts-dot" cx="212" cy="76" r="3"/>
+  <text class="ts-small ts-mid" x="280" y="176">SOIC-8</text>
+  <text class="ts-small ts-mid" x="280" y="192">top view</text>
+
+  <!-- PINS: for each one, its line, its number above the line, its name inside the package,
+       and its function outside. A bar above a name says that the pin is active low. -->
+  <path class="ts-wire" d="M160,100 H200"/>
+  <text class="ts-small ts-mid" x="180" y="94">1</text>
+  <text class="ts-text" x="210" y="105"><tspan text-decoration="overline">CS</tspan></text>
+  <text class="ts-small ts-end" x="150" y="104">Chip select</text>
+  <path class="ts-wire" d="M160,140 H200"/>
+  <text class="ts-small ts-mid" x="180" y="134">2</text>
+  <text class="ts-text" x="210" y="145">DO</text>
+  <text class="ts-small ts-end" x="150" y="144">Data output</text>
+  <path class="ts-wire" d="M160,180 H200"/>
+  <text class="ts-small ts-mid" x="180" y="174">3</text>
+  <text class="ts-text" x="210" y="185"><tspan text-decoration="overline">WP</tspan></text>
+  <text class="ts-small ts-end" x="150" y="184">Write protect</text>
+  <path class="ts-wire" d="M160,220 H200"/>
+  <text class="ts-small ts-mid" x="180" y="214">4</text>
+  <text class="ts-text" x="210" y="225">GND</text>
+  <text class="ts-small ts-end" x="150" y="224">Ground</text>
+  <path class="ts-wire" d="M360,100 H400"/>
+  <text class="ts-small ts-mid" x="380" y="94">8</text>
+  <text class="ts-text ts-end" x="350" y="105">VCC</text>
+  <text class="ts-small" x="410" y="104">Supply</text>
+  <path class="ts-wire" d="M360,140 H400"/>
+  <text class="ts-small ts-mid" x="380" y="134">7</text>
+  <text class="ts-text ts-end" x="350" y="145"><tspan text-decoration="overline">HOLD</tspan></text>
+  <text class="ts-small" x="410" y="144">Hold</text>
+  <path class="ts-wire" d="M360,180 H400"/>
+  <text class="ts-small ts-mid" x="380" y="174">6</text>
+  <text class="ts-text ts-end" x="350" y="185">CLK</text>
+  <text class="ts-small" x="410" y="184">Clock</text>
+  <path class="ts-wire" d="M360,220 H400"/>
+  <text class="ts-small ts-mid" x="380" y="214">5</text>
+  <text class="ts-text ts-end" x="350" y="225">DI</text>
+  <text class="ts-small" x="410" y="224">Data input</text>
+</svg>
+  <figcaption><b>Fig. 1.</b> Pins of a serial flash memory in an SOIC-8 package, top view.</figcaption>
+</figure>
+</body>
+</html>

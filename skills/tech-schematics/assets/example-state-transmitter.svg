@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 680 260" width="680" height="260" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">State machine of a serial transmitter</title>
+  <desc id="ts-desc">Three states: IDLE, SHIFT and DONE. The machine leaves IDLE on start, stays in SHIFT while n is under 8, goes to DONE when n is 8, then returns to IDLE.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+    .ts-paper { fill: #ffffff; }
+    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-dot   { fill: #000000; }
+    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
+    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-text  { font-size: 14px; fill: #000000; }
+    .ts-small { font-size: 12px; fill: #000000; }
+    .ts-var   { font-style: italic; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L8,3 L0,6 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the centre of each state is on a multiple of 20. A state is a circle of radius 40.
+       Leave at least 120 between two states, for the arrow and its condition. -->
+  <rect class="ts-paper" width="680" height="260"/>
+
+  <!-- TRANSITIONS: each one starts and ends on a circle. Draw them before the states. -->
+  <path class="ts-flow" d="M50,120 H100"/>                                   <!-- reset to IDLE -->
+  <path class="ts-flow" d="M180,120 H300"/>                                  <!-- IDLE to SHIFT -->
+  <path class="ts-flow" d="M380,120 H500"/>                                  <!-- SHIFT to DONE -->
+  <path class="ts-flow" d="M325,83 C305,30 375,30 355,83"/>                  <!-- SHIFT to SHIFT -->
+  <path class="ts-flow" d="M540,160 C540,240 140,240 140,160"/>              <!-- DONE to IDLE -->
+
+  <!-- RESET: a dot, and an arrow to the first state -->
+  <circle class="ts-dot" cx="46" cy="120" r="4"/>
+
+  <!-- STATES: a circle, its name, and its outputs under the name -->
+  <circle class="ts-part" cx="140" cy="120" r="40"/>
+  <text class="ts-text ts-mid" x="140" y="118">IDLE</text>
+  <text class="ts-small ts-mid" x="140" y="136">busy = 0</text>
+  <circle class="ts-part" cx="340" cy="120" r="40"/>
+  <text class="ts-text ts-mid" x="340" y="118">SHIFT</text>
+  <text class="ts-small ts-mid" x="340" y="136">busy = 1</text>
+  <circle class="ts-part" cx="540" cy="120" r="40"/>
+  <text class="ts-text ts-mid" x="540" y="118">DONE</text>
+  <text class="ts-small ts-mid" x="540" y="136">done = 1</text>
+
+  <!-- CONDITIONS: one beside each arrow, and never on it.
+       An arrow without a condition is always taken. -->
+  <text class="ts-small ts-mid" x="74" y="110">reset</text>
+  <text class="ts-small ts-mid" x="240" y="110">start = 1</text>
+  <text class="ts-small ts-mid" x="440" y="110"><tspan class="ts-var">n</tspan> = 8</text>
+  <text class="ts-small ts-mid" x="340" y="32"><tspan class="ts-var">n</tspan> &lt; 8</text>
+</svg>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer of one byte</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+  figure { margin: 0 auto; max-width: 440px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: #000000; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 440 440" width="440" height="440" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Transfer of one byte</title>
+  <desc id="ts-desc">A flowchart: write the byte to TXDATA, wait until BUSY is 0, read RXDATA.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+    .ts-paper { fill: #ffffff; }
+    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-dot   { fill: #000000; }
+    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
+    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-text  { font-size: 14px; fill: #000000; }
+    .ts-small { font-size: 12px; fill: #000000; }
+    .ts-var   { font-style: italic; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L8,3 L0,6 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the main path goes down, on x=180. One step every 80. Every corner is on a multiple of 20. -->
+  <rect class="ts-paper" width="440" height="440"/>
+
+  <!-- ARROWS: each one ends on the side of a shape, or on another arrow for a loop -->
+  <path class="ts-flow" d="M180,60 V100"/>
+  <path class="ts-flow" d="M180,140 V180"/>
+  <path class="ts-flow" d="M180,260 V300"/>
+  <path class="ts-flow" d="M180,340 V380"/>
+  <path class="ts-flow" d="M260,220 H340 V160 H180"/>         <!-- the loop: wait -->
+
+  <!-- START AND END: a rounded rectangle -->
+  <rect class="ts-part" x="120" y="20" width="120" height="40" rx="20"/>
+  <text class="ts-text ts-mid" x="180" y="45">Start</text>
+  <rect class="ts-part" x="120" y="380" width="120" height="40" rx="20"/>
+  <text class="ts-text ts-mid" x="180" y="405">End</text>
+
+  <!-- ACTIONS: a rectangle -->
+  <rect class="ts-part" x="80" y="100" width="200" height="40"/>
+  <text class="ts-text ts-mid" x="180" y="125">Write the byte to TXDATA</text>
+  <rect class="ts-part" x="80" y="300" width="200" height="40"/>
+  <text class="ts-text ts-mid" x="180" y="325">Read RXDATA</text>
+
+  <!-- DECISION: a diamond, 160 wide and 80 high, with a question -->
+  <path class="ts-part" d="M180,180 L260,220 L180,260 L100,220 Z"/>
+  <text class="ts-text ts-mid" x="180" y="225">BUSY = 0 ?</text>
+
+  <!-- ANSWERS: one beside each arrow that leaves a decision -->
+  <text class="ts-small" x="268" y="212">no</text>
+  <text class="ts-small" x="188" y="282">yes</text>
+</svg>
+  <figcaption><b>Fig. 1.</b> Transfer of one byte by the driver of an SPI controller.</figcaption>
+</figure>
+</body>
+</html>

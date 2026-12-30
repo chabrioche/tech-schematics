@@ -1,6 +1,6 @@
 ---
 name: tech-schematics
-description: Draws a clean, publication-style schematic from a template, as a self-contained HTML file and as an SVG file. Use it when the user asks for a circuit schematic (op-amp stage, filter, supply, interface) or a timing diagram (SPI, I2C, a bus, a clock and its signals), for a document, a datasheet, a README or a report. Not for a PCB layout, a simulation, a chart of data or an illustration.
+description: Draws a clean, publication-style technical schematic from a template, as a self-contained HTML file and as an SVG file. Use it when the user asks for a circuit schematic, a timing diagram, a register map or a frame layout, a logic schematic, a state machine, a block diagram, a sequence diagram, a flowchart, a pinout, or the plot of a formula (a Bode plot, a characteristic), for a document, a datasheet, a README or a report. Not for a PCB layout, a simulation, a chart of measured data or an illustration.
 ---
 
 # Tech schematics
@@ -20,6 +20,17 @@ No tool, no script and no network are needed. Do not add any.
 | --- | --- | --- | --- |
 | Parts and wires: an amplifier, a filter, a supply, an interface | Circuit | [type-circuit.md](references/type-circuit.md) | `assets/example-circuit-op-amp` |
 | Signals in time: a protocol, a clock and its data, a sequence of edges | Timing diagram | [type-timing.md](references/type-timing.md) | `assets/example-timing-spi` |
+| Bits with names: the fields of a register, a frame, a packet header | Register map | [type-register.md](references/type-register.md) | `assets/example-register-spi-ctrl` |
+| Gates and flip-flops: a small logic function | Logic schematic | [type-logic.md](references/type-logic.md) | `assets/example-logic-full-adder` |
+| States and the conditions between them | State machine | [type-state.md](references/type-state.md) | `assets/example-state-transmitter` |
+| The parts of a system and their signals: a loop, a chain, an architecture | Block diagram | [type-block.md](references/type-block.md) | `assets/example-block-pll` |
+| Who says what to whom, in order: a driver and its device, a handshake | Sequence diagram | [type-sequence.md](references/type-sequence.md) | `assets/example-sequence-flash-read` |
+| The steps of a procedure and its decisions | Flowchart | [type-flowchart.md](references/type-flowchart.md) | `assets/example-flowchart-transfer` |
+| The pins of a part or of a connector | Pinout | [type-pinout.md](references/type-pinout.md) | `assets/example-pinout-soic8` |
+| The curve of a formula: a gain against the frequency, a characteristic | Plot | [type-plot.md](references/type-plot.md) | `assets/example-plot-low-pass` |
+
+Two types can look alike. Signals on wires in time are a timing diagram, and messages in order are a sequence
+diagram. A machine that waits for events is a state machine, and a procedure is a flowchart.
 
 If no type fits, say so, and ask what the user wants to show. Do not force a request into a type.
 
@@ -47,7 +58,7 @@ Work in the `.svg` file first.
 - **Write quantities as in a publication.** A quantity is in italics, its index is upright and lower, a unit is
   upright, with a space before it: *v*<sub>in</sub>, *R*<sub>1</sub>, 10 kΩ. The examples show how.
 - **Every label is horizontal, and touches no line.**
-- **One schematic shows one idea.** Above about 15 parts or 8 signals, make two schematics.
+- **One schematic shows one idea.** Above the size that the reference of the type gives, make two schematics.
 - **Use only what the user or the project gives:** names, values, part numbers, pins, timing. Do not invent one.
   If something is missing, ask, or leave a name without a value.
 - **Update the title, the description and the size:** `<title>`, `<desc>`, `viewBox`, `width`, `height`, and the
@@ -63,7 +74,7 @@ Read the `.svg` file once more and check each point:
 1. Every `href="#name"` has its definition in `<defs>`.
 2. No element has a `style`, `fill`, `stroke` or `font` attribute. No file loads a script, a font or an image.
 3. No two labels are at the same place, and no label is on a wire, a part or an edge.
-4. The schematic is true: every wire ends on a pin or a junction, and the check list of the type reference passes.
+4. The schematic is true: every line ends where it must, and the check list of the type reference passes.
 5. The `<svg>` in the `.html` file is the same as the `.svg` file.
 
 If you can open an image of the result, look at it. If you cannot, say that nobody has looked at the drawing yet.
