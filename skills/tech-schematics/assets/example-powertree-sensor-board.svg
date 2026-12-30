@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Power tree of a sensor board</title>
+  <desc id="ts-desc">A 12 V input feeds a buck converter that gives 5 V. The 5 V rail feeds a USB port and a linear regulator that gives 3.3 V. The 3.3 V rail feeds the microcontroller and the sensors.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: one column for each step of conversion, 190 apart, from x=20. A box is 150 by 44.
+       The power goes from left to right. A rail splits on a vertical line, 20 after the box that feeds it. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="759" height="329"/>
+
+  <!-- RAILS: an arrow from a source to each thing that it feeds, with the voltage above its start -->
+  <path class="ts-flow" d="M170,150 H210"/>
+  <path class="ts-flow" d="M360,150 H380 V90 H400"/>
+  <path class="ts-flow" d="M360,150 H380 V230 H590"/>
+  <path class="ts-flow" d="M550,90 H570 V60 H590"/>
+  <path class="ts-flow" d="M550,90 H570 V130 H590"/>
+  <circle class="ts-dot" cx="380" cy="150" r="3"/>
+  <circle class="ts-dot" cx="570" cy="90" r="3"/>
+  <text class="ts-small ts-mid" x="190" y="142">12 V</text>
+  <text class="ts-small" x="388" y="170">5 V</text>
+  <text class="ts-small" x="578" y="104">3.3 V</text>
+
+  <!-- INPUT, CONVERTERS AND LOADS: the tint says what a box is. The line under a name is the current. -->
+  <rect class="ts-part" x="20" y="128" width="150" height="44"/>
+  <text class="ts-name ts-mid" x="95" y="148">Input</text>
+  <text class="ts-small ts-mid" x="95" y="165">12 V, 1 A</text>
+  <rect class="ts-main" x="210" y="128" width="150" height="44"/>
+  <text class="ts-name ts-mid" x="285" y="148">Buck converter</text>
+  <text class="ts-small ts-mid" x="285" y="165">5 V, 2 A</text>
+  <rect class="ts-main" x="400" y="68" width="150" height="44"/>
+  <text class="ts-name ts-mid" x="475" y="88">Linear regulator</text>
+  <text class="ts-small ts-mid" x="475" y="105">3.3 V, 500 mA</text>
+  <rect class="ts-tool" x="590" y="38" width="150" height="44"/>
+  <text class="ts-name ts-mid" x="665" y="58">Microcontroller</text>
+  <text class="ts-small ts-mid" x="665" y="75">120 mA</text>
+  <rect class="ts-tool" x="590" y="108" width="150" height="44"/>
+  <text class="ts-name ts-mid" x="665" y="128">Sensors</text>
+  <text class="ts-small ts-mid" x="665" y="145">40 mA</text>
+  <rect class="ts-tool" x="590" y="208" width="150" height="44"/>
+  <text class="ts-name ts-mid" x="665" y="228">USB port</text>
+  <text class="ts-small ts-mid" x="665" y="245">500 mA</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,280 H740"/>
+  <rect class="ts-part" x="229" y="297" width="30" height="16"/>
+  <text class="ts-text" x="267" y="310">input</text>
+  <rect class="ts-main" x="332" y="297" width="30" height="16"/>
+  <text class="ts-text" x="370" y="310">converter</text>
+  <rect class="ts-tool" x="463" y="297" width="30" height="16"/>
+  <text class="ts-text" x="501" y="310">load</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Operating point of a diode</title>
+  <desc id="ts-desc">The current of a diode against its voltage, and the load line of a 1 V source with a 50 ohm resistor. The two curves cross at the operating point Q, at about 0.68 V and 6.4 mA.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the origin is at (100,260). 1 V is 400: x = 100 + 400 * v. 1 mA is 10: y = 260 - 10 * i. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="639" height="379"/>
+
+  <!-- GRID LINES -->
+  <path class="ts-light" d="M180,60 V260 M260,60 V260 M340,60 V260 M420,60 V260 M500,60 V260 M100,60 H500 M100,110 H500 M100,160 H500 M100,210 H500"/>
+
+  <!-- GUIDES: dotted lines from the operating point to the axes -->
+  <path class="ts-guide" d="M371.2,195.6 V260 M371.2,195.6 H100"/>
+
+  <!-- LOAD LINE: a straight dashed line between its two ends on the axes.
+       CHARACTERISTIC: computed from the formula, one point every 0.8 on the x axis. -->
+  <path class="ts-ref" d="M100,60 L500,260"/>
+  <path class="ts-wire" d="M100,260 L100.8,260 L101.6,260 L102.4,260 L103.2,260 L104,260 L104.8,260 L105.6,260 L106.4,260 L107.2,260 L108,260 L108.8,260 L109.6,260 L110.4,260 L111.2,260 L112,260 L112.8,260 L113.6,260 L114.4,260 L115.2,260 L116,260 L116.8,260 L117.6,260 L118.4,260 L119.2,260 L120,260 L120.8,260 L121.6,260 L122.4,260 L123.2,260 L124,260 L124.8,260 L125.6,260 L126.4,260 L127.2,260 L128,260 L128.8,260 L129.6,260 L130.4,260 L131.2,260 L132,260 L132.8,260 L133.6,260 L134.4,260 L135.2,260 L136,260 L136.8,260 L137.6,260 L138.4,260 L139.2,260 L140,260 L140.8,260 L141.6,260 L142.4,260 L143.2,260 L144,260 L144.8,260 L145.6,260 L146.4,260 L147.2,260 L148,260 L148.8,260 L149.6,260 L150.4,260 L151.2,260 L152,260 L152.8,260 L153.6,260 L154.4,260 L155.2,260 L156,260 L156.8,260 L157.6,260 L158.4,260 L159.2,260 L160,260 L160.8,260 L161.6,260 L162.4,260 L163.2,260 L164,260 L164.8,260 L165.6,260 L166.4,260 L167.2,260 L168,260 L168.8,260 L169.6,260 L170.4,260 L171.2,260 L172,260 L172.8,260 L173.6,260 L174.4,260 L175.2,260 L176,260 L176.8,260 L177.6,260 L178.4,260 L179.2,260 L180,260 L180.8,260 L181.6,260 L182.4,260 L183.2,260 L184,260 L184.8,260 L185.6,260 L186.4,260 L187.2,260 L188,260 L188.8,260 L189.6,260 L190.4,260 L191.2,260 L192,260 L192.8,260 L193.6,260 L194.4,260 L195.2,260 L196,260 L196.8,260 L197.6,260 L198.4,260 L199.2,260 L200,260 L200.8,260 L201.6,260 L202.4,260 L203.2,260 L204,260 L204.8,260 L205.6,260 L206.4,260 L207.2,260 L208,260 L208.8,260 L209.6,260 L210.4,260 L211.2,260 L212,260 L212.8,260 L213.6,260 L214.4,260 L215.2,260 L216,260 L216.8,260 L217.6,260 L218.4,260 L219.2,260 L220,260 L220.8,260 L221.6,260 L222.4,260 L223.2,260 L224,260 L224.8,260 L225.6,260 L226.4,260 L227.2,260 L228,259.9 L228.8,259.9 L229.6,259.9 L230.4,259.9 L231.2,259.9 L232,259.9 L232.8,259.9 L233.6,259.9 L234.4,259.9 L235.2,259.9 L236,259.9 L236.8,259.9 L237.6,259.9 L238.4,259.9 L239.2,259.9 L240,259.9 L240.8,259.9 L241.6,259.9 L242.4,259.9 L243.2,259.9 L244,259.9 L244.8,259.9 L245.6,259.9 L246.4,259.9 L247.2,259.9 L248,259.9 L248.8,259.9 L249.6,259.9 L250.4,259.8 L251.2,259.8 L252,259.8 L252.8,259.8 L253.6,259.8 L254.4,259.8 L255.2,259.8 L256,259.8 L256.8,259.8 L257.6,259.8 L258.4,259.8 L259.2,259.8 L260,259.8 L260.8,259.7 L261.6,259.7 L262.4,259.7 L263.2,259.7 L264,259.7 L264.8,259.7 L265.6,259.7 L266.4,259.7 L267.2,259.6 L268,259.6 L268.8,259.6 L269.6,259.6 L270.4,259.6 L271.2,259.6 L272,259.5 L272.8,259.5 L273.6,259.5 L274.4,259.5 L275.2,259.5 L276,259.4 L276.8,259.4 L277.6,259.4 L278.4,259.4 L279.2,259.4 L280,259.3 L280.8,259.3 L281.6,259.3 L282.4,259.2 L283.2,259.2 L284,259.2 L284.8,259.1 L285.6,259.1 L286.4,259.1 L287.2,259 L288,259 L288.8,259 L289.6,258.9 L290.4,258.9 L291.2,258.8 L292,258.8 L292.8,258.7 L293.6,258.7 L294.4,258.6 L295.2,258.6 L296,258.5 L296.8,258.4 L297.6,258.4 L298.4,258.3 L299.2,258.2 L300,258.2 L300.8,258.1 L301.6,258 L302.4,257.9 L303.2,257.9 L304,257.8 L304.8,257.7 L305.6,257.6 L306.4,257.5 L307.2,257.4 L308,257.3 L308.8,257.2 L309.6,257 L310.4,256.9 L311.2,256.8 L312,256.7 L312.8,256.5 L313.6,256.4 L314.4,256.2 L315.2,256.1 L316,255.9 L316.8,255.8 L317.6,255.6 L318.4,255.4 L319.2,255.2 L320,255 L320.8,254.8 L321.6,254.6 L322.4,254.4 L323.2,254.2 L324,253.9 L324.8,253.7 L325.6,253.4 L326.4,253.1 L327.2,252.9 L328,252.6 L328.8,252.3 L329.6,252 L330.4,251.6 L331.2,251.3 L332,250.9 L332.8,250.6 L333.6,250.2 L334.4,249.8 L335.2,249.4 L336,248.9 L336.8,248.5 L337.6,248 L338.4,247.5 L339.2,247 L340,246.5 L340.8,245.9 L341.6,245.3 L342.4,244.7 L343.2,244.1 L344,243.5 L344.8,242.8 L345.6,242.1 L346.4,241.4 L347.2,240.6 L348,239.8 L348.8,239 L349.6,238.1 L350.4,237.2 L351.2,236.3 L352,235.3 L352.8,234.3 L353.6,233.3 L354.4,232.2 L355.2,231.1 L356,229.9 L356.8,228.7 L357.6,227.4 L358.4,226 L359.2,224.7 L360,223.2 L360.8,221.7 L361.6,220.1 L362.4,218.5 L363.2,216.8 L364,215.1 L364.8,213.2 L365.6,211.3 L366.4,209.3 L367.2,207.3 L368,205.1 L368.8,202.9 L369.6,200.5 L370.4,198.1 L371.2,195.6 L372,193 L372.8,190.2 L373.6,187.4 L374.4,184.4 L375.2,181.3 L376,178.1 L376.8,174.8 L377.6,171.3 L378.4,167.7 L379.2,163.9 L380,160 L380.8,155.9 L381.6,151.7 L382.4,147.3 L383.2,142.6 L384,137.9 L384.8,132.9 L385.6,127.7 L386.4,122.3 L387.2,116.7 L388,110.8 L388.8,104.7 L389.6,98.4 L390.4,91.8 L391.2,84.9 L392,77.8 L392.8,70.4 L393.6,62.6"/>
+
+  <!-- AXES -->
+  <path class="ts-thin" d="M100,260 V40" marker-end="url(#ts-arrow)"/>
+  <path class="ts-thin" d="M100,260 H540" marker-end="url(#ts-arrow)"/>
+
+  <!-- OPERATING POINT: a dot, its name and its values -->
+  <circle class="ts-dot" cx="371.2" cy="195.6" r="3.5"/>
+  <text class="ts-text" x="383" y="200">Q</text>
+  <text class="ts-small ts-end" x="92" y="200">6.4</text>
+  <text class="ts-small ts-mid" x="371" y="278">0.68</text>
+
+  <!-- NUMBERS AND NAMES ON THE AXES -->
+  <text class="ts-small ts-end" x="92" y="264">0</text>
+  <text class="ts-small ts-end" x="92" y="164">10</text>
+  <text class="ts-small ts-end" x="92" y="64">20</text>
+  <text class="ts-small ts-mid" x="180" y="278">0.2</text>
+  <text class="ts-small ts-mid" x="260" y="278">0.4</text>
+  <text class="ts-small ts-mid" x="500" y="278">1.0</text>
+  <text class="ts-text" x="112" y="38"><tspan class="ts-var">i</tspan> (mA)</text>
+  <text class="ts-text" x="548" y="265"><tspan class="ts-var">v</tspan> (V)</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,330 H620"/>
+  <path class="ts-wire" d="M129,355 H159"/>
+  <text class="ts-text" x="167" y="360">diode</text>
+  <path class="ts-ref" d="M232,355 H262"/>
+  <text class="ts-text" x="270" y="360">load line</text>
+  <circle class="ts-dot" cx="378" cy="355" r="7"/>
+  <text class="ts-text" x="401" y="360">operating point</text>
+</svg>

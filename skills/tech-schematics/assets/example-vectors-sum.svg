@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 540 400" width="540" height="400" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Sum of two vectors</title>
+  <desc id="ts-desc">Two vectors from the origin, u = (4, 1) and v = (1, 3), and their sum u + v = (5, 4), which is the diagonal of the parallelogram.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the origin is at (120,310). One unit is 50: the point (a, b) is at x = 120 + 50 * a, y = 310 - 50 * b. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="539" height="399"/>
+
+  <!-- GRID LINES: one light line for each unit -->
+  <path class="ts-light" d="M170,310 V60 M220,310 V60 M270,310 V60 M320,310 V60 M370,310 V60 M420,310 V60 M120,260 H420 M120,210 H420 M120,160 H420 M120,110 H420 M120,60 H420"/>
+
+  <!-- AXES -->
+  <path class="ts-thin" d="M120,310 H450" marker-end="url(#ts-arrow)"/>
+  <path class="ts-thin" d="M120,310 V40" marker-end="url(#ts-arrow)"/>
+  <text class="ts-text" x="458" y="315"><tspan class="ts-var">x</tspan></text>
+  <text class="ts-text ts-mid" x="120" y="30"><tspan class="ts-var">y</tspan></text>
+  <text class="ts-small ts-mid" x="170" y="328">1</text>
+  <text class="ts-small ts-mid" x="220" y="328">2</text>
+  <text class="ts-small ts-mid" x="270" y="328">3</text>
+  <text class="ts-small ts-mid" x="320" y="328">4</text>
+  <text class="ts-small ts-mid" x="370" y="328">5</text>
+  <text class="ts-small ts-mid" x="420" y="328">6</text>
+  <text class="ts-small ts-end" x="110" y="264">1</text>
+  <text class="ts-small ts-end" x="110" y="214">2</text>
+  <text class="ts-small ts-end" x="110" y="164">3</text>
+  <text class="ts-small ts-end" x="110" y="114">4</text>
+  <text class="ts-small ts-end" x="110" y="64">5</text>
+  <text class="ts-small ts-end" x="110" y="328">0</text>
+
+  <!-- CONSTRUCTION: dotted lines that close the parallelogram -->
+  <path class="ts-guide" d="M320,260 L370,110 L170,160"/>
+
+  <!-- VECTORS: an arrow from the origin to the point. The result is drawn last. -->
+  <path class="ts-flow" d="M120,310 L320,260"/>
+  <path class="ts-flow" d="M120,310 L170,160"/>
+  <path class="ts-flow" d="M120,310 L370,110"/>
+
+  <!-- NAMES: a letter in italics near the middle of each vector, and the coordinates of the result -->
+  <text class="ts-text" x="240" y="302"><tspan class="ts-var">u</tspan></text>
+  <text class="ts-text ts-end" x="136" y="230"><tspan class="ts-var">v</tspan></text>
+  <text class="ts-text ts-end" x="262" y="186"><tspan class="ts-var">u</tspan> + <tspan class="ts-var">v</tspan></text>
+  <text class="ts-small" x="378" y="104">(5, 4)</text>
+</svg>

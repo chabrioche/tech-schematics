@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forces on a block on a slope</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 600px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Forces on a block on a slope</title>
+  <desc id="ts-desc">A block at rest on a slope of 25 degrees. Three forces act on it: its weight P, straight down, the normal force N, at a right angle to the slope, and the friction f, along the slope and up.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the foot of the slope is at (100,300). The slope goes up at 25 degrees.
+       A point at a distance d along the slope is at x = 100 + d * cos(25), y = 300 - d * sin(25).
+       The block is 100 by 60. Every force starts at its centre. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="599" height="399"/>
+
+  <!-- GROUND AND SLOPE: a tinted triangle. ANGLE: an arc and its name. -->
+  <path class="ts-tool" d="M100,300 L480.6,122.5 V300 Z"/>
+  <path class="ts-thin" d="M170,300 A70,70 0 0 0 163.4,270.4"/>
+  <text class="ts-text" x="178" y="290"><tspan class="ts-var">&#952;</tspan> = 25&#176;</text>
+
+  <!-- BLOCK: a closed path through its four corners, computed with the angle -->
+  <path class="ts-part" d="M272.2,219.7 L362.8,177.4 L337.5,123.1 L246.8,165.3 Z"/>
+
+  <!-- FORCES: an arrow from the centre of the block, in the direction of the force. Its length shows its size. -->
+  <path class="ts-flow" d="M304.8,171.4 V271.4"/>
+  <path class="ts-flow" d="M304.8,171.4 L266.8,89.8"/>
+  <path class="ts-flow" d="M304.8,171.4 L377.3,137.6"/>
+  <circle class="ts-dot" cx="304.8" cy="171.4" r="3"/>
+
+  <!-- NAMES: a letter in italics at the end of each arrow -->
+  <text class="ts-text" x="315" y="269"><tspan class="ts-var">P</tspan></text>
+  <text class="ts-text ts-end" x="259" y="96"><tspan class="ts-var">N</tspan></text>
+  <text class="ts-text" x="385" y="140"><tspan class="ts-var">f</tspan></text>
+
+  <!-- RELATION: the condition that the figure shows -->
+  <text class="ts-text" x="40" y="60">At rest: <tspan class="ts-var">P</tspan> + <tspan class="ts-var">N</tspan> + <tspan class="ts-var">f</tspan> = 0</text>
+  <text class="ts-small" x="40" y="82"><tspan class="ts-var">N</tspan> = <tspan class="ts-var">P</tspan> cos <tspan class="ts-var">&#952;</tspan>, <tspan class="ts-var">f</tspan> = <tspan class="ts-var">P</tspan> sin <tspan class="ts-var">&#952;</tspan></text>
+</svg>
+  <figcaption><b>Figure 1.</b> Forces on a block at rest on a slope: its weight <i>P</i>, the normal force <i>N</i> and the friction <i>f</i>.</figcaption>
+</figure>
+</body>
+</html>

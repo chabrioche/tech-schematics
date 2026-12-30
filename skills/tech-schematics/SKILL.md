@@ -1,6 +1,6 @@
 ---
 name: tech-schematics
-description: Draws a clean technical diagram from a template, as a self-contained HTML file and as an SVG file, in the style of a figure in a scientific article. Use it when the user asks for a diagram, a schematic, a figure or a chart for a technical document, a README, a datasheet, a report or a course. It draws a circuit, a timing diagram, a register or memory map, a logic schematic, a truth table, a pinout, a plot, a state machine, a flowchart, a block diagram, layers, a sequence diagram, a swimlane, a cycle, a tree, a class diagram, a data model, a network, a git graph, a timeline, a schedule, a bar chart, a quadrant, a dimension drawing, a wireframe, a wiring diagram, a frame, a mind map, a dependency graph, a use case diagram, a Venn diagram, a pyramid, a comparison table, a before and after figure, annotated code, a decision tree, a pipeline or a line chart. Not for a PCB layout, a simulation, a chart of a large data set, a photo or an illustration.
+description: Draws a clean technical or scientific diagram from a template, as a self-contained HTML file and as an SVG file, in black, white and gray, in the style of a figure in a scientific article. Use it when the user asks for a diagram, a schematic, a figure or a chart for a technical document, a README, a datasheet, a report or a course. It has 61 types. Electronics, such as a circuit, a timing diagram, a logic schematic, a register map, a pinout, a wiring diagram, a waveform, a Bode plot or a spectrum. Software and networks, such as a block diagram, a sequence diagram, a state machine, a flowchart, a class diagram, a data structure, a deployment diagram, a packet header or a git graph. Mathematics and physics, such as a geometry figure, vectors, a probability tree, forces or rays. Numbers and time, such as a plot, a bar chart, a histogram, a timeline or a schedule. Not for a PCB layout, a simulation, a chart of a large data set, a photo or an illustration.
 ---
 
 # Tech schematics
@@ -20,11 +20,19 @@ No tool, no script and no network are needed. Do not add any.
 | --- | --- | --- | --- |
 | **Electronics** | | | |
 | Parts and wires: an amplifier, a filter, a supply | Circuit | [type-circuit.md](references/type-circuit.md) | `assets/example-circuit-op-amp` |
+| How the supply goes from the input to each load | Power tree | [type-powertree.md](references/type-powertree.md) | `assets/example-powertree-sensor-board` |
+| One analog signal in time, with its sizes | Waveform | [type-waveform.md](references/type-waveform.md) | `assets/example-waveform-sine` |
+| Gain and phase against the frequency | Bode plot | [type-bode.md](references/type-bode.md) | `assets/example-bode-low-pass` |
+| The amplitude at each frequency | Spectrum | [type-spectrum.md](references/type-spectrum.md) | `assets/example-spectrum-square-wave` |
+| Sine quantities as arrows with angles | Phasor diagram | [type-phasor.md](references/type-phasor.md) | `assets/example-phasor-inductive-load` |
+| Poles and zeros in the complex plane | Pole-zero map | [type-polezero.md](references/type-polezero.md) | `assets/example-polezero-filter` |
+| The curve of a part and its operating point | Characteristic | [type-loadline.md](references/type-loadline.md) | `assets/example-loadline-diode` |
 | Signals in time: a protocol, a clock and its data | Timing diagram | [type-timing.md](references/type-timing.md) | `assets/example-timing-spi` |
 | Gates and flip-flops: a small logic function | Logic schematic | [type-logic.md](references/type-logic.md) | `assets/example-logic-full-adder` |
 | A logic function as a table and its simplification | Truth table, Karnaugh map | [type-truth.md](references/type-truth.md) | `assets/example-truth-majority` |
 | Bits with names: a register, a frame, a header | Register map | [type-register.md](references/type-register.md) | `assets/example-register-spi-ctrl` |
 | The fields of a frame or of a packet, in bytes | Frame | [type-frame.md](references/type-frame.md) | `assets/example-frame-serial` |
+| A network header in rows of 32 bits | Packet header | [type-header.md](references/type-header.md) | `assets/example-header-udp` |
 | Regions of addresses: memory, partitions, sections | Memory map | [type-memory.md](references/type-memory.md) | `assets/example-memory-microcontroller` |
 | The pins of a part or of a connector | Pinout | [type-pinout.md](references/type-pinout.md) | `assets/example-pinout-soic8` |
 | The wires of a cable between connectors | Wiring diagram | [type-wiring.md](references/type-wiring.md) | `assets/example-wiring-sensor-cable` |
@@ -32,6 +40,7 @@ No tool, no script and no network are needed. Do not add any.
 | **Structure** | | | |
 | Parts of a system and their signals: a loop, a chain | Block diagram | [type-block.md](references/type-block.md) | `assets/example-block-pll` |
 | A stack where each layer uses the one under it | Layers | [type-layers.md](references/type-layers.md) | `assets/example-layers-firmware` |
+| What each protocol layer adds to the data | Encapsulation | [type-encapsulation.md](references/type-encapsulation.md) | `assets/example-encapsulation-tcp-ip` |
 | Things inside other things | Nested boxes | [type-nested.md](references/type-nested.md) | `assets/example-nested-shift-register` |
 | A hierarchy: modules, folders, parts | Tree | [type-tree.md](references/type-tree.md) | `assets/example-tree-modules`, `assets/example-tree-files` |
 | The fields of a subject around a centre | Mind map | [type-mindmap.md](references/type-mindmap.md) | `assets/example-mindmap-project` |
@@ -39,6 +48,9 @@ No tool, no script and no network are needed. Do not add any.
 | Classes, interfaces and their relations | Class diagram | [type-class.md](references/type-class.md) | `assets/example-class-sensors` |
 | Tables or records and their links | Data model | [type-er.md](references/type-er.md) | `assets/example-er-measurements` |
 | Machines and the links between them | Network diagram | [type-network.md](references/type-network.md) | `assets/example-network-lab` |
+| Which program runs on which machine | Deployment diagram | [type-deployment.md](references/type-deployment.md) | `assets/example-deployment-sensor-network` |
+| Data linked in memory: a list, an array, a tree | Data structure | [type-datastructure.md](references/type-datastructure.md) | `assets/example-datastructure-linked-list` |
+| The frames of the calls on the stack | Call stack | [type-stack.md](references/type-stack.md) | `assets/example-stack-transfer` |
 | Where things are on a screen or on a panel | Wireframe | [type-wireframe.md](references/type-wireframe.md) | `assets/example-wireframe-dashboard` |
 | Who uses a system, and for what | Use case diagram | [type-usecase.md](references/type-usecase.md) | `assets/example-usecase-test-bench` |
 | Two or three sets that share something | Venn diagram | [type-venn.md](references/type-venn.md) | `assets/example-venn-tests` |
@@ -54,11 +66,21 @@ No tool, no script and no network are needed. Do not add any.
 | A process through several actors | Swimlane diagram | [type-swimlane.md](references/type-swimlane.md) | `assets/example-swimlane-review` |
 | Steps that repeat | Cycle | [type-cycle.md](references/type-cycle.md) | `assets/example-cycle-test-bench` |
 | Stages in a row, each one feeds the next | Pipeline | [type-pipeline.md](references/type-pipeline.md) | `assets/example-pipeline-release` |
+| Where data come from, what changes them, where they are kept | Data flow diagram | [type-dataflow.md](references/type-dataflow.md) | `assets/example-dataflow-measurement` |
 | Branches, commits and merges | Git graph | [type-git.md](references/type-git.md) | `assets/example-git-feature-branch` |
+| **Mathematics and physics** | | | |
+| A figure of plane geometry | Geometry figure | [type-geometry.md](references/type-geometry.md) | `assets/example-geometry-right-triangle` |
+| Numbers on a line: an interval, a range | Number line | [type-numberline.md](references/type-numberline.md) | `assets/example-numberline-interval` |
+| Vectors in a plane with coordinates | Vector diagram | [type-vectors.md](references/type-vectors.md) | `assets/example-vectors-sum` |
+| Events that follow each other, with probabilities | Probability tree | [type-probability.md](references/type-probability.md) | `assets/example-probability-test` |
+| The forces on one body | Force diagram | [type-forces.md](references/type-forces.md) | `assets/example-forces-slope` |
+| Light through a lens or on a mirror | Ray diagram | [type-rays.md](references/type-rays.md) | `assets/example-rays-converging-lens` |
 | **Numbers and time** | | | |
 | The curve of a formula: a gain, a characteristic | Plot | [type-plot.md](references/type-plot.md) | `assets/example-plot-low-pass` |
 | A few numbers to compare | Bar chart | [type-chart.md](references/type-chart.md) | `assets/example-chart-current` |
 | A few measured values in order | Line chart | [type-linechart.md](references/type-linechart.md) | `assets/example-linechart-build-time` |
+| Measured pairs of values and their trend | Scatter plot | [type-scatter.md](references/type-scatter.md) | `assets/example-scatter-offset` |
+| How many values fall in each class | Histogram | [type-histogram.md](references/type-histogram.md) | `assets/example-histogram-output-voltage` |
 | A few things on two axes, in four groups | Quadrant chart | [type-quadrant.md](references/type-quadrant.md) | `assets/example-quadrant-tasks` |
 | Dates in order: milestones, versions | Timeline | [type-timeline.md](references/type-timeline.md) | `assets/example-timeline-project` |
 | Tasks with a start and an end | Schedule | [type-gantt.md](references/type-gantt.md) | `assets/example-gantt-board` |
@@ -69,7 +91,9 @@ Types that look alike:
 - A machine that waits for events is a state machine. A procedure is a flowchart. With several actors, it is a
   swimlane diagram. If it never ends, it is a cycle.
 - A curve from a formula is a plot. A few numbers are a bar chart. Measured values in order are a line chart.
-- Bits in a word are a register map. Bytes in a message are a frame.
+- Bits in a word are a register map. Bytes in a message are a frame. Rows of 32 bits are a packet header.
+- Digital signals are a timing diagram. One analog signal is a waveform.
+- A choice by questions is a decision tree. Outcomes with probabilities are a probability tree.
 - Parts under a parent are a tree. Parts inside a parent are nested boxes. Parts that need each other are a
   dependency graph.
 - Dates are a timeline. Tasks with a length are a schedule.

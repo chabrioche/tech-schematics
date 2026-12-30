@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 300" width="740" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Header of a UDP datagram</title>
+  <desc id="ts-desc">The header of a UDP datagram, in rows of 32 bits. First row: source port, 16 bits, and destination port, 16 bits. Second row: length, 16 bits, and checksum, 16 bits. The data follow the header.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one row is 32 bits, from x=100 to x=660: 1 bit is 17.5. A row is 44 high, from y=60.
+       The bit 0 is at the left and is sent first. The offset of a row, in bytes, is at its left. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="739" height="299"/>
+
+  <!-- BIT NUMBERS: above the first row, at the two ends of each field, and a tick every 8 bits -->
+  <text class="ts-small" x="102" y="50">0</text>
+  <text class="ts-small ts-end" x="376" y="50">15</text>
+  <text class="ts-small" x="384" y="50">16</text>
+  <text class="ts-small ts-end" x="658" y="50">31</text>
+  <path class="ts-thin" d="M240,54 V60 M380,54 V60 M520,54 V60"/>
+
+  <!-- FIELDS: a rectangle as wide as its number of bits, with its name in bold -->
+  <rect class="ts-part" x="100" y="60" width="280" height="44"/>
+  <rect class="ts-part" x="380" y="60" width="280" height="44"/>
+  <rect class="ts-part" x="100" y="104" width="280" height="44"/>
+  <rect class="ts-part" x="380" y="104" width="280" height="44"/>
+  <text class="ts-name ts-mid" x="240" y="88">Source port</text>
+  <text class="ts-name ts-mid" x="520" y="88">Destination port</text>
+  <text class="ts-name ts-mid" x="240" y="132">Length</text>
+  <text class="ts-name ts-mid" x="520" y="132">Checksum</text>
+
+  <!-- WHAT FOLLOWS THE HEADER: a tinted row. Its bottom side is a broken line: its size can change. -->
+  <path class="ts-main" d="M100,148 H660 V200 L590,192 L520,208 L450,192 L380,208 L310,192 L240,208 L170,192 L100,200 Z"/>
+  <text class="ts-name ts-mid" x="380" y="176">Data</text>
+
+  <!-- OFFSETS: the number of the first byte of each row -->
+  <text class="ts-small ts-end" x="90" y="86">0</text>
+  <text class="ts-small ts-end" x="90" y="130">4</text>
+  <text class="ts-small ts-end" x="90" y="174">8</text>
+  <text class="ts-small ts-end" x="90" y="50">byte</text>
+  <text class="ts-small" x="670" y="50">bit</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,250 H720"/>
+  <rect class="ts-part" x="194" y="267" width="30" height="16"/>
+  <text class="ts-text" x="232" y="280">header, 8 bytes</text>
+  <rect class="ts-main" x="369" y="267" width="30" height="16"/>
+  <text class="ts-text" x="407" y="280">data, variable size</text>
+</svg>

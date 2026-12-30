@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A test on a production line</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 740px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 350" width="740" height="350" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">A test on a production line</title>
+  <desc id="ts-desc">A probability tree. A board is faulty with probability 0.02. The test gives an alarm for a faulty board with probability 0.95, and for a good board with probability 0.03. The four results have probabilities 0.019, 0.001, 0.0294 and 0.9506.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: the root is at (70,170). The first choice ends at x=270, the second at x=470.
+       The four results are 80 apart, from y=50. A node is in the middle of its two children. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="739" height="349"/>
+
+  <!-- BRANCHES: a straight line from a node to each outcome, with its probability above the line -->
+  <path class="ts-wire" d="M70,170 L270,90 M70,170 L270,250"/>
+  <path class="ts-wire" d="M270,90 L470,50 M270,90 L470,130 M270,250 L470,210 M270,250 L470,290"/>
+  <text class="ts-small ts-end" x="166" y="118">0.02</text>
+  <text class="ts-small ts-end" x="166" y="232">0.98</text>
+  <text class="ts-small ts-mid" x="372" y="58">0.95</text>
+  <text class="ts-small ts-mid" x="372" y="128">0.05</text>
+  <text class="ts-small ts-mid" x="372" y="218">0.03</text>
+  <text class="ts-small ts-mid" x="372" y="288">0.97</text>
+
+  <!-- NODES: a dot, and the name of the outcome near it -->
+  <circle class="ts-dot" cx="70" cy="170" r="4"/>
+  <circle class="ts-dot" cx="270" cy="90" r="4"/>
+  <circle class="ts-dot" cx="270" cy="250" r="4"/>
+  <circle class="ts-dot" cx="470" cy="50" r="4"/>
+  <circle class="ts-dot" cx="470" cy="130" r="4"/>
+  <circle class="ts-dot" cx="470" cy="210" r="4"/>
+  <circle class="ts-dot" cx="470" cy="290" r="4"/>
+  <text class="ts-text ts-mid" x="70" y="200">board</text>
+  <text class="ts-text ts-mid" x="270" y="70">faulty</text>
+  <text class="ts-text ts-mid" x="270" y="280">good</text>
+  <text class="ts-text" x="482" y="55">alarm</text>
+  <text class="ts-text" x="482" y="135">no alarm</text>
+  <text class="ts-text" x="482" y="215">alarm</text>
+  <text class="ts-text" x="482" y="295">no alarm</text>
+
+  <!-- RESULTS: the product of the probabilities on the path. The tint marks the paths that the text is about. -->
+  <rect class="ts-main" x="570" y="34" width="150" height="32"/>
+  <rect class="ts-part" x="570" y="114" width="150" height="32"/>
+  <rect class="ts-main" x="570" y="194" width="150" height="32"/>
+  <rect class="ts-part" x="570" y="274" width="150" height="32"/>
+  <text class="ts-small ts-mid" x="645" y="54">0.02 &#215; 0.95 = 0.019</text>
+  <text class="ts-small ts-mid" x="645" y="134">0.02 &#215; 0.05 = 0.001</text>
+  <text class="ts-small ts-mid" x="645" y="214">0.98 &#215; 0.03 = 0.0294</text>
+  <text class="ts-small ts-mid" x="645" y="294">0.98 &#215; 0.97 = 0.9506</text>
+</svg>
+  <figcaption><b>Figure 1.</b> A test on a production line. An alarm has a probability of 0.019 + 0.0294 = 0.0484. Example values.</figcaption>
+</figure>
+</body>
+</html>
