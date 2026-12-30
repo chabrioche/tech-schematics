@@ -1,11 +1,31 @@
 # Reliable reminders by SMS for late loans
 
-*Software design note · Library loan service · A fictional project*
+*Design note · Internal document · A fictional project*
 
-> **Summary.** The loan service sends an email when a loan is late. This note adds a reminder by SMS behind
-> the existing interface, with no change to the code that decides who gets a reminder. A failed send is tried
-> again with a delay that doubles each time. With three retries and a gateway that fails one send in ten, one
-> reminder in ten thousand is lost, and a member waits 14 s at most.
+| Note | DN-031 |
+| --- | --- |
+| Service | Library loan service |
+| From | Backend team |
+| To | Library software team, operations |
+| Date | 2026-12-02 |
+| Status | Proposal, for review |
+
+**Summary**
+
+The loan service sends an email when a loan is late. This note adds a reminder by SMS behind
+the existing interface, with no change to the code that decides who gets a reminder. A failed send is tried
+again with a delay that doubles each time. With three retries and a gateway that fails one send in ten, one
+reminder in ten thousand is lost, and a member waits 14 s at most.
+
+**Decisions to review**
+
+- Reminder by SMS for a late loan, behind the interface `Notifier`
+- No change to the code that decides who gets a reminder
+- Email as before for a member without a phone number
+- Three retries, with a wait that doubles from 2 s
+- One reminder lost in ten thousand, 14 s of wait at most
+- One new column in the database, no new machine
+- Released as `v2.0`
 
 ## 1. Classes
 

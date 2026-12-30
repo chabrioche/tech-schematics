@@ -3,8 +3,8 @@
 ```text
 Write a datasheet for our TH-12 temperature sensor in src/datasheet.md, then export it to a clean PDF
 beside the src folder.
-Write it as a scientific document: a summary first, numbered sections, numbered equations,
-and a caption for each figure and each table.
+Write it in the style of a datasheet: a list of features and a short description first,
+then numbered sections, full tables, and a caption for each figure and each table.
 Use the tech-schematics skill for six figures, as SVG files in the same folder:
 a block diagram, the pinout, a typical application, the frame of an SPI transfer,
 the timing of the SPI bus, and the CONFIG register.

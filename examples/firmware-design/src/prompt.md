@@ -3,8 +3,11 @@
 ```text
 Write the design document of the firmware of our greenhouse controller, version 1.2, in src/design.md,
 then export it to a clean PDF beside the src folder.
-Write it as a scientific document: a summary first, numbered sections, numbered equations,
-and a caption for each figure and each table. The controller opens and closes a roof window with a motor, from the temperature in
+Write it as an internal specification of our company: a title block (document GH-FW-012, version 1.2,
+2026-11-12, approved, owner: the firmware team), the purpose, the key points and the revision history first,
+then numbered sections, and a caption for each figure and each table.
+Revision history: 1.0 on 2026-09-03, first issue. 1.1 on 2026-10-08, settings region in the flash memory.
+1.2 on 2026-11-12, Modbus holding registers for the two limits. The controller opens and closes a roof window with a motor, from the temperature in
 the greenhouse. A supervisor talks to it over Modbus on RS-485.
 Use the tech-schematics skill for five figures, as SVG files in the same folder: the layers of the code,
 the files, the flash memory, the states of the window controller, and a Modbus exchange.

@@ -1,11 +1,35 @@
 # A thermostat with hysteresis for a greenhouse roof window
 
-*Firmware design · Version 1.2 · A fictional project*
+*Firmware design · Internal document · A fictional project*
 
-> **Summary.** The controller opens the roof window of a greenhouse above an open limit and closes it under a
-> close limit. The gap of 4 K between the two limits is a hysteresis: it keeps the motor at rest while the
-> temperature moves by less than this gap. This document gives the structure of the firmware, its memory map,
-> the state machine of the window with its transition table, and the Modbus registers of the supervisor.
+| Document | Version | Date | Status | Owner |
+| --- | --- | --- | --- | --- |
+| GH-FW-012 | 1.2 | 2026-11-12 | Approved | Firmware team |
+
+**Purpose**
+
+The controller opens the roof window of a greenhouse above an open limit and closes it under a
+close limit. The gap of 4 K between the two limits is a hysteresis: it keeps the motor at rest while the
+temperature moves by less than this gap. This document gives the structure of the firmware, its memory map,
+the state machine of the window with its transition table, and the Modbus registers of the supervisor.
+
+**Key points**
+
+- Opens the roof window above 28 °C, closes it under 24 °C
+- Hysteresis of 4 K: the noise of the probe cannot move the motor
+- Moore machine with four states and two limit switches
+- Modbus server on RS-485: one input register, two holding registers
+- 256 KB of flash memory: bootloader, application, settings
+- The settings stay after an update
+- Tests of the state machine run on a computer
+
+**Revision history**
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1.0 | 2026-09-03 | First issue |
+| 1.1 | 2026-10-08 | Settings region in the flash memory |
+| 1.2 | 2026-11-12 | Modbus holding registers for the two limits |
 
 ## 1. Principle
 
