@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A linked list of three nodes</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 740px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 250" width="740" height="250" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">A linked list of three nodes</title>
+  <desc id="ts-desc">A singly linked list. The pointer head gives the first node. Each node holds a value and a pointer to the next node: 12, then 7, then 31. The pointer of the last node is null.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the nodes are in one row, one every 180, from x=140. A node is 120 by 44:
+       76 for the value and 44 for the pointer. A pointer starts at a dot in its cell. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="739" height="249"/>
+
+  <!-- NODES: a rectangle with a thin line between its fields, the value, and a dot where the pointer starts -->
+  <rect class="ts-part" x="140" y="80" width="120" height="44"/>
+  <path class="ts-thin" d="M216,80 V124"/>
+  <text class="ts-code ts-mid" x="178" y="107">12</text>
+  <circle class="ts-dot" cx="238" cy="102" r="3.5"/>
+  <rect class="ts-part" x="320" y="80" width="120" height="44"/>
+  <path class="ts-thin" d="M396,80 V124"/>
+  <text class="ts-code ts-mid" x="358" y="107">7</text>
+  <circle class="ts-dot" cx="418" cy="102" r="3.5"/>
+  <rect class="ts-part" x="500" y="80" width="120" height="44"/>
+  <path class="ts-thin" d="M576,80 V124"/>
+  <text class="ts-code ts-mid" x="538" y="107">31</text>
+  <circle class="ts-dot" cx="598" cy="102" r="3.5"/>
+
+  <!-- POINTERS: an arrow from the dot to the left side of the node that it points to -->
+  <path class="ts-flow" d="M238,102 H320"/>
+  <path class="ts-flow" d="M418,102 H500"/>
+  <path class="ts-flow" d="M60,102 H140"/>
+  <text class="ts-code ts-mid" x="60" y="84">head</text>
+  <circle class="ts-dot" cx="60" cy="102" r="3.5"/>
+
+  <!-- END OF THE LIST: a short line to the word null -->
+  <path class="ts-wire" d="M598,102 H650"/>
+  <text class="ts-code" x="658" y="107">null</text>
+
+  <!-- NAMES OF THE FIELDS: under the first node, at the end of thin lines -->
+  <path class="ts-thin" d="M178,124 V150 M238,124 V150"/>
+  <text class="ts-small ts-mid" x="178" y="166">value</text>
+  <text class="ts-small ts-mid" x="238" y="166">next</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,200 H720"/>
+  <rect class="ts-part" x="271" y="217" width="30" height="16"/>
+  <text class="ts-text" x="309" y="230">node</text>
+  <path class="ts-flow" d="M366,225 H396"/>
+  <text class="ts-text" x="404" y="230">points to</text>
+</svg>
+  <figcaption><b>Figure 1.</b> A linked list of three nodes. To read the list, start at <code>head</code> and follow the pointers until <code>null</code>.</figcaption>
+</figure>
+</body>
+</html>

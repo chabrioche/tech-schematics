@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data flow of a measurement</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 760px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 760 320" width="760" height="320" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Data flow of a measurement</title>
+  <desc id="ts-desc">A data flow diagram. The sensor sends raw samples to the process Filter. Filter sends clean samples to the process Average. Average sends the mean value to the display and writes records to the store Log file.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the flow goes from left to right on one row, at y=90. Things outside the system are at the two ends.
+       A store is under the process that uses it. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="759" height="319"/>
+
+  <!-- FLOWS: an arrow with the name of the data above it. An arrow never has a verb. -->
+  <path class="ts-flow" d="M130,90 H230"/>
+  <path class="ts-flow" d="M350,90 H450"/>
+  <path class="ts-flow" d="M570,90 H650"/>
+  <path class="ts-flow" d="M510,118 V190"/>
+  <text class="ts-small ts-mid" x="180" y="82">raw samples</text>
+  <text class="ts-small ts-mid" x="400" y="82">clean samples</text>
+  <text class="ts-small ts-mid" x="610" y="82">mean</text>
+  <text class="ts-small" x="518" y="158">records</text>
+
+  <!-- OUTSIDE THINGS: a rectangle. They give data to the system or take data from it. -->
+  <rect class="ts-tool" x="30" y="68" width="100" height="44"/>
+  <text class="ts-name ts-mid" x="80" y="96">Sensor</text>
+  <rect class="ts-tool" x="650" y="68" width="90" height="44"/>
+  <text class="ts-name ts-mid" x="695" y="96">Display</text>
+
+  <!-- PROCESSES: a box with round ends and a verb -->
+  <rect class="ts-main" x="230" y="62" width="120" height="56" rx="28"/>
+  <text class="ts-name ts-mid" x="290" y="96">Filter</text>
+  <rect class="ts-main" x="450" y="62" width="120" height="56" rx="28"/>
+  <text class="ts-name ts-mid" x="510" y="96">Average</text>
+
+  <!-- STORE: two horizontal lines, open at the sides, with a name between them -->
+  <path class="ts-wire" d="M440,190 H580 M440,230 H580"/>
+  <text class="ts-text ts-mid" x="510" y="215">Log file</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,270 H740"/>
+  <rect class="ts-tool" x="189" y="287" width="30" height="16"/>
+  <text class="ts-text" x="227" y="300">outside the system</text>
+  <rect class="ts-main" x="386" y="287" width="30" height="16"/>
+  <text class="ts-text" x="424" y="300">process</text>
+  <path class="ts-flow" d="M503,295 H533"/>
+  <text class="ts-text" x="541" y="300">data</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Data flow of a measurement. An arrow is data, not an order of steps.</figcaption>
+</figure>
+</body>
+</html>

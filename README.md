@@ -20,7 +20,7 @@
   <tr>
     <td width="80"><img alt="" src="docs/images/feature-timing.svg" width="80"></td>
     <td><b>Explain a system</b></td>
-    <td>Its structure: blocks, layers, trees, classes, data models, networks, dependencies. Its behaviour: timing, states, flowcharts, sequences, swimlanes, cycles, pipelines, decisions. Its numbers: plots, charts, timelines, schedules.</td>
+    <td>Its structure: blocks, layers, trees, classes, data models, networks, dependencies. Its behaviour: timing, states, flowcharts, sequences, swimlanes, cycles, pipelines, decisions. Its numbers: plots, charts, histograms, timelines, schedules. Its mathematics and physics: geometry, vectors, probabilities, forces, rays.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/feature-files.svg" width="80"></td>
@@ -53,6 +53,18 @@ Each type has a complete example. Click one to open it.
   </tr>
   <tr>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-frame-serial.svg"><img alt="A frame of five fields with their sizes in bytes" src="skills/tech-schematics/assets/example-frame-serial.svg" width="100%"></a><br><b>Frame</b><br><sub>The fields of a message, in bytes</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-powertree-sensor-board.svg"><img alt="An input, two converters and three loads" src="skills/tech-schematics/assets/example-powertree-sensor-board.svg" width="100%"></a><br><b>Power tree</b><br><sub>From the input to each load</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-waveform-sine.svg"><img alt="Two periods of a sine voltage" src="skills/tech-schematics/assets/example-waveform-sine.svg" width="100%"></a><br><b>Waveform</b><br><sub>One analog signal in time</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-bode-low-pass.svg"><img alt="The gain and the phase of a low-pass filter" src="skills/tech-schematics/assets/example-bode-low-pass.svg" width="100%"></a><br><b>Bode plot</b><br><sub>Gain and phase against the frequency</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-spectrum-square-wave.svg"><img alt="The odd harmonics of a square wave" src="skills/tech-schematics/assets/example-spectrum-square-wave.svg" width="100%"></a><br><b>Spectrum</b><br><sub>The amplitude at each frequency</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-phasor-inductive-load.svg"><img alt="A voltage and a current 40 degrees behind it" src="skills/tech-schematics/assets/example-phasor-inductive-load.svg" width="100%"></a><br><b>Phasor diagram</b><br><sub>Sine quantities as arrows</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-polezero-filter.svg"><img alt="Two poles and one zero in the complex plane" src="skills/tech-schematics/assets/example-polezero-filter.svg" width="100%"></a><br><b>Pole-zero map</b><br><sub>Poles, zeros and stability</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-loadline-diode.svg"><img alt="The curve of a diode and a load line" src="skills/tech-schematics/assets/example-loadline-diode.svg" width="100%"></a><br><b>Characteristic</b><br><sub>A curve and its operating point</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-header-udp.svg"><img alt="The header of a UDP datagram" src="skills/tech-schematics/assets/example-header-udp.svg" width="100%"></a><br><b>Packet header</b><br><sub>A header in rows of 32 bits</sub></td>
   </tr>
 </table>
 
@@ -87,6 +99,12 @@ Each type has a complete example. Click one to open it.
   <tr>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-compare-fifo.svg"><img alt="A receiver without and with a FIFO" src="skills/tech-schematics/assets/example-compare-fifo.svg" width="100%"></a><br><b>Before and after</b><br><sub>The same thing in two states</sub></td>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-callout-transfer.svg"><img alt="Six lines of C code with three notes" src="skills/tech-schematics/assets/example-callout-transfer.svg" width="100%"></a><br><b>Annotated code</b><br><sub>A few lines of code with notes</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-encapsulation-tcp-ip.svg"><img alt="What four protocol layers add to a message" src="skills/tech-schematics/assets/example-encapsulation-tcp-ip.svg" width="100%"></a><br><b>Encapsulation</b><br><sub>What each layer adds</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-deployment-sensor-network.svg"><img alt="Three machines and the programs they run" src="skills/tech-schematics/assets/example-deployment-sensor-network.svg" width="100%"></a><br><b>Deployment diagram</b><br><sub>Which program runs where</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-datastructure-linked-list.svg"><img alt="A linked list of three nodes" src="skills/tech-schematics/assets/example-datastructure-linked-list.svg" width="100%"></a><br><b>Data structure</b><br><sub>Data linked in memory</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-stack-transfer.svg"><img alt="Three frames on a call stack" src="skills/tech-schematics/assets/example-stack-transfer.svg" width="100%"></a><br><b>Call stack</b><br><sub>The frames of the calls</sub></td>
   </tr>
 </table>
 
@@ -106,6 +124,22 @@ Each type has a complete example. Click one to open it.
   <tr>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-decision-bus.svg"><img alt="Two questions that lead to one of three buses" src="skills/tech-schematics/assets/example-decision-bus.svg" width="100%"></a><br><b>Decision tree</b><br><sub>A choice from a few questions</sub></td>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-pipeline-release.svg"><img alt="Five stages of a release in a row" src="skills/tech-schematics/assets/example-pipeline-release.svg" width="100%"></a><br><b>Pipeline</b><br><sub>Stages in a row</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-dataflow-measurement.svg"><img alt="Data from a sensor through two processes" src="skills/tech-schematics/assets/example-dataflow-measurement.svg" width="100%"></a><br><b>Data flow diagram</b><br><sub>Where data go</sub></td>
+  </tr>
+</table>
+
+**Mathematics and physics**
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-geometry-right-triangle.svg"><img alt="A right triangle with its sides and one angle" src="skills/tech-schematics/assets/example-geometry-right-triangle.svg" width="100%"></a><br><b>Geometry figure</b><br><sub>Points, sides and angles</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-numberline-interval.svg"><img alt="An interval on the number line" src="skills/tech-schematics/assets/example-numberline-interval.svg" width="100%"></a><br><b>Number line</b><br><sub>An interval, a range</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-vectors-sum.svg"><img alt="Two vectors and their sum" src="skills/tech-schematics/assets/example-vectors-sum.svg" width="100%"></a><br><b>Vector diagram</b><br><sub>Vectors with coordinates</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-probability-test.svg"><img alt="A probability tree of two events" src="skills/tech-schematics/assets/example-probability-test.svg" width="100%"></a><br><b>Probability tree</b><br><sub>Outcomes and their probabilities</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-forces-slope.svg"><img alt="A block on a slope with three forces" src="skills/tech-schematics/assets/example-forces-slope.svg" width="100%"></a><br><b>Force diagram</b><br><sub>The forces on one body</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-rays-converging-lens.svg"><img alt="Three rays through a converging lens" src="skills/tech-schematics/assets/example-rays-converging-lens.svg" width="100%"></a><br><b>Ray diagram</b><br><sub>Light through a lens</sub></td>
   </tr>
 </table>
 
@@ -121,6 +155,10 @@ Each type has a complete example. Click one to open it.
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-timeline-project.svg"><img alt="Four milestones of a project on one year" src="skills/tech-schematics/assets/example-timeline-project.svg" width="100%"></a><br><b>Timeline</b><br><sub>Dates in order</sub></td>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-gantt-board.svg"><img alt="Five tasks on eight weeks, with one milestone" src="skills/tech-schematics/assets/example-gantt-board.svg" width="100%"></a><br><b>Schedule</b><br><sub>Tasks with a start and an end</sub></td>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-linechart-build-time.svg"><img alt="The build time of six versions and a limit" src="skills/tech-schematics/assets/example-linechart-build-time.svg" width="100%"></a><br><b>Line chart</b><br><sub>Measured values in order</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-scatter-offset.svg"><img alt="Twelve measures and a fitted line" src="skills/tech-schematics/assets/example-scatter-offset.svg" width="100%"></a><br><b>Scatter plot</b><br><sub>Measured pairs and their trend</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-histogram-output-voltage.svg"><img alt="A histogram of nine classes" src="skills/tech-schematics/assets/example-histogram-output-voltage.svg" width="100%"></a><br><b>Histogram</b><br><sub>How many values in each class</sub></td>
   </tr>
 </table>
 

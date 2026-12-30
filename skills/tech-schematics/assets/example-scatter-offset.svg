@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Offset against temperature</title>
+  <desc id="ts-desc">A scatter plot of twelve measures of an offset voltage, in microvolts, against the temperature, from 0 to 80 degrees Celsius. A fitted line has a slope of 0.40 microvolts per degree.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: the origin is at (100,260). 1 degree is 5: x = 100 + 5 * T. 1 microvolt is 5: y = 260 - 5 * v. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="639" height="379"/>
+
+  <!-- GRID LINES -->
+  <path class="ts-light" d="M200,60 V260 M300,60 V260 M400,60 V260 M500,60 V260 M100,60 H500 M100,110 H500 M100,160 H500 M100,210 H500"/>
+
+  <!-- FITTED LINE: dashed, computed from the points (least squares). Write its equation near it. -->
+  <path class="ts-ref" d="M100,233.0 L500,74.5"/>
+  <text class="ts-small" x="330" y="236"><tspan class="ts-var">v</tspan> = 5.4 + 0.40 <tspan class="ts-var">T</tspan></text>
+
+  <!-- POINTS: one dot for each measure -->
+  <circle class="ts-dot" cx="100" cy="230" r="3.5"/>
+  <circle class="ts-dot" cx="150" cy="220" r="3.5"/>
+  <circle class="ts-dot" cx="175" cy="195" r="3.5"/>
+  <circle class="ts-dot" cx="200" cy="200" r="3.5"/>
+  <circle class="ts-dot" cx="250" cy="165" r="3.5"/>
+  <circle class="ts-dot" cx="275" cy="175" r="3.5"/>
+  <circle class="ts-dot" cx="300" cy="150" r="3.5"/>
+  <circle class="ts-dot" cx="350" cy="140" r="3.5"/>
+  <circle class="ts-dot" cx="375" cy="115" r="3.5"/>
+  <circle class="ts-dot" cx="400" cy="120" r="3.5"/>
+  <circle class="ts-dot" cx="450" cy="85" r="3.5"/>
+  <circle class="ts-dot" cx="500" cy="80" r="3.5"/>
+
+  <!-- AXES -->
+  <path class="ts-thin" d="M100,60 V260 H500"/>
+
+  <!-- NUMBERS AND NAMES ON THE AXES -->
+  <text class="ts-small ts-end" x="92" y="264">0</text>
+  <text class="ts-small ts-end" x="92" y="214">10</text>
+  <text class="ts-small ts-end" x="92" y="164">20</text>
+  <text class="ts-small ts-end" x="92" y="114">30</text>
+  <text class="ts-small ts-end" x="92" y="64">40</text>
+  <text class="ts-small ts-mid" x="100" y="278">0</text>
+  <text class="ts-small ts-mid" x="200" y="278">20</text>
+  <text class="ts-small ts-mid" x="300" y="278">40</text>
+  <text class="ts-small ts-mid" x="400" y="278">60</text>
+  <text class="ts-small ts-mid" x="500" y="278">80</text>
+  <text class="ts-text" x="100" y="44">Offset <tspan class="ts-var">v</tspan> (&#181;V)</text>
+  <text class="ts-text ts-mid" x="300" y="304">Temperature <tspan class="ts-var">T</tspan> (&#176;C)</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,330 H620"/>
+  <circle class="ts-dot" cx="217" cy="355" r="7"/>
+  <text class="ts-text" x="240" y="360">measure</text>
+  <path class="ts-ref" d="M319,355 H349"/>
+  <text class="ts-text" x="357" y="360">fitted line</text>
+</svg>

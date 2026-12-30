@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Output voltage of 79 boards</title>
+  <desc id="ts-desc">A histogram of the output voltage of 79 boards, in classes of 10 millivolts from 3.26 V to 3.34 V. The counts are 1, 3, 8, 15, 21, 16, 9, 4 and 2. The mean is 3.301 V.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: the bars stand on the axis at y=260 and touch each other. A class is 48 wide, from x=110.
+       1 board is 8: the top of a bar is at y = 260 - 8 * count. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="639" height="379"/>
+
+  <!-- GRID LINES -->
+  <path class="ts-light" d="M100,180 H560 M100,100 H560"/>
+
+  <!-- BARS: one rectangle for each class, with no space between two bars -->
+  <rect class="ts-main" x="110" y="252" width="48" height="8"/>
+  <rect class="ts-main" x="158" y="236" width="48" height="24"/>
+  <rect class="ts-main" x="206" y="196" width="48" height="64"/>
+  <rect class="ts-main" x="254" y="140" width="48" height="120"/>
+  <rect class="ts-main" x="302" y="92" width="48" height="168"/>
+  <rect class="ts-main" x="350" y="132" width="48" height="128"/>
+  <rect class="ts-main" x="398" y="188" width="48" height="72"/>
+  <rect class="ts-main" x="446" y="228" width="48" height="32"/>
+  <rect class="ts-main" x="494" y="244" width="48" height="16"/>
+
+  <!-- A VALUE THAT MATTERS: a dashed line and its name -->
+  <path class="ts-ref" d="M332.1,60 V260"/>
+  <text class="ts-small" x="340" y="70">mean 3.301 V</text>
+
+  <!-- AXES -->
+  <path class="ts-thin" d="M100,60 V260 H560"/>
+
+  <!-- NUMBERS AND NAMES ON THE AXES: the number under a bar is the middle of its class -->
+  <text class="ts-small ts-end" x="92" y="264">0</text>
+  <text class="ts-small ts-end" x="92" y="184">10</text>
+  <text class="ts-small ts-end" x="92" y="104">20</text>
+  <text class="ts-small ts-mid" x="134" y="278">3.26</text>
+  <text class="ts-small ts-mid" x="230" y="278">3.28</text>
+  <text class="ts-small ts-mid" x="326" y="278">3.30</text>
+  <text class="ts-small ts-mid" x="422" y="278">3.32</text>
+  <text class="ts-small ts-mid" x="518" y="278">3.34</text>
+  <text class="ts-text" x="100" y="44">Number of boards</text>
+  <text class="ts-text ts-mid" x="330" y="304">Output voltage (V)</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,330 H620"/>
+  <rect class="ts-main" x="159" y="347" width="30" height="16"/>
+  <text class="ts-text" x="197" y="360">boards in a class of 10 mV</text>
+  <path class="ts-ref" d="M414,355 H444"/>
+  <text class="ts-text" x="452" y="360">mean</text>
+</svg>

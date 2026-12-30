@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrum of a square wave</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 640px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 320" width="640" height="320" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Spectrum of a square wave</title>
+  <desc id="ts-desc">The amplitude of the harmonics of a square wave of frequency f0. Only the odd harmonics exist: 1 at f0, 1/3 at 3 f0, 1/5 at 5 f0, 1/7 at 7 f0 and 1/9 at 9 f0.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the frequency axis is at y=240. One harmonic is 50: the harmonic k is at x = 100 + 50 * k.
+       An amplitude of 1 is 170: y = 240 - 170 * amplitude. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="639" height="319"/>
+
+  <!-- GRID LINES: one light line for each number on the amplitude axis -->
+  <path class="ts-light" d="M100,70 H590 M100,155 H590"/>
+
+  <!-- LINES OF THE SPECTRUM: one vertical line for each frequency, with a dot at its top and its value above -->
+  <path class="ts-wire" d="M150,240 V70"/>
+  <circle class="ts-dot" cx="150" cy="70" r="3.5"/>
+  <text class="ts-small ts-mid" x="150" y="60">1</text>
+  <path class="ts-wire" d="M250,240 V183"/>
+  <circle class="ts-dot" cx="250" cy="183" r="3.5"/>
+  <text class="ts-small ts-mid" x="250" y="173">1/3</text>
+  <path class="ts-wire" d="M350,240 V206"/>
+  <circle class="ts-dot" cx="350" cy="206" r="3.5"/>
+  <text class="ts-small ts-mid" x="350" y="196">1/5</text>
+  <path class="ts-wire" d="M450,240 V216"/>
+  <circle class="ts-dot" cx="450" cy="216" r="3.5"/>
+  <text class="ts-small ts-mid" x="450" y="206">1/7</text>
+  <path class="ts-wire" d="M550,240 V221"/>
+  <circle class="ts-dot" cx="550" cy="221" r="3.5"/>
+  <text class="ts-small ts-mid" x="550" y="211">1/9</text>
+
+  <!-- AXES -->
+  <path class="ts-thin" d="M100,240 V40" marker-end="url(#ts-arrow)"/>
+  <path class="ts-thin" d="M100,240 H600" marker-end="url(#ts-arrow)"/>
+
+  <!-- NUMBERS AND NAMES ON THE AXES -->
+  <text class="ts-small ts-end" x="92" y="244">0</text>
+  <text class="ts-small ts-end" x="92" y="159">0.5</text>
+  <text class="ts-small ts-end" x="92" y="74">1</text>
+  <text class="ts-small ts-mid" x="150" y="258"><tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">0</tspan></text>
+  <text class="ts-small ts-mid" x="250" y="258">3<tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">0</tspan></text>
+  <text class="ts-small ts-mid" x="350" y="258">5<tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">0</tspan></text>
+  <text class="ts-small ts-mid" x="450" y="258">7<tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">0</tspan></text>
+  <text class="ts-small ts-mid" x="550" y="258">9<tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">0</tspan></text>
+  <text class="ts-text" x="112" y="38">Amplitude, relative to the first harmonic</text>
+  <text class="ts-text ts-mid" x="350" y="290">Frequency</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Spectrum of a square wave of frequency <i>f</i><sub>0</sub>. Only the odd harmonics exist, and the harmonic <i>k</i> has an amplitude of 1/<i>k</i>.</figcaption>
+</figure>
+</body>
+</html>

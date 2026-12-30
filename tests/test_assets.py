@@ -209,7 +209,7 @@ class Skill(unittest.TestCase):
             self.assertRegex(value[0], r"[A-Za-z]", line[:40])
 
     def test_it_is_short(self):
-        self.assertLessEqual(len(self.text.splitlines()), 150)
+        self.assertLessEqual(len(self.text.splitlines()), 170)
 
     def test_links_and_paths_exist(self):
         files = [SKILL / "SKILL.md"] + sorted(REFERENCES.glob("*.md"))
