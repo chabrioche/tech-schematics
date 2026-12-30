@@ -17,7 +17,7 @@
     "electronics",
     "scientific-figure"
   ],
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "main": "./hooks/opencode.mjs",
   "exports": {

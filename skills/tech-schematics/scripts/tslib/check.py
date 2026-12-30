@@ -353,6 +353,42 @@ def content_box(drawing):
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
+_EXAMPLE_TEXTS = {}
+
+
+def example_texts():
+    """For each example: the set of its texts with their places."""
+    if not _EXAMPLE_TEXTS:
+        for path in sorted(skill.ASSETS.glob("example-*.svg")):
+            try:
+                drawing = svgdoc.Drawing(path.read_bytes())
+            except svgdoc.ParseError:
+                continue
+            _EXAMPLE_TEXTS[path.name] = {(t.string, round(t.x), round(t.y)) for t in drawing.texts if t.use is None}
+    return _EXAMPLE_TEXTS
+
+
+def check_leftover(drawing, findings, own_name=None):
+    """A schematic must not still be the example that it was copied from."""
+    words = [t for t in drawing.texts if t.use is None and len(t.string) >= 2 and any(c.isalpha() for c in t.string)]
+    if len(words) < 3:
+        return
+    best = None
+    for name, texts in example_texts().items():
+        if name == own_name:
+            return
+        same = [t for t in words if (t.string, round(t.x), round(t.y)) in texts]
+        if best is None or len(same) > len(best[1]):
+            best = (name, same)
+    if best and len(best[1]) >= 3 and len(best[1]) >= 0.6 * len(words):
+        name, same = best
+        findings.append(Finding("error", "example", same[0].line,
+                                "%d of the %d texts are still the ones of %s: %s."
+                                % (len(same), len(words), name, ", ".join(quote(t.string, 20) for t in same[:5])),
+                                "The file is still the example. Replace its boxes, lines and texts with the things "
+                                "of the request, and delete what the request does not have."))
+
+
 def check(source, own_name=None):
     """All the findings for the bytes of one file."""
     findings = []
@@ -364,5 +400,6 @@ def check(source, own_name=None):
     check_structure(drawing, findings, own_name)
     if drawing.root.tag == "svg":
         check_layout(drawing, findings)
+        check_leftover(drawing, findings, own_name)
     findings.sort(key=lambda f: (f.level != "error", f.line or 0))
     return drawing, findings

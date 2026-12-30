@@ -37,7 +37,7 @@ class FormulaError(Exception):
 def formula(text):
     """A function of one variable from a formula such as '1/sqrt(1+(f/1000)**2)'. Only arithmetic is allowed."""
     try:
-        tree = ast.parse(text.replace("^", "**"), mode="eval")
+        tree = ast.parse(text.strip().replace("^", "**"), mode="eval")
     except SyntaxError:
         raise FormulaError("cannot read the formula %r. Write it as in Python: 2*x**2 + 1, sin(2*pi*t), db(1/(1+j*f/1000))" % text)
     for node in ast.walk(tree):

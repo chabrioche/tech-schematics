@@ -133,7 +133,17 @@ def cmd_curve(args):
         y_axis = axis(args.y, args.py, args.logy, "y")
         path = calc.curve(function, x_axis, y_axis, args.n, args.cls if args.cls.startswith("ts-") else "ts-" + args.cls)
         if not path:
-            return fail("the curve is never inside the y range %s to %s. Check the formula and --y." % (short(args.y[0]), short(args.y[1])))
+            values = []
+            for index in range(101):
+                try:
+                    values.append(function(x_axis.value(index / 100)))
+                except (ValueError, ZeroDivisionError, OverflowError):
+                    pass
+            gives = " On this range of x the formula gives values from %s to %s." % (
+                short(float("%.3g" % min(values))), short(float("%.3g" % max(values)))) if values else ""
+            return fail("the curve is never inside the y range %s to %s.%s Check the formula and --y. "
+                        "An angle is in radians: for degrees write deg(atan(...)) or phase(...)."
+                        % (short(args.y[0]), short(args.y[1]), gives))
         print(path)
         low, high = sorted(args.y)
         cut = []
@@ -410,6 +420,11 @@ abs min max, db(v) = 20*log10(|v|), phase(v) in degrees. Constants: pi, e, j."""
     p.add_argument("file")
     p.set_defaults(run=cmd_dark)
 
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # A formula or a list of points can start with a minus sign: it is not an option
+    if len(argv) > 1 and argv[0] in ("curve", "points", "width") and argv[1].startswith("-") and \
+            not argv[1].startswith("--") and argv[1] not in ("-h",):
+        argv[1] = " " + argv[1]
     args = parser.parse_args(argv)
     if not getattr(args, "run", None):
         print(__doc__)
