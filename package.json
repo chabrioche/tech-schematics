@@ -1,0 +1,12 @@
+{
+  "name": "tech-schematics",
+  "description": "A skill that draws technical schematics. This file is for the OpenCode plugin.",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./hooks/opencode.mjs",
+  "exports": {
+    ".": "./hooks/opencode.mjs"
+  },
+  "repository": "github:chabrioche/tech-schematics",
+  "license": "MIT"
+}
