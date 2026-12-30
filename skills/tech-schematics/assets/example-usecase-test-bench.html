@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who uses the test bench</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 700px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 700 340" width="700" height="340" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Who uses the test bench</title>
+  <desc id="ts-desc">A use case diagram. The operator runs a test and reads the report. The engineer reads the report, calibrates the bench and updates the firmware.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: the system is a frame in the centre. One use case every 60, from y=90.
+       The actors are outside the frame, at its left and at its right. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="699" height="339"/>
+
+  <!-- SYSTEM: a frame with its name in bold at the top -->
+  <rect class="ts-tool" x="180" y="30" width="340" height="280"/>
+  <text class="ts-name ts-mid" x="350" y="54">Test bench</text>
+
+  <!-- LINKS: a thin line from an actor to each thing that this actor does. Draw them before the use cases. -->
+  <path class="ts-thin" d="M104,165 L250,90 M104,165 L250,150"/>
+  <path class="ts-thin" d="M596,165 L450,150 M596,165 L450,210 M596,165 L450,270"/>
+
+  <!-- USE CASES: an ellipse with a verb first -->
+  <ellipse class="ts-part" cx="350" cy="90" rx="100" ry="22"/>
+  <text class="ts-text ts-mid" x="350" y="95">Run a test</text>
+  <ellipse class="ts-part" cx="350" cy="150" rx="100" ry="22"/>
+  <text class="ts-text ts-mid" x="350" y="155">Read the report</text>
+  <ellipse class="ts-part" cx="350" cy="210" rx="100" ry="22"/>
+  <text class="ts-text ts-mid" x="350" y="215">Calibrate the bench</text>
+  <ellipse class="ts-part" cx="350" cy="270" rx="100" ry="22"/>
+  <text class="ts-text ts-mid" x="350" y="275">Update the firmware</text>
+
+  <!-- ACTORS: a small figure and a name -->
+  <circle class="ts-part" cx="80" cy="140" r="10"/>
+  <path class="ts-wire" d="M80,150 V185 M62,162 H98 M80,185 L66,210 M80,185 L94,210"/>
+  <text class="ts-text ts-mid" x="80" y="232">Operator</text>
+  <circle class="ts-part" cx="620" cy="140" r="10"/>
+  <path class="ts-wire" d="M620,150 V185 M602,162 H638 M620,185 L606,210 M620,185 L634,210"/>
+  <text class="ts-text ts-mid" x="620" y="232">Engineer</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Who uses the test bench, and for what.</figcaption>
+</figure>
+</body>
+</html>

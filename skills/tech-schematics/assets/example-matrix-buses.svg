@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 220" width="740" height="220" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Three serial buses</title>
+  <desc id="ts-desc">A table that compares SPI, I2C and UART: the number of wires, the speed, the number of devices on one bus, and if the bus has a clock wire.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one row every 40. The head is a tinted band of 40. Each text starts 12 after the start of its column.
+       The first column holds the names of the things that the table compares. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="739" height="219"/>
+
+  <!-- TABLE: its frame, the band of its head, and a thin line between two rows -->
+  <rect class="ts-part" x="40" y="30" width="660" height="160"/>
+  <rect class="ts-tool" x="40" y="30" width="660" height="40"/>
+  <path class="ts-thin" d="M40,110 H700 M40,150 H700"/>
+
+  <!-- TEXT: the names of the columns and of the rows in bold, the values in plain text -->
+  <text class="ts-name" x="52" y="56">Bus</text>
+  <text class="ts-name" x="162" y="56">Wires</text>
+  <text class="ts-name" x="252" y="56">Speed</text>
+  <text class="ts-name" x="432" y="56">Devices on one bus</text>
+  <text class="ts-name" x="602" y="56">Clock wire</text>
+  <text class="ts-name" x="52" y="96">SPI</text>
+  <text class="ts-text" x="162" y="96">4</text>
+  <text class="ts-text" x="252" y="96">tens of Mbit/s</text>
+  <text class="ts-text" x="432" y="96">one for each select wire</text>
+  <text class="ts-text" x="602" y="96">yes</text>
+  <text class="ts-name" x="52" y="136">I2C</text>
+  <text class="ts-text" x="162" y="136">2</text>
+  <text class="ts-text" x="252" y="136">up to 3.4 Mbit/s</text>
+  <text class="ts-text" x="432" y="136">up to 112</text>
+  <text class="ts-text" x="602" y="136">yes</text>
+  <text class="ts-name" x="52" y="176">UART</text>
+  <text class="ts-text" x="162" y="176">2</text>
+  <text class="ts-text" x="252" y="176">up to a few Mbit/s</text>
+  <text class="ts-text" x="432" y="176">2, point to point</text>
+  <text class="ts-text" x="602" y="176">no</text>
+</svg>

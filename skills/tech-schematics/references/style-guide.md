@@ -4,30 +4,34 @@ This file is the only source of the style. Every schematic has the same `<style>
 To change the look of all schematics, change this block, then copy it into each file.
 
 The style is the one of a figure in a scientific article or in a good course: thin dark lines, white boxes, two
-pale tints that have a meaning, a clear sans-serif font, quantities in italics, and no decoration.
+grays that have a meaning, a clear sans-serif font, quantities in italics, and no decoration.
+
+The style has no colour: black, white and gray only. A schematic like this fits in any document, on screen and
+in print. Colour is an option: see "Add a colour" below.
 
 ## The style block
 
 ```css
 /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
 .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
-.ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
-.ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-.ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
-.ts-dot   { fill: #101a33; }
-.ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
-.ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
-.ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
-.ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-.ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-.ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-.ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
-.ts-text  { font-size: 14px; fill: #101a33; }
-.ts-small { font-size: 12px; fill: #101a33; }
+.ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+.ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+.ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+.ts-dot   { fill: #111111; }
+.ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+.ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+.ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+.ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+.ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+.ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+.ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+.ts-text  { font-size: 14px; fill: #111111; }
+.ts-small { font-size: 12px; fill: #111111; }
+.ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
 .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
 .ts-sub   { font-size: 70%; font-style: normal; }
 .ts-mid   { text-anchor: middle; }
@@ -42,8 +46,8 @@ pale tints that have a meaning, a clear sans-serif font, quantities in italics, 
 | `ts-paper` | The first rectangle of the drawing: a white background and a thin frame that separates the schematic from the text around it. |
 | `ts-wire` | A wire, a signal, a link, a line of a symbol. |
 | `ts-part` | A white shape with a dark outline: a part, a box, a value of a bus. |
-| `ts-main` | The same shape in pale blue: the main thing of the schematic. |
-| `ts-tool` | The same shape in pale gray: a second kind of thing. |
+| `ts-main` | The same shape in gray: the main thing of the schematic. |
+| `ts-tool` | The same shape in light gray: a second kind of thing. |
 | `ts-tag` | The small circle of a number. |
 | `ts-dot` | A filled shape: a junction, an arrow head, a point. |
 | `ts-thin` | A thin line: an extension line, the bar of a fraction, an axis, a line inside a table. |
@@ -56,6 +60,7 @@ pale tints that have a meaning, a clear sans-serif font, quantities in italics, 
 | `ts-name` | The name of a box, in bold. |
 | `ts-text` | A label. |
 | `ts-small` | A smaller label: a value, a condition, a few words under a name. |
+| `ts-code` | Code, a file name, a command: in a font where each letter has the same width. |
 | `ts-var` | A quantity, in italics and with serifs. On a `<tspan>`. |
 | `ts-sub` | An index, upright and smaller. On a `<tspan>` with `dy="3"`. |
 | `ts-mid`, `ts-end` | A text that is centred on its `x`, or that ends at its `x`. |
@@ -65,7 +70,7 @@ pale tints that have a meaning, a clear sans-serif font, quantities in italics, 
 - **A tint has a meaning, and the key says it.** Use `ts-main` for the main kind of thing and `ts-tool` for a
   second kind. Keep the same meaning in every schematic of a document. If a tint would mean nothing, do not use
   it: draw every box in white.
-- **At most three kinds of boxes:** white, pale blue and pale gray. For another difference, use the kind of line
+- **At most three kinds of boxes:** white, gray and light gray. For another difference, use the kind of line
   (solid, dashed, dotted, hatched) or the shape.
 - **A schematic must stay readable in black and white.** A tint never carries alone something that the reader
   must know: a name, a line style or a shape says it too.
@@ -137,6 +142,21 @@ Two texts, centred on the same `x`, and one thin line between them:
 <text class="ts-text ts-mid" x="534" y="336"><tspan class="ts-var">R</tspan><tspan class="ts-sub" dy="3">1</tspan></text>
 ```
 
+## Add a colour
+
+The style has no colour, and most schematics need none. Add one only when the user asks for it, or when the
+document already has an accent colour and the user wants the schematics to match.
+
+- **Change one line of the style block:** the `fill` of `.ts-main`. For example `fill: #c9daf2;` for a pale blue.
+- **Take a pale version of the colour,** so that black text stays easy to read on it. If the user gives a strong
+  colour, mix it with white first.
+- **One colour for a whole document.** The lines, the text and `ts-tool` stay black and gray.
+- **Never put a colour on an element,** and never add a class for a second colour.
+- **Say in the comment of the style block** which line you changed, so that the next person sees it.
+
+The colour keeps the meaning of `ts-main`: the main kind of thing. The key still explains it, and the schematic
+must still be clear when it is printed in black and white.
+
 ## A dark version
 
 A page with a dark background needs a dark schematic. Because the whole look is in the style block, the dark
@@ -146,23 +166,24 @@ its `<style>` block with this one. Change nothing else.
 ```css
 /* STYLE, dark version: for a file name-dark.svg. Only the colours change. */
 .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
-.ts-paper { fill: #0d1117; stroke: #3d4861; stroke-width: 1; }
-.ts-wire  { fill: none; stroke: #f0f6fc; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-.ts-part  { fill: #0d1117; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-main  { fill: #1f4a8f; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-tool  { fill: #2b3448; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-tag   { fill: #0d1117; stroke: #f0f6fc; stroke-width: 0.75; }
-.ts-dot   { fill: #f0f6fc; }
-.ts-thin  { fill: none; stroke: #f0f6fc; stroke-width: 0.75; }
-.ts-light { fill: none; stroke: #3d4861; stroke-width: 1; }
-.ts-ref   { fill: none; stroke: #f0f6fc; stroke-width: 0.75; stroke-dasharray: 5 3; }
-.ts-guide { fill: none; stroke: #f0f6fc; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-.ts-dim   { fill: none; stroke: #f0f6fc; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-.ts-flow  { fill: none; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-.ts-hatch { fill: url(#ts-hatch); stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-name  { font-size: 16px; font-weight: 700; fill: #f0f6fc; }
-.ts-text  { font-size: 14px; fill: #f0f6fc; }
-.ts-small { font-size: 12px; fill: #f0f6fc; }
+.ts-paper { fill: #111111; stroke: #555555; stroke-width: 1; }
+.ts-wire  { fill: none; stroke: #f2f2f2; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+.ts-part  { fill: #111111; stroke: #f2f2f2; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-main  { fill: #5c5c5c; stroke: #f2f2f2; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tool  { fill: #2e2e2e; stroke: #f2f2f2; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tag   { fill: #111111; stroke: #f2f2f2; stroke-width: 0.75; }
+.ts-dot   { fill: #f2f2f2; }
+.ts-thin  { fill: none; stroke: #f2f2f2; stroke-width: 0.75; }
+.ts-light { fill: none; stroke: #555555; stroke-width: 1; }
+.ts-ref   { fill: none; stroke: #f2f2f2; stroke-width: 0.75; stroke-dasharray: 5 3; }
+.ts-guide { fill: none; stroke: #f2f2f2; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+.ts-dim   { fill: none; stroke: #f2f2f2; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+.ts-flow  { fill: none; stroke: #f2f2f2; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+.ts-hatch { fill: url(#ts-hatch); stroke: #f2f2f2; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-name  { font-size: 16px; font-weight: 700; fill: #f2f2f2; }
+.ts-text  { font-size: 14px; fill: #f2f2f2; }
+.ts-small { font-size: 12px; fill: #f2f2f2; }
+.ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #f2f2f2; }
 .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
 .ts-sub   { font-size: 70%; font-style: normal; }
 .ts-mid   { text-anchor: middle; }

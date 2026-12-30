@@ -47,3 +47,4 @@
 ## Example
 
 - `assets/example-tree-modules.svg` and `.html`: a root, three children and two grandchildren.
+- `assets/example-tree-files.svg` and `.html`: a tree of folders and files, as an indented list with thin lines. Use it for a file tree.

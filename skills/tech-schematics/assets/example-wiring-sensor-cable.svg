@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Cable between a board and a sensor</title>
+  <desc id="ts-desc">A cable of four wires between the connector J1 of a board and the connector J2 of a sensor. J1 pin 1 VCC goes to J2 pin 2, J1 pin 2 GND to J2 pin 1, J1 pin 3 SDA to J2 pin 4, J1 pin 4 SCL to J2 pin 3.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one connector at each side, 120 wide. One pin every 40, from y=100.
+       A wire leaves a pin, goes 100 straight, changes row on 80, then goes 100 straight to its pin. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="299"/>
+
+  <!-- WIRES: one line for each wire, from pin to pin, with its colour as a word above its start -->
+  <path class="ts-wire" d="M220,100 H320 L400,140 H500"/>
+  <text class="ts-small ts-mid" x="270" y="94">red</text>
+  <path class="ts-wire" d="M220,140 H320 L400,100 H500"/>
+  <text class="ts-small ts-mid" x="270" y="134">black</text>
+  <path class="ts-wire" d="M220,180 H320 L400,220 H500"/>
+  <text class="ts-small ts-mid" x="270" y="174">white</text>
+  <path class="ts-wire" d="M220,220 H320 L400,180 H500"/>
+  <text class="ts-small ts-mid" x="270" y="214">green</text>
+
+  <!-- CONNECTORS: a tinted rectangle, a thin line that separates the numbers from the names -->
+  <rect class="ts-tool" x="120" y="70" width="100" height="180"/>
+  <rect class="ts-tool" x="500" y="70" width="100" height="180"/>
+  <path class="ts-thin" d="M190,70 V250 M530,70 V250"/>
+  <text class="ts-name ts-mid" x="170" y="46">J1</text>
+  <text class="ts-small ts-mid" x="170" y="62">board, 4 pins</text>
+  <text class="ts-name ts-mid" x="550" y="46">J2</text>
+  <text class="ts-small ts-mid" x="550" y="62">sensor, 4 pins</text>
+
+  <!-- PINS: the number at the side of the wire, the name of the signal at the other side -->
+  <text class="ts-small ts-mid" x="205" y="104">1</text><text class="ts-text" x="130" y="105">VCC</text>
+  <text class="ts-small ts-mid" x="205" y="144">2</text><text class="ts-text" x="130" y="145">GND</text>
+  <text class="ts-small ts-mid" x="205" y="184">3</text><text class="ts-text" x="130" y="185">SDA</text>
+  <text class="ts-small ts-mid" x="205" y="224">4</text><text class="ts-text" x="130" y="225">SCL</text>
+  <text class="ts-small ts-mid" x="515" y="104">1</text><text class="ts-text ts-end" x="590" y="105">GND</text>
+  <text class="ts-small ts-mid" x="515" y="144">2</text><text class="ts-text ts-end" x="590" y="145">VCC</text>
+  <text class="ts-small ts-mid" x="515" y="184">3</text><text class="ts-text ts-end" x="590" y="185">SCL</text>
+  <text class="ts-small ts-mid" x="515" y="224">4</text><text class="ts-text ts-end" x="590" y="225">SDA</text>
+
+  <!-- CABLE: its name, its length, its wires -->
+  <text class="ts-small ts-mid" x="360" y="278">Cable W1: 4 wires of 0.25 mm&#178;, 300 mm</text>
+</svg>

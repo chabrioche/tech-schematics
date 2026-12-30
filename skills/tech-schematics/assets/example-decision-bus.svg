@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Choice of a serial bus</title>
+  <desc id="ts-desc">A decision tree. More than two devices? If no: UART. If yes: is the speed above 1 Mbit/s? If yes: SPI. If no: I2C.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: one level every 100. A question is 220 by 44, an answer is 120 by 44.
+       The two branches of a question go down, one at each side. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="339"/>
+
+  <!-- BRANCHES: from the bottom of a question, down 26, across, then down to the next node -->
+  <path class="ts-flow" d="M360,74 V100 H170 V130"/>
+  <path class="ts-flow" d="M360,74 V100 H530 V130"/>
+  <path class="ts-flow" d="M530,174 V200 H440 V230"/>
+  <path class="ts-flow" d="M530,174 V200 H620 V230"/>
+
+  <!-- QUESTIONS: tinted, with a question that has two answers -->
+  <rect class="ts-main" x="250" y="30" width="220" height="44"/>
+  <text class="ts-text ts-mid" x="360" y="57">More than two devices?</text>
+  <rect class="ts-main" x="420" y="130" width="220" height="44"/>
+  <text class="ts-text ts-mid" x="530" y="157">Speed above 1 Mbit/s?</text>
+
+  <!-- RESULTS: gray, with the name of the choice in bold -->
+  <rect class="ts-tool" x="110" y="130" width="120" height="44"/>
+  <text class="ts-name ts-mid" x="170" y="158">UART</text>
+  <rect class="ts-tool" x="380" y="230" width="120" height="44"/>
+  <text class="ts-name ts-mid" x="440" y="258">SPI</text>
+  <rect class="ts-tool" x="560" y="230" width="120" height="44"/>
+  <text class="ts-name ts-mid" x="620" y="258">I2C</text>
+
+  <!-- ANSWERS: above each branch -->
+  <text class="ts-small ts-mid" x="265" y="94">no</text>
+  <text class="ts-small ts-mid" x="445" y="94">yes</text>
+  <text class="ts-small ts-mid" x="482" y="194">yes</text>
+  <text class="ts-small ts-mid" x="578" y="194">no</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,290 H700"/>
+  <rect class="ts-main" x="257" y="307" width="30" height="16"/>
+  <text class="ts-text" x="295" y="320">question</text>
+  <rect class="ts-tool" x="381" y="307" width="30" height="16"/>
+  <text class="ts-text" x="419" y="320">result</text>
+</svg>

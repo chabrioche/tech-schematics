@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What each kind of test finds</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 560px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 560 330" width="560" height="330" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">What each kind of test finds</title>
+  <desc id="ts-desc">Two sets that overlap: simulation and hardware test. Only simulation sees every signal at every cycle. Only a hardware test shows real timing and analog effects. Both find functional bugs.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: two circles of radius 100, with their centres 120 apart, at (220,160) and (340,160).
+       They cross at x=280, 80 above and 80 under the centres. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="559" height="329"/>
+
+  <!-- SETS: the two circles, then the part that they share, then the two outlines again -->
+  <circle class="ts-part" cx="220" cy="160" r="100"/>
+  <circle class="ts-part" cx="340" cy="160" r="100"/>
+  <path class="ts-main" d="M280,80 A100,100 0 0 1 280,240 A100,100 0 0 1 280,80 Z"/>
+  <circle class="ts-wire" cx="220" cy="160" r="100"/>
+  <circle class="ts-wire" cx="340" cy="160" r="100"/>
+
+  <!-- NAMES OF THE SETS: in bold, above each circle -->
+  <text class="ts-name ts-mid" x="180" y="46">Simulation</text>
+  <text class="ts-name ts-mid" x="380" y="46">Hardware test</text>
+
+  <!-- CONTENT: a few words in each of the three parts -->
+  <text class="ts-small ts-mid" x="172" y="150">every signal</text>
+  <text class="ts-small ts-mid" x="172" y="168">at every cycle</text>
+  <text class="ts-small ts-mid" x="280" y="150">functional</text>
+  <text class="ts-small ts-mid" x="280" y="168">bugs</text>
+  <text class="ts-small ts-mid" x="388" y="150">real timing,</text>
+  <text class="ts-small ts-mid" x="388" y="168">analog effects</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,280 H540"/>
+  <rect class="ts-main" x="214" y="297" width="30" height="16"/>
+  <text class="ts-text" x="252" y="310">found by both</text>
+</svg>
+  <figcaption><b>Figure 1.</b> What simulation and hardware tests find. The two kinds of test overlap, and each one finds things that the other cannot.</figcaption>
+</figure>
+</body>
+</html>
