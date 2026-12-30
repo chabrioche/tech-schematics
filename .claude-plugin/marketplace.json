@@ -1,13 +1,32 @@
 {
   "name": "tech-schematics",
-  "owner": { "name": "Pierre", "url": "https://github.com/chabrioche" },
-  "description": "The tech-schematics skill, as a plugin.",
+  "owner": {
+    "name": "Pierre",
+    "url": "https://github.com/chabrioche"
+  },
+  "description": "Tech Schematics: an agent skill that draws technical diagrams as SVG files.",
   "plugins": [
     {
       "name": "tech-schematics",
       "source": "./",
-      "description": "Draws clean technical schematics in the style of a scientific publication, from examples that your agent adapts: circuits, timing diagrams, block diagrams, state machines and more, as SVG files.",
-      "category": "productivity"
+      "description": "Agent skill that draws technical diagrams as SVG files, in the style of a figure in a scientific article: circuit diagrams, timing diagrams, block diagrams, state machines, flowcharts, sequence diagrams and more than 50 other types, each from an example that your agent adapts.",
+      "category": "productivity",
+      "keywords": [
+        "agent-skill",
+        "skill",
+        "diagram",
+        "schematic",
+        "svg",
+        "technical-documentation",
+        "circuit-diagram",
+        "timing-diagram",
+        "block-diagram",
+        "state-machine",
+        "flowchart",
+        "sequence-diagram",
+        "electronics",
+        "scientific-figure"
+      ]
     }
   ]
 }
