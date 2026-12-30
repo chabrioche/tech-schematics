@@ -20,7 +20,8 @@ HTML_FILES = sorted(ASSETS.glob("*.html"))
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 # Attributes that set a look on one element. The look belongs to the style block.
-LOOK_ATTRIBUTES = {"style", "fill", "stroke", "stroke-width", "font-family", "font-size", "color"}
+LOOK_ATTRIBUTES = {"style", "fill", "stroke", "stroke-width", "font-family", "font-size", "font-weight", "color",
+                   "opacity", "fill-opacity", "stroke-opacity", "stroke-dasharray"}
 
 
 def style_block_of_guide():
@@ -146,6 +147,38 @@ class Assets(unittest.TestCase):
                     if name in shapes:
                         self.assertIn(shapes[name], text, f"#{name} differs from symbols.md")
 
+    def test_each_drawing_starts_with_its_frame(self):
+        """The first shape is the ts-paper rectangle, half a unit inside the drawing."""
+        for drawing in SVG_FILES:
+            with self.subTest(file=drawing.name):
+                root = ET.parse(drawing).getroot()
+                width, height = int(root.get("width")), int(root.get("height"))
+                self.assertEqual(root.get("viewBox"), f"0 0 {width} {height}")
+                shapes = [e for e in root if e.tag.replace(SVG_NS, "") not in ("title", "desc", "style", "defs")]
+                frame = shapes[0]
+                self.assertEqual(frame.get("class"), "ts-paper")
+                self.assertEqual((frame.get("x"), frame.get("y")), ("0.5", "0.5"))
+                self.assertEqual((frame.get("width"), frame.get("height")), (str(width - 1), str(height - 1)))
+
+    def test_no_id_outside_defs(self):
+        """Two schematics on one page must not share an id. Only the title, the description and <defs> have one."""
+        for drawing in SVG_FILES:
+            with self.subTest(file=drawing.name):
+                root = ET.parse(drawing).getroot()
+                for child in root:
+                    if child.tag.replace(SVG_NS, "") in ("title", "desc", "defs"):
+                        continue
+                    for element in child.iter():
+                        self.assertIsNone(element.get("id"), f"id {element.get('id')} is outside <defs>")
+
+    def test_dark_style_changes_only_the_colours(self):
+        text = (REFERENCES / "style-guide.md").read_text(encoding="utf-8")
+        light, dark = re.findall(r"```css\n(.*?)```", text, re.S)[:2]
+        colour = re.compile(r"#[0-9a-f]{6}")
+        light_rules = [colour.sub("#", line) for line in light.splitlines()[1:]]
+        dark_rules = [colour.sub("#", line) for line in dark.splitlines()[1:]]
+        self.assertEqual(light_rules, dark_rules)
+
     def test_template_has_every_symbol(self):
         reference = (REFERENCES / "symbols.md").read_text(encoding="utf-8")
         names = set(re.findall(r"^### (\S+)$", reference, re.M))
@@ -172,6 +205,8 @@ class Skill(unittest.TestCase):
         files = [SKILL / "SKILL.md"] + sorted(REFERENCES.glob("*.md"))
         for file in files:
             text = file.read_text(encoding="utf-8")
+            # An address inside a block of code is an example, not a link.
+            text = re.sub(r"```.*?```", "", text, flags=re.S)
             for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", text):
                 if target.startswith("http"):
                     continue
@@ -189,6 +224,22 @@ class Skill(unittest.TestCase):
             with self.subTest(type=name):
                 self.assertIn(f"references/{reference.name}", self.text)
                 self.assertTrue(list(ASSETS.glob(f"example-{name}-*.svg")), f"no example for {name}")
+
+    def test_each_example_has_its_type(self):
+        for example in ASSETS.glob("example-*.svg"):
+            name = example.stem.split("-")[1]
+            with self.subTest(example=example.name):
+                self.assertTrue((REFERENCES / f"type-{name}.md").exists(), f"no reference for the type {name}")
+                self.assertIn(f"`assets/{example.stem}`", self.text, "the example is not in the table of SKILL.md")
+                reference = (REFERENCES / f"type-{name}.md").read_text(encoding="utf-8")
+                self.assertIn(f"`assets/{example.name}`", reference, "the reference does not name its example")
+
+    def test_each_reference_has_the_same_sections(self):
+        for reference in sorted(REFERENCES.glob("type-*.md")):
+            text = reference.read_text(encoding="utf-8")
+            with self.subTest(type=reference.name):
+                for part in ("**Best for:**", "**Not for:**", "## Anti-patterns", "## Check list", "## Example"):
+                    self.assertIn(part, text)
 
     def test_license_is_in_the_skill(self):
         self.assertEqual((SKILL / "LICENSE.txt").read_bytes(), (ROOT / "LICENSE").read_bytes())

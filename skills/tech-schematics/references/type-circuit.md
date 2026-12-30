@@ -15,6 +15,7 @@ schematic for each.
 - **Every pin and every corner is on a multiple of 20.** Leave at least 40 between two parts.
 - **A wire that crosses another one does not touch it.** Wires that touch have a `junction` dot. Move a part to
   avoid a crossing: most small circuits need none.
+- **Parts are white.** A circuit has no tint and no key: the symbols say everything.
 - **Each ground has its own symbol.** Do not draw a long ground wire across the schematic.
 - **An input or an output that goes out of the schematic ends with a `terminal`.**
 

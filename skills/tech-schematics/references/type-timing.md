@@ -25,6 +25,7 @@ transfer, draw the first and the last periods and cut the middle with two short 
 | An active edge of the clock | A dotted line (`ts-guide`) through all the rows, on each one. |
 | A timing parameter | Two thin extension lines, one dimension line (`ts-dim`), and its name. |
 | The time axis | One thin line with an arrow under the last row, and *t* at its end. |
+| The key | One sample of the hatching and one of the dotted guide, each with what it means here. |
 
 ## Rules that keep the diagram true
 
@@ -58,6 +59,7 @@ transfer, draw the first and the last periods and cut the middle with two short 
 4. The dotted guides. Keep every text clear of them.
 5. The timing parameters.
 6. The time axis.
+7. The key.
 
 ## Anti-patterns
 

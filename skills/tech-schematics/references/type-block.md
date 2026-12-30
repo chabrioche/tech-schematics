@@ -8,8 +8,8 @@ diagram.
 
 ## Grid
 
-- **A block is a rectangle of 100 by 60,** or wider for a long name. Every side is on a multiple of 20.
-- **Leave at least 60 between two blocks,** for the arrow.
+- **A block is a rectangle of 120 by 60,** or wider for a long name. Every side is on a multiple of 20.
+- **Leave at least 40 between two blocks,** for the arrow.
 - **The forward path goes from left to right on one line.** A feedback path comes back under it, from right to
   left.
 
@@ -17,7 +17,8 @@ diagram.
 
 | Thing | How |
 | --- | --- |
-| A block | A rectangle (`ts-part`), with its name on one or two lines in the centre. |
+| A block | A rectangle, with its name in bold (`ts-name`) and at most one short line under it (`ts-small`). |
+| The kind of a block | A tint, with a key: for example `ts-main` for the forward path and `ts-tool` for the feedback path. If the blocks are all of one kind, draw them white. |
 | A signal | A line of class `ts-flow`: horizontal and vertical parts, an arrow on the side of the block it enters. |
 | A signal that goes to two places | A `junction` dot where the line divides. |
 | A sum or a difference | A circle of radius 15 (`ts-part`), with + or − beside each arrow that enters it. |
@@ -40,6 +41,7 @@ diagram.
 3. Junctions.
 4. Labels.
 5. The equation.
+6. The key.
 
 ## Anti-patterns
 
@@ -54,6 +56,7 @@ diagram.
 2. Each block has a name, at least one input and one output, except the sources and the loads.
 3. Each point where a signal divides has a junction.
 4. No label is on a line.
+5. Each tint is in the key.
 
 ## Example
 

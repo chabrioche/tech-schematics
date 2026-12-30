@@ -15,7 +15,8 @@ one state to the next.
 
 | Thing | How |
 | --- | --- |
-| A state | A circle (`ts-part`), its name in capitals, and its outputs under the name in `ts-small`. |
+| A state | A circle, its name in capitals and in bold (`ts-name`), and its outputs under the name in `ts-small`. |
+| A kind of state | A tint, with a key: for example `ts-main` for the states where the machine works. |
 | A transition | A line of class `ts-flow`, from one circle to the other. It starts and ends on the circles. |
 | A return | A curve: `M x1,y1 C x1,y1+80 x2,y2+80 x2,y2`, from the bottom of a circle to the bottom of another. |
 | A loop on one state | A curve above the circle: `M cx-15,cy-37 C cx-35,cy-90 cx+35,cy-90 cx+15,cy-37`. |
@@ -37,6 +38,7 @@ one state to the next.
 2. The reset dot.
 3. States, each with its name and its outputs.
 4. Conditions.
+5. The key.
 
 ## Anti-patterns
 

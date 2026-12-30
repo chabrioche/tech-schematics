@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes of a sensor library</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 720px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #101a33; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 350" width="720" height="350" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Classes of a sensor library</title>
+  <desc id="ts-desc">A class diagram: the interface Sensor with one method read. TemperatureSensor and PressureSensor implement it. Logger uses one or more Sensor.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+    .ts-dot   { fill: #101a33; }
+    .ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+    .ts-text  { font-size: 14px; fill: #101a33; }
+    .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: a class is 200 wide. Its name is in a band of 30 (40 with a stereotype),
+       then one line of 20 for each attribute, then one line of 20 for each method. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="349"/>
+
+  <!-- RELATIONS: draw them first.
+       "Implements" is a dashed line that ends with an empty triangle. "Uses" is an arrow. -->
+  <path class="ts-ref" d="M140,170 V135 H340 V112 M440,170 V135 H340"/>
+  <path class="ts-part" d="M340,100 L333,112 H347 Z"/>
+  <path class="ts-flow" d="M500,65 H440"/>
+  <text class="ts-small ts-mid" x="470" y="57">1..*</text>
+
+  <!-- CLASSES: the band of the name is tinted for an interface -->
+  <rect class="ts-part" x="240" y="30" width="200" height="70"/>
+  <rect class="ts-main" x="240" y="30" width="200" height="40"/>
+  <text class="ts-small ts-mid" x="340" y="45">&#171;interface&#187;</text>
+  <text class="ts-name ts-mid" x="340" y="63">Sensor</text>
+  <text class="ts-small" x="250" y="89">+ read(): float</text>
+
+  <rect class="ts-part" x="500" y="30" width="200" height="80"/>
+  <rect class="ts-tool" x="500" y="30" width="200" height="30"/>
+  <text class="ts-name ts-mid" x="600" y="51">Logger</text>
+  <text class="ts-small" x="510" y="77">&#8722; period: int</text>
+  <path class="ts-thin" d="M500,84 H700"/>
+  <text class="ts-small" x="510" y="101">+ log()</text>
+
+  <rect class="ts-part" x="40" y="170" width="200" height="100"/>
+  <rect class="ts-tool" x="40" y="170" width="200" height="30"/>
+  <text class="ts-name ts-mid" x="140" y="191">TemperatureSensor</text>
+  <text class="ts-small" x="50" y="217">&#8722; bus: SpiBus</text>
+  <text class="ts-small" x="50" y="237">&#8722; offset: float</text>
+  <path class="ts-thin" d="M40,244 H240"/>
+  <text class="ts-small" x="50" y="261">+ read(): float</text>
+
+  <rect class="ts-part" x="340" y="170" width="200" height="100"/>
+  <rect class="ts-tool" x="340" y="170" width="200" height="30"/>
+  <text class="ts-name ts-mid" x="440" y="191">PressureSensor</text>
+  <text class="ts-small" x="350" y="217">&#8722; bus: I2cBus</text>
+  <text class="ts-small" x="350" y="237">&#8722; range: int</text>
+  <path class="ts-thin" d="M340,244 H540"/>
+  <text class="ts-small" x="350" y="261">+ read(): float</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,300 H700"/>
+  <rect class="ts-main" x="140" y="317" width="30" height="16"/>
+  <text class="ts-text" x="178" y="330">interface</text>
+  <rect class="ts-tool" x="272" y="317" width="30" height="16"/>
+  <text class="ts-text" x="310" y="330">class</text>
+  <path class="ts-ref" d="M374,325 H404"/>
+  <text class="ts-text" x="412" y="330">implements</text>
+  <path class="ts-flow" d="M513,325 H543"/>
+  <text class="ts-text" x="551" y="330">uses</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Classes of a sensor library. The logger reads any sensor through the interface.</figcaption>
+</figure>
+</body>
+</html>

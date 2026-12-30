@@ -23,7 +23,7 @@ pins, or a grid of balls: use a table in the text.
 | Its name | Inside the package, against its side. |
 | Its function | Outside, at the end of the line, in `ts-small`: a few words. |
 | A pin that is active low | A bar above its name: `<tspan text-decoration="overline">CS</tspan>`. |
-| The view | "top view" in the centre of the package, with the name of the package. |
+| The view | The name of the package in bold in its centre, and "top view" under it. |
 
 ## Rules that keep the pinout true
 

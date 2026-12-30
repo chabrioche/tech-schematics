@@ -19,7 +19,8 @@ behaviour. For data, use a plotting tool.
 | Thing | How |
 | --- | --- |
 | The frame | A thin rectangle (`ts-thin`), drawn after the curve. |
-| A grid line | A dotted line (`ts-guide`) for each value that has a number on an axis. |
+| A grid line | A light line (`ts-light`) for each value that has a number on an axis. |
+| The key | One sample for each kind of line: the curve, the asymptotes. With several curves, use solid, dashed and dotted lines. |
 | The curve | One path of class `ts-wire`, with a point every 10 on the x axis. |
 | An asymptote, a limit | A dashed line (`ts-ref`). |
 | A point to show | A dot of radius 3, with a short text beside it. |
@@ -43,6 +44,7 @@ behaviour. For data, use a plotting tool.
 4. The frame.
 5. Points and their texts.
 6. Numbers, then the names of the axes.
+7. The key.
 
 ## Anti-patterns
 

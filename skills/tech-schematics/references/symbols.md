@@ -194,8 +194,8 @@ A symbol is drawn from its first pin, at (0,0), or from its centre. All its pins
 
 ```svg
 <!-- Arrow head of a dimension line or of an axis -->
-<marker id="ts-arrow" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-  <path class="ts-dot" d="M0,0 L8,3 L0,6 Z"/>
+<marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+  <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
 </marker>
 ```
 
@@ -204,7 +204,6 @@ A symbol is drawn from its first pin, at (0,0), or from its centre. All its pins
 ```svg
 <!-- Hatching: a value that does not matter -->
 <pattern id="ts-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-  <rect class="ts-paper" width="6" height="6"/>
   <path class="ts-thin" d="M0,0 V6"/>
 </pattern>
 ```

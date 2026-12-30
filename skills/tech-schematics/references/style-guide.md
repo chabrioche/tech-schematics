@@ -3,27 +3,32 @@
 This file is the only source of the style. Every schematic has the same `<style>` block, copied from here.
 To change the look of all schematics, change this block, then copy it into each file.
 
-The style is the one of a scientific publication or a datasheet: black on white, thin lines, a serif font,
-quantities in italics.
+The style is the one of a figure in a scientific article or in a good course: thin dark lines, white boxes, two
+pale tints that have a meaning, a clear sans-serif font, quantities in italics, and no decoration.
 
 ## The style block
 
 ```css
 /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
-.ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
-.ts-paper { fill: #ffffff; }
-.ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-.ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-dot   { fill: #000000; }
-.ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
-.ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
-.ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-.ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-.ts-flow  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-.ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
-.ts-text  { font-size: 14px; fill: #000000; }
-.ts-small { font-size: 12px; fill: #000000; }
-.ts-var   { font-style: italic; }
+.ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+.ts-paper { fill: #ffffff; stroke: #c3ccdb; stroke-width: 1; }
+.ts-wire  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+.ts-part  { fill: #ffffff; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-main  { fill: #c9daf2; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tool  { fill: #edf0f5; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tag   { fill: #ffffff; stroke: #101a33; stroke-width: 0.75; }
+.ts-dot   { fill: #101a33; }
+.ts-thin  { fill: none; stroke: #101a33; stroke-width: 0.75; }
+.ts-light { fill: none; stroke: #c3ccdb; stroke-width: 1; }
+.ts-ref   { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 5 3; }
+.ts-guide { fill: none; stroke: #101a33; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+.ts-dim   { fill: none; stroke: #101a33; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+.ts-flow  { fill: none; stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+.ts-hatch { fill: url(#ts-hatch); stroke: #101a33; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
+.ts-text  { font-size: 14px; fill: #101a33; }
+.ts-small { font-size: 12px; fill: #101a33; }
+.ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
 .ts-sub   { font-size: 70%; font-style: normal; }
 .ts-mid   { text-anchor: middle; }
 .ts-end   { text-anchor: end; }
@@ -34,34 +39,81 @@ quantities in italics.
 | Class | Use it for |
 | --- | --- |
 | `ts` | The `<svg>` element. It sets the font. |
-| `ts-paper` | The white rectangle behind the drawing. |
-| `ts-wire` | A wire, a signal, a line of a symbol. |
-| `ts-part` | The body of a part, or a value of a bus: a white shape with a black outline. |
-| `ts-dot` | A filled shape: a junction, an arrow head. |
-| `ts-thin` | A thin line: an extension line, the bar of a fraction, an axis, a sign in a symbol. |
-| `ts-ref` | A dashed line: the edge that a parameter is measured from, a lifeline, an asymptote. |
-| `ts-guide` | A dotted line: an active edge of a clock, a grid line of a plot. |
+| `ts-paper` | The first rectangle of the drawing: a white background and a thin frame that separates the schematic from the text around it. |
+| `ts-wire` | A wire, a signal, a link, a line of a symbol. |
+| `ts-part` | A white shape with a dark outline: a part, a box, a value of a bus. |
+| `ts-main` | The same shape in pale blue: the main thing of the schematic. |
+| `ts-tool` | The same shape in pale gray: a second kind of thing. |
+| `ts-tag` | The small circle of a number. |
+| `ts-dot` | A filled shape: a junction, an arrow head, a point. |
+| `ts-thin` | A thin line: an extension line, the bar of a fraction, an axis, a line inside a table. |
+| `ts-light` | A light gray line: a grid line of a chart, the line above the key. |
+| `ts-ref` | A dashed line: an edge that a parameter is measured from, a lifeline, an asymptote, an answer, a zone. |
+| `ts-guide` | A dotted line on each active edge of a clock. |
 | `ts-dim` | A dimension line, with an arrow head at each end. |
 | `ts-flow` | A line that ends with an arrow head: a signal between two blocks, a transition, a message, a step. |
 | `ts-hatch` | A hatched shape: a value that does not matter, a reserved field. |
+| `ts-name` | The name of a box, in bold. |
 | `ts-text` | A label. |
-| `ts-small` | A smaller label: a value, a timing parameter, a value of a bus. |
-| `ts-var` | A quantity, in italics. On a `<tspan>`. |
+| `ts-small` | A smaller label: a value, a condition, a few words under a name. |
+| `ts-var` | A quantity, in italics and with serifs. On a `<tspan>`. |
 | `ts-sub` | An index, upright and smaller. On a `<tspan>` with `dy="3"`. |
 | `ts-mid`, `ts-end` | A text that is centred on its `x`, or that ends at its `x`. |
 
 ## Rules
 
-- **Black and white only.** A schematic must stay readable when it is printed or photocopied. Show a difference
-  with the kind of line (solid, dashed, dotted, hatched), not with a colour.
-- **Three line widths.** 1.5 for what the schematic is about, 0.75 for what explains it, and nothing else.
-- **Two text sizes.** 14 for names, 12 for values and parameters.
+- **A tint has a meaning, and the key says it.** Use `ts-main` for the main kind of thing and `ts-tool` for a
+  second kind. Keep the same meaning in every schematic of a document. If a tint would mean nothing, do not use
+  it: draw every box in white.
+- **At most three kinds of boxes:** white, pale blue and pale gray. For another difference, use the kind of line
+  (solid, dashed, dotted, hatched) or the shape.
+- **A schematic must stay readable in black and white.** A tint never carries alone something that the reader
+  must know: a name, a line style or a shape says it too.
+- **Two line widths.** 1.5 for what the schematic is about, 0.75 for what explains it. Light gray lines are 1.
+- **Three text sizes.** 16 in bold for the name of a box, 14 for a label, 12 for a value or a few words.
+- **A box has 1 to 4 words:** its name in bold, and at most one short line under it.
+- **One arrow has one meaning.** For an exchange, draw two arrows, one in each direction.
 - **No title in the drawing.** The title goes in `<title>`, and the caption goes in the `.html` file, as
-  "Fig. 1. ...".
+  "Figure 1. ...". The first sentence says what the figure shows, the next one says how to read it.
+- **Keep the frame.** The first shape is the `ts-paper` rectangle, half a unit inside the drawing:
+  `<rect class="ts-paper" x="0.5" y="0.5" width="W-1" height="H-1"/>`. Leave at least 20 between the frame and
+  the drawing.
+- **Centre the drawing in its frame.**
 - **Classes have no parent selector.** Write `.ts-wire`, not `.ts .ts-wire`: a rule with a parent does not
   reach a symbol that is placed with `<use>`.
-- **No CSS variable, no web font, no script.** The file must render the same in a browser, in a README and
-  in a document tool.
+- **No CSS variable, no web font, no script, no `id` outside `<defs>`.** The file must render the same in a
+  browser, in a README and in a document tool.
+- **Nothing moves.** A moving picture beside a text is hard to read.
+
+## The key
+
+Add a key when a tint, a line style or a symbol has a meaning that the labels do not already say. It goes at the
+bottom of the drawing, under a light line, centred. For each meaning: one small sample, then 1 to 4 words.
+
+```svg
+<path class="ts-light" d="M20,300 H700"/>
+<rect class="ts-main" x="238" y="317" width="30" height="16"/>
+<text class="ts-text" x="276" y="330">forward path</text>
+<path class="ts-ref" d="M400,325 H430"/>
+<text class="ts-text" x="438" y="330">answer</text>
+```
+
+- The line is 20 from each side. The samples are 17 under the line, and the drawing ends 50 under the line.
+- A sample of a box is 30 by 16. A sample of a line is 30 long. A sample of a circle has a radius of 7.
+- Leave about 28 between the end of a text and the next sample.
+- A schematic needs no key when the labels beside the shapes already say everything.
+
+## Numbers
+
+When a schematic shows steps, number them with small circles, and explain each number in the caption or in a
+list under the figure. A reader must understand the schematic without a speaker.
+
+```svg
+<circle class="ts-tag" cx="230" cy="30" r="9"/>
+<text class="ts-small ts-mid" x="230" y="34">1</text>
+```
+
+Put the circle on the top left corner of a box, or at the start of an arrow, never on a line that it would hide.
 
 ## How to write a quantity
 
@@ -84,3 +136,44 @@ Two texts, centred on the same `x`, and one thin line between them:
 <path class="ts-thin" d="M522,322 H546"/>
 <text class="ts-text ts-mid" x="534" y="336"><tspan class="ts-var">R</tspan><tspan class="ts-sub" dy="3">1</tspan></text>
 ```
+
+## A dark version
+
+A page with a dark background needs a dark schematic. Because the whole look is in the style block, the dark
+version of a schematic is the same file with another block. Copy `name.svg` to `name-dark.svg`, and replace
+its `<style>` block with this one. Change nothing else.
+
+```css
+/* STYLE, dark version: for a file name-dark.svg. Only the colours change. */
+.ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+.ts-paper { fill: #0d1117; stroke: #3d4861; stroke-width: 1; }
+.ts-wire  { fill: none; stroke: #f0f6fc; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+.ts-part  { fill: #0d1117; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-main  { fill: #1f4a8f; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tool  { fill: #2b3448; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-tag   { fill: #0d1117; stroke: #f0f6fc; stroke-width: 0.75; }
+.ts-dot   { fill: #f0f6fc; }
+.ts-thin  { fill: none; stroke: #f0f6fc; stroke-width: 0.75; }
+.ts-light { fill: none; stroke: #3d4861; stroke-width: 1; }
+.ts-ref   { fill: none; stroke: #f0f6fc; stroke-width: 0.75; stroke-dasharray: 5 3; }
+.ts-guide { fill: none; stroke: #f0f6fc; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+.ts-dim   { fill: none; stroke: #f0f6fc; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+.ts-flow  { fill: none; stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+.ts-hatch { fill: url(#ts-hatch); stroke: #f0f6fc; stroke-width: 1.5; stroke-linejoin: miter; }
+.ts-name  { font-size: 16px; font-weight: 700; fill: #f0f6fc; }
+.ts-text  { font-size: 14px; fill: #f0f6fc; }
+.ts-small { font-size: 12px; fill: #f0f6fc; }
+.ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+.ts-sub   { font-size: 70%; font-style: normal; }
+.ts-mid   { text-anchor: middle; }
+.ts-end   { text-anchor: end; }
+```
+
+On GitHub, show the right one for each theme:
+
+```md
+![What the schematic shows](docs/name.svg#gh-light-mode-only)
+![What the schematic shows](docs/name-dark.svg#gh-dark-mode-only)
+```
+
+Make the dark version only when the user asks for it, or when the document already has dark figures.
