@@ -73,7 +73,7 @@ Open an issue first, with the form "New type", to agree on what it covers. A typ
    anti-patterns, check list, example.
 2. One complete example: `assets/example-<type>-<subject>.svg` and `.html`.
 3. The symbols that it needs, in `symbols.md` and in `template.svg`.
-4. One row in the table of `SKILL.md`, and the type in the README.
+4. One row in the table of `SKILL.md`, and one cell in the table of schematics of the README.
 
 ## Proposing a change
 
