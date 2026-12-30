@@ -36,8 +36,15 @@ skills/tech-schematics/        # The skill: this folder alone is enough for an a
     template.svg, .html        # The style and every symbol, and no drawing
     symbols.svg, .html         # A picture of every symbol
     example-<type>-<subject>   # One complete example for each type, as .svg and .html
+plugin.json                    # The plugin, in the Agent Plugins format: Codex, Cursor, Copilot, Mistral Vibe
+.claude-plugin/                # The plugin and its marketplace for Claude Code
+.agents/plugins/               # The marketplace for Codex
+gemini-extension.json          # The extension for Gemini CLI
+package.json, hooks/           # The plugin for OpenCode
+docs/install.md                # How to install the skill in each agent
 docs/images/                   # The images of the README
 tests/test_assets.py           # The checks of the files of the skill
+tests/test_plugin.py           # The checks of the files of the plugin
 .github/                       # Tests on GitHub, issue forms and pull request template
 ```
 
@@ -63,6 +70,8 @@ your pull request.
 - Change a symbol in `symbols.md` first, then in `template.svg` and in every example that uses it.
 - Use only names, values and part numbers that are free to share. Do not copy a figure from a datasheet.
 - Do not add a script, a build step or a dependency to the skill.
+- The plugin files only point to the skill: they add no tool, no command and no server. When the skill changes,
+  raise the version in `plugin.json`, `gemini-extension.json` and `package.json`, with the same value in the three.
 
 ## Adding a type
 
