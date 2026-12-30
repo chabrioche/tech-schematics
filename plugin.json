@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tech-schematics",
   "version": "0.1.0",
-  "description": "Draws clean technical schematics in the style of a scientific publication, from examples that your agent adapts: circuits, timing diagrams, block diagrams, state machines and more, as HTML and SVG files.",
+  "description": "Draws clean technical schematics in the style of a scientific publication, from examples that your agent adapts: circuits, timing diagrams, block diagrams, state machines and more, as SVG files.",
   "author": { "name": "Pierre", "url": "https://github.com/chabrioche" },
   "homepage": "https://github.com/chabrioche/tech-schematics",
   "repository": "https://github.com/chabrioche/tech-schematics",

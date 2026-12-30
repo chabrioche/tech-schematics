@@ -1,0 +1,15 @@
+{
+  "description": "Tells the agent, at the start of a session, to draw the figures of technical documents with the skill.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/FIGURES.md\""
+          }
+        ]
+      }
+    ]
+  }
+}

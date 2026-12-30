@@ -25,6 +25,8 @@ async function setup(ctx) {
 const server = async () => ({
   config: async (config) => {
     config.skills = { ...config.skills, paths: [...(config.skills?.paths ?? []), path.join(root, "skills")] }
+    // The rule that tells the agent when to use the skill, in every session.
+    config.instructions = [...(config.instructions ?? []), path.join(root, "FIGURES.md")]
   },
 })
 

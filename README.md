@@ -184,7 +184,7 @@ Or install it as a plugin of your agent, to get the updates:
 | Mistral Vibe | `git clone https://github.com/chabrioche/tech-schematics ~/.vibe/plugins/tech-schematics` |
 | OpenCode | `{ "plugins": ["github:chabrioche/tech-schematics#main"] }` in `opencode.json` |
 
-Then start a new session, and ask for a schematic. See [the install guide](docs/install.md) for Claude on the web,
+Then start a new session. Your agent uses the skill alone when a document needs a figure. See [the install guide](docs/install.md) for Claude on the web,
 Cursor and the other agents, and for how to update and remove the skill.
 
 ## Learn more
