@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 260" width="720" height="260" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">The branch of the SMS notifications</title>
+  <desc id="ts-desc">The branch main with four commits, and the branch feature/sms with two commits. The branch starts after the commit Add EmailNotifier and is merged before the tag v2.0.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- GRID: one branch for each row, 70 apart. main is at y=80. Time goes from left to right:
+       one commit every 100 or more. A commit is a circle of radius 8. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="259"/>
+
+  <!-- BRANCHES: one line for each branch, and a curve where a branch starts or is merged. Draw them first. -->
+  <path class="ts-wire" d="M100,80 H660"/>
+  <path class="ts-wire" d="M200,80 C250,80 250,150 300,150 H420 C470,150 470,80 520,80"/>
+
+  <!-- COMMITS: the tint says the branch -->
+  <circle class="ts-part" cx="100" cy="80" r="8"/>
+  <circle class="ts-part" cx="200" cy="80" r="8"/>
+  <circle class="ts-part" cx="520" cy="80" r="8"/>
+  <circle class="ts-part" cx="620" cy="80" r="8"/>
+  <circle class="ts-main" cx="300" cy="150" r="8"/>
+  <circle class="ts-main" cx="420" cy="150" r="8"/>
+
+  <!-- NAMES OF THE BRANCHES: in bold, at the left of main, and under the first commit of another branch -->
+  <text class="ts-name ts-end" x="80" y="86">main</text>
+  <text class="ts-name" x="290" y="196">feature/sms</text>
+
+  <!-- MESSAGES: a few words above each commit of main, and under each commit of another branch -->
+  <text class="ts-small ts-mid" x="100" y="60">Start</text>
+  <text class="ts-small ts-mid" x="200" y="60">Add EmailNotifier</text>
+  <text class="ts-small ts-mid" x="520" y="60">Merge</text>
+  <text class="ts-small ts-mid" x="300" y="176">Add SmsNotifier</text>
+  <text class="ts-small ts-mid" x="420" y="176">Retry a failed send</text>
+
+  <!-- TAG: a small box above its commit -->
+  <rect class="ts-tool" x="596" y="34" width="48" height="22"/>
+  <text class="ts-small ts-mid" x="620" y="49">v2.0</text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,210 H700"/>
+  <circle class="ts-part" cx="166" cy="235" r="7"/>
+  <text class="ts-text" x="189" y="240">commit of main</text>
+  <circle class="ts-main" cx="329" cy="235" r="7"/>
+  <text class="ts-text" x="352" y="240">commit of the branch</text>
+  <rect class="ts-tool" x="512" y="227" width="30" height="16"/>
+  <text class="ts-text" x="550" y="240">tag</text>
+</svg>
