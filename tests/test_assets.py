@@ -198,6 +198,16 @@ class Skill(unittest.TestCase):
         self.assertEqual(fields["name"], SKILL.name)
         self.assertLessEqual(len(fields["description"]), 1024)
 
+    def test_header_is_plain_yaml(self):
+        """GitHub and the agents read the header as YAML. A colon with a space after it, or a # after a space, breaks a plain value."""
+        header = re.match(r"---\n(.*?)\n---\n", self.text, re.S)
+        for line in header.group(1).splitlines():
+            value = line.split(": ", 1)[1]
+            self.assertNotIn(": ", value, line[:40])
+            self.assertNotIn(" #", value, line[:40])
+            self.assertFalse(value.endswith(":"), line[:40])
+            self.assertRegex(value[0], r"[A-Za-z]", line[:40])
+
     def test_it_is_short(self):
         self.assertLessEqual(len(self.text.splitlines()), 150)
 

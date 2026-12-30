@@ -21,6 +21,7 @@
     .ts-name  { font-size: 16px; font-weight: 700; fill: #101a33; }
     .ts-text  { font-size: 14px; fill: #101a33; }
     .ts-small { font-size: 12px; fill: #101a33; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #101a33; }
     .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
     .ts-sub   { font-size: 70%; font-style: normal; }
     .ts-mid   { text-anchor: middle; }
