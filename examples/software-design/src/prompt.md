@@ -3,8 +3,8 @@
 ```text
 Write a design note in src/design-note.md for a new feature of our library loan service: a reminder
 by SMS when a loan is late. Then export it to a clean PDF beside the src folder.
-Write it as a scientific document: a summary first, numbered sections, numbered equations,
-and a caption for each figure and each table.
+Write it in the style of a datasheet: a list of features and a short description first,
+then numbered sections, full tables, and a caption for each figure and each table.
 Use the tech-schematics skill for four figures, as SVG files in the same folder.
 
 Classes: the interface Notifier has send(member, text): bool. EmailNotifier (server: string,

@@ -2,10 +2,24 @@
 
 *Datasheet · Revision A · A fictional part*
 
-> **Summary.** The TH-12 measures its own temperature from −40 °C to +125 °C and gives it as a signed word of
-> 16 bits, in steps of 1/128 °C, on an SPI bus in mode 0. An average of 1 to 64 samples lowers the noise from
-> 40 mK to 5 mK r.m.s. An open-drain output signals a temperature above a limit. The part needs 45 µA in a
-> measurement and 0.3 µA in shutdown, from 1.8 V to 3.6 V.
+**Features**
+
+- Range from −40 °C to +125 °C
+- Accuracy of ±0.2 °C from 0 °C to 70 °C
+- Signed word of 16 bits, one step is 1/128 °C
+- Average of 1, 4, 16 or 64 samples: noise from 40 mK to 5 mK r.m.s.
+- SPI bus in mode 0, up to 10 MHz
+- Alert output INT, open drain, with a limit register
+- Supply from 1.8 V to 3.6 V
+- 45 µA in a measurement, 0.3 µA in shutdown
+- Package SOIC-8
+
+**Description**
+
+The TH-12 measures its own temperature from −40 °C to +125 °C and gives it as a signed word of
+16 bits, in steps of 1/128 °C, on an SPI bus in mode 0. An average of 1 to 64 samples lowers the noise from
+40 mK to 5 mK r.m.s. An open-drain output signals a temperature above a limit. The part needs 45 µA in a
+measurement and 0.3 µA in shutdown, from 1.8 V to 3.6 V.
 
 ## 1. Description
 

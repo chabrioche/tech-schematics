@@ -2,10 +2,22 @@
 
 *Firmware design · Version 1.2 · A fictional project*
 
-> **Summary.** The controller opens the roof window of a greenhouse above an open limit and closes it under a
-> close limit. The gap of 4 K between the two limits is a hysteresis: it keeps the motor at rest while the
-> temperature moves by less than this gap. This document gives the structure of the firmware, its memory map,
-> the state machine of the window with its transition table, and the Modbus registers of the supervisor.
+**Features**
+
+- Opens the roof window above 28 °C, closes it under 24 °C
+- Hysteresis of 4 K: the noise of the probe cannot move the motor
+- Moore machine with four states and two limit switches
+- Modbus server on RS-485: one input register, two holding registers
+- 256 KB of flash memory: bootloader, application, settings
+- The settings stay after an update
+- Tests of the state machine run on a computer
+
+**Description**
+
+The controller opens the roof window of a greenhouse above an open limit and closes it under a
+close limit. The gap of 4 K between the two limits is a hysteresis: it keeps the motor at rest while the
+temperature moves by less than this gap. This document gives the structure of the firmware, its memory map,
+the state machine of the window with its transition table, and the Modbus registers of the supervisor.
 
 ## 1. Principle
 

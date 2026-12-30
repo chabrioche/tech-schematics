@@ -17,7 +17,7 @@
   <tr>
     <td width="80"><img alt="" src="../docs/images/feature-document.svg" width="80"></td>
     <td><b>See a whole document</b></td>
-    <td>Each example is a PDF file of two to five pages, written as a scientific document: a summary, numbered equations, tables, and the schematics in their place with a caption.</td>
+    <td>Each example is a PDF file of two to five pages. The technical documents have the style of a datasheet: features, description, full tables. The lesson and the sheets have the style of a scientific article. The schematics are in their place, with a caption.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="../docs/images/feature-prompt.svg" width="80"></td>

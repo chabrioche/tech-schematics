@@ -3,8 +3,8 @@
 ```text
 Write the design document of the firmware of our greenhouse controller, version 1.2, in src/design.md,
 then export it to a clean PDF beside the src folder.
-Write it as a scientific document: a summary first, numbered sections, numbered equations,
-and a caption for each figure and each table. The controller opens and closes a roof window with a motor, from the temperature in
+Write it in the style of a datasheet: a list of features and a short description first,
+then numbered sections, full tables, and a caption for each figure and each table. The controller opens and closes a roof window with a motor, from the temperature in
 the greenhouse. A supervisor talks to it over Modbus on RS-485.
 Use the tech-schematics skill for five figures, as SVG files in the same folder: the layers of the code,
 the files, the flash memory, the states of the window controller, and a Modbus exchange.
