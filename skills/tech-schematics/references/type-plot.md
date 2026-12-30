@@ -27,7 +27,7 @@ behaviour. For data, use a plotting tool.
 | The numbers | In `ts-small`: under the frame, centred, and at its left, right-aligned. |
 | The name of an axis | The quantity in italics and its unit in brackets. Under the frame for x, above its top left corner for y. Both are horizontal. |
 
-## Rules that keep the plot true
+## Rules that keep it true
 
 - **Compute each point from the formula.** Do not draw a curve by eye. If you cannot compute, draw only the
   straight parts and the asymptotes, and say so.

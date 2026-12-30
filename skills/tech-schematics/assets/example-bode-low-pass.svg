@@ -75,7 +75,7 @@
   <text class="ts-text" x="100" y="190">arg <tspan class="ts-var">H</tspan> (degrees)</text>
   <text class="ts-text ts-mid" x="340" y="364"><tspan class="ts-var">f</tspan> (Hz)</text>
 
-  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,390 H620"/>
   <path class="ts-wire" d="M110,415 H140"/>
   <text class="ts-text" x="148" y="420">exact curve</text>

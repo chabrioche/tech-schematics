@@ -61,7 +61,7 @@
   <text class="ts-small ts-mid" x="650" y="86">first batch</text>
   <text class="ts-text ts-mid" x="650" y="140">September</text>
 
-  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,170 H740"/>
   <circle class="ts-main" cx="299" cy="195" r="7"/>
   <text class="ts-text" x="322" y="200">now</text>

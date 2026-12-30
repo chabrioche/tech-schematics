@@ -23,7 +23,7 @@ one state to the next.
 | The reset | A dot of radius 4 and an arrow to the first state, with "reset" above it. |
 | A condition | A text in `ts-small` beside the arrow, never on it. |
 
-## Rules that keep the machine true
+## Rules that keep it true
 
 - **From each state, the conditions cover every case, and no two are true together.** If a state waits, draw its
   loop, or say in the caption that a state stays when no condition is true.

@@ -22,7 +22,7 @@ sequence diagram. More than about 12 shapes: cut the procedure.
 | A loop | An arrow that ends on another arrow, between two shapes. |
 | An answer | "yes" or "no" in `ts-small`, beside each arrow that leaves a decision. |
 
-## Rules that keep the flowchart true
+## Rules that keep it true
 
 - **One start. Every path reaches an end,** or comes back to a shape above.
 - **A decision has two arrows that leave it, and each has its answer.**

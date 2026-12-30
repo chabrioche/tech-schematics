@@ -25,7 +25,7 @@ flowchart.
 | The kind of a participant | A tint, with a key: for example software, the block that the document is about, a device. |
 | A delay, a repeat | A text in brackets at the left of the lifelines, at the height where it happens. |
 
-## Rules that keep the diagram true
+## Rules that keep it true
 
 - **One arrow is one message, and each message has its own height.** Two arrows are never at the same y.
 - **The order from top to bottom is the order in time.** Check it against the code or the description.

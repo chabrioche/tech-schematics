@@ -19,7 +19,7 @@ Thank you for your help! Simple English is fine.
   An example is copied many times, so a fault in it is copied too. A circuit must work and a timing diagram must
   follow its protocol.
 - **Short for small models.**
-  `SKILL.md` stays under 150 lines. The details go in the reference of each type.
+  `SKILL.md` stays under 170 lines. The details go in the reference of each type.
 
 ## Layout
 

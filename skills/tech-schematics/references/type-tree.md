@@ -8,7 +8,7 @@
 
 - **One level every 90.** A node is 120 by 40.
 - **Children of one parent are 200 apart, or 140 at the last level.** A parent is centred above its children.
-- **For a tree of files,** use the other layout: one line of text every 22, each level 20 more to the right, with an elbow line from the parent.
+- **For a tree of files,** use the other layout: one line of text every 26, each level 28 more to the right, with a thin line that goes down from the parent, then right to the child. Copy `assets/example-tree-files`.
 
 ## How to draw each thing
 

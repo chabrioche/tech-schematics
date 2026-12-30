@@ -65,7 +65,7 @@
   <path class="ts-wire" d="M440,190 H580 M440,230 H580"/>
   <text class="ts-text ts-mid" x="510" y="215">Log file</text>
 
-  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,270 H740"/>
   <rect class="ts-tool" x="198" y="287" width="30" height="16"/>
   <text class="ts-text" x="236" y="300">outside the system</text>

@@ -35,7 +35,7 @@
     </marker>
   </defs>
 
-  <!-- SCALE: 1 mm is 3. The part goes from x=170 to x=470 and from y=70 to y=250.
+  <!-- GRID: 1 mm is 3. The part goes from x=170 to x=470 and from y=70 to y=250.
        Say the unit once, at the bottom right. -->
   <rect class="ts-paper" x="0.5" y="0.5" width="639" height="339"/>
 

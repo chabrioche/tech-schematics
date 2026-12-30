@@ -75,7 +75,7 @@
   <!-- EQUATION -->
   <text class="ts-text" x="480" y="272"><tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">out</tspan><tspan dy="-3"> = <tspan class="ts-var">N</tspan> <tspan class="ts-var">f</tspan><tspan class="ts-sub" dy="3">ref</tspan></tspan></text>
 
-  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,300 H700"/>
   <rect class="ts-main" x="224" y="317" width="30" height="16"/>
   <text class="ts-text" x="262" y="330">forward path</text>
