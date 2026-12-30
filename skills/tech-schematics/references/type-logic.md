@@ -6,7 +6,17 @@ decoder, a synchronizer, a clock gate.
 **Not for:** a whole design: draw a block diagram. A function of more than about 12 gates: cut it. A behaviour in
 time: draw a timing diagram.
 
-## Symbols
+## Grid
+
+- **Signals go from left to right.** Inputs are on the left, outputs on the right, each with a `terminal`.
+- **Gates of the same depth are in the same column.** Leave at least 80 between two columns for the wires.
+- **Every pin and every corner of a wire is on a multiple of 20.** Wires are horizontal or vertical.
+- **Wires that touch have a `junction` dot. Wires that cross without a dot do not touch.** Move a gate to avoid a
+  crossing when you can. Some functions need a few.
+- **Gates are white.** A logic schematic has no tint and no key.
+- **A wire never goes along the side of a gate,** and never behind one.
+
+## How to draw each thing
 
 The gates follow IEC 60617-12, as the circuit symbols do: a gate is the rectangle `gate` with its function inside.
 
@@ -21,17 +31,7 @@ The gates follow IEC 60617-12, as the circuit symbols do: a gate is the rectangl
 The text is at 20 from the left side of the gate and 28 from its top. A flip-flop is the symbol `dff`.
 For a gate with more than two inputs, draw a taller rectangle of class `ts-part`, with one input every 20.
 
-## Layout
-
-- **Signals go from left to right.** Inputs are on the left, outputs on the right, each with a `terminal`.
-- **Gates of the same depth are in the same column.** Leave at least 80 between two columns for the wires.
-- **Every pin and every corner of a wire is on a multiple of 20.** Wires are horizontal or vertical.
-- **Wires that touch have a `junction` dot. Wires that cross without a dot do not touch.** Move a gate to avoid a
-  crossing when you can. Some functions need a few.
-- **Gates are white.** A logic schematic has no tint and no key.
-- **A wire never goes along the side of a gate,** and never behind one.
-
-## Rules that keep the schematic true
+## Rules that keep it true
 
 - **Each input of a gate has one wire. Each wire has one source.**
 - **Write the equation of each output under the schematic, and check it against the wires,** gate by gate.

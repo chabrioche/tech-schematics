@@ -25,7 +25,7 @@ diagram.
 | A bus | The same line, with a short slanted line across it and its width beside it. |
 | The name of a signal | Above its line, in italics if it is a quantity. |
 
-## Rules that keep the diagram true
+## Rules that keep it true
 
 - **Each arrow goes from the block that makes the signal to the block that uses it.**
 - **Each block does one thing, and its name says what.** Use a noun: "Loop filter", not "Filtering".

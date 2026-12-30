@@ -248,8 +248,18 @@ class Skill(unittest.TestCase):
         for reference in sorted(REFERENCES.glob("type-*.md")):
             text = reference.read_text(encoding="utf-8")
             with self.subTest(type=reference.name):
-                for part in ("**Best for:**", "**Not for:**", "## Anti-patterns", "## Check list", "## Example"):
-                    self.assertIn(part, text)
+                parts = ("**Best for:**", "**Not for:**", "## Grid", "## How to draw each thing",
+                         "## Rules that keep it true", "## Order of the drawing", "## Anti-patterns",
+                         "## Check list", "## Example")
+                places = [text.find(part) for part in parts]
+                self.assertNotIn(-1, places, "a section is missing")
+                self.assertEqual(places, sorted(places), "the sections are not in the usual order")
+
+    def test_each_example_says_its_grid(self):
+        """The first comment of a drawing gives its grid or its scale. The rules of the skill refer to it."""
+        for example in sorted(ASSETS.glob("example-*.svg")):
+            with self.subTest(example=example.name):
+                self.assertIn("<!-- GRID:", example.read_text(encoding="utf-8"))
 
     def test_license_is_in_the_skill(self):
         self.assertEqual((SKILL / "LICENSE.txt").read_bytes(), (ROOT / "LICENSE").read_bytes())

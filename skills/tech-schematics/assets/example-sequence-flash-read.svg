@@ -72,7 +72,7 @@
   <circle class="ts-tag" cx="142" cy="308" r="9"/><text class="ts-small ts-mid" x="142" y="312">6</text>
   <text class="ts-small ts-mid" x="250" y="312">identifier of the memory</text>
 
-  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,360 H700"/>
   <path class="ts-flow" d="M86,385 H116"/>
   <text class="ts-text" x="124" y="390">request</text>

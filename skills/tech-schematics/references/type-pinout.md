@@ -25,7 +25,7 @@ pins, or a grid of balls: use a table in the text.
 | A pin that is active low | A bar above its name: `<tspan text-decoration="overline">CS</tspan>`. |
 | The view | The name of the package in bold in its centre, and "top view" under it. |
 
-## Rules that keep the pinout true
+## Rules that keep it true
 
 - **Take the numbers and the names from the datasheet or from the user, pin by pin.** Do not write a pinout from
   memory: the same part can have several, one for each package.

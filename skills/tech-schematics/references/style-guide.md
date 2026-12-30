@@ -44,16 +44,16 @@ in print. Colour is an option: see "Add a colour" below.
 | --- | --- |
 | `ts` | The `<svg>` element. It sets the font. |
 | `ts-paper` | The first rectangle of the drawing: a white background and a thin frame that separates the schematic from the text around it. |
-| `ts-wire` | A wire, a signal, a link, a line of a symbol. |
+| `ts-wire` | A wire, a signal, a link, a curve, a line of a symbol. |
 | `ts-part` | A white shape with a dark outline: a part, a box, a value of a bus. |
 | `ts-main` | The same shape in gray: the main thing of the schematic. |
 | `ts-tool` | The same shape in light gray: a second kind of thing. |
 | `ts-tag` | The small circle of a number. |
-| `ts-dot` | A filled shape: a junction, an arrow head, a point. |
-| `ts-thin` | A thin line: an extension line, the bar of a fraction, an axis, a line inside a table. |
+| `ts-dot` | A filled shape: a junction, an arrow head, a point of a chart, a node. |
+| `ts-thin` | A thin line: an axis, a tick, an extension line, the arc of an angle, the bar of a fraction, a line inside a table. |
 | `ts-light` | A light gray line: a grid line of a chart, the line above the key. |
-| `ts-ref` | A dashed line: an edge that a parameter is measured from, a lifeline, an asymptote, an answer, a zone. |
-| `ts-guide` | A dotted line on each active edge of a clock. |
+| `ts-ref` | A dashed line: an edge that a parameter is measured from, a lifeline, an asymptote, a limit, a fitted line, an answer, a zone. |
+| `ts-guide` | A dotted line that guides the eye: each active edge of a clock, a point down to its axis, a construction line. |
 | `ts-dim` | A dimension line, with an arrow head at each end. |
 | `ts-flow` | A line that ends with an arrow head: a signal between two blocks, a transition, a message, a step. |
 | `ts-hatch` | A hatched shape: a value that does not matter, a reserved field. |
@@ -77,6 +77,10 @@ in print. Colour is an option: see "Add a colour" below.
 - **Two line widths.** 1.5 for what the schematic is about, 0.75 for what explains it. Light gray lines are 1.
 - **Three text sizes.** 16 in bold for the name of a box, 14 for a label, 12 for a value or a few words.
 - **A box has 1 to 4 words:** its name in bold, and at most one short line under it.
+- **Compute, do not draw by eye.** A curve, a point, an angle or the height of a bar comes from its formula or
+  its value. Write the scale in the grid comment at the top of the drawing, and keep it true.
+- **A `transform` is only for a symbol** that is placed with `<use>`. For any other shape that turns, compute its
+  points.
 - **One arrow has one meaning.** For an exchange, draw two arrows, one in each direction.
 - **No title in the drawing.** The title goes in `<title>`, and the caption goes in the `.html` file, as
   "Figure 1. ...". The first sentence says what the figure shows, the next one says how to read it.

@@ -25,7 +25,7 @@ into rows of 16 or 32 bits.
 | The name and the address | Above, the name on the left in bold (`ts-name`), the offset on the right. |
 | The key | One sample of the hatching, with "reserved". |
 
-## Rules that keep the map true
+## Rules that keep it true
 
 - **The fields cover every bit, once.** Add the widths: the sum is the width of the register.
 - **Use the names, the positions, the access and the reset values that the user or the project gives.** Read them

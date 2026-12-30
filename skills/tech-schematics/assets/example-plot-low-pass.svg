@@ -65,7 +65,7 @@
   <text class="ts-text ts-mid" x="340" y="274"><tspan class="ts-var">f</tspan> (Hz)</text>
   <text class="ts-text" x="100" y="38">|<tspan class="ts-var">H</tspan>| (dB)</text>
 
-  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,285 H620"/>
   <path class="ts-wire" d="M219,310 H249"/>
   <text class="ts-text" x="257" y="315">gain</text>

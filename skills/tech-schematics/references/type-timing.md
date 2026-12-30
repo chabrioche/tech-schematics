@@ -27,7 +27,7 @@ transfer, draw the first and the last periods and cut the middle with two short 
 | The time axis | One thin line with an arrow under the last row, and *t* at its end. |
 | The key | One sample of the hatching and one of the dotted guide, each with what it means here. |
 
-## Rules that keep the diagram true
+## Rules that keep it true
 
 - **Say which edge is active, and draw the dotted guides on it.** A reader must see at once what changes on this
   edge and what does not.

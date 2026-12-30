@@ -1,6 +1,6 @@
 ---
 name: tech-schematics
-description: Draws a clean technical or scientific diagram from a template, as a self-contained HTML file and as an SVG file, in black, white and gray, in the style of a figure in a scientific article. Use it when the user asks for a diagram, a schematic, a figure or a chart for a technical document, a README, a datasheet, a report or a course. It has 61 types. Electronics, such as a circuit, a timing diagram, a logic schematic, a register map, a pinout, a wiring diagram, a waveform, a Bode plot or a spectrum. Software and networks, such as a block diagram, a sequence diagram, a state machine, a flowchart, a class diagram, a data structure, a deployment diagram, a packet header or a git graph. Mathematics and physics, such as a geometry figure, vectors, a probability tree, forces or rays. Numbers and time, such as a plot, a bar chart, a histogram, a timeline or a schedule. Not for a PCB layout, a simulation, a chart of a large data set, a photo or an illustration.
+description: Draws a clean technical or scientific diagram from a template, as a self-contained SVG file and as an HTML page, in black, white and gray, in the style of a figure in a scientific article. Use it when the user asks for a diagram, a schematic, a figure or a chart for a technical document, a README, a datasheet, a report or a course. Electronics, such as a circuit, a timing diagram, a logic schematic, a register map, a pinout, a wiring diagram, a waveform, a Bode plot or a spectrum. Structure, such as a block diagram, layers, a tree, a class diagram, a data model, a network, a data structure or a packet header. Behaviour, such as a state machine, a flowchart, a sequence diagram, a pipeline or a git graph. Mathematics and physics, such as a geometry figure, vectors, a probability tree, forces or rays. Numbers and time, such as a plot, a bar chart, a histogram, a timeline or a schedule. Not for a PCB layout, a simulation, a chart of a large data set, a photo or an illustration.
 ---
 
 # Tech schematics
@@ -30,7 +30,7 @@ No tool, no script and no network are needed. Do not add any.
 | Signals in time: a protocol, a clock and its data | Timing diagram | [type-timing.md](references/type-timing.md) | `assets/example-timing-spi` |
 | Gates and flip-flops: a small logic function | Logic schematic | [type-logic.md](references/type-logic.md) | `assets/example-logic-full-adder` |
 | A logic function as a table and its simplification | Truth table, Karnaugh map | [type-truth.md](references/type-truth.md) | `assets/example-truth-majority` |
-| Bits with names: a register, a frame, a header | Register map | [type-register.md](references/type-register.md) | `assets/example-register-spi-ctrl` |
+| The bits of one register, with their names | Register map | [type-register.md](references/type-register.md) | `assets/example-register-spi-ctrl` |
 | The fields of a frame or of a packet, in bytes | Frame | [type-frame.md](references/type-frame.md) | `assets/example-frame-serial` |
 | A network header in rows of 32 bits | Packet header | [type-header.md](references/type-header.md) | `assets/example-header-udp` |
 | Regions of addresses: memory, partitions, sections | Memory map | [type-memory.md](references/type-memory.md) | `assets/example-memory-microcontroller` |
@@ -42,7 +42,7 @@ No tool, no script and no network are needed. Do not add any.
 | A stack where each layer uses the one under it | Layers | [type-layers.md](references/type-layers.md) | `assets/example-layers-firmware` |
 | What each protocol layer adds to the data | Encapsulation | [type-encapsulation.md](references/type-encapsulation.md) | `assets/example-encapsulation-tcp-ip` |
 | Things inside other things | Nested boxes | [type-nested.md](references/type-nested.md) | `assets/example-nested-shift-register` |
-| A hierarchy: modules, folders, parts | Tree | [type-tree.md](references/type-tree.md) | `assets/example-tree-modules`, `assets/example-tree-files` |
+| A hierarchy: modules, parts, or folders and files | Tree | [type-tree.md](references/type-tree.md) | `assets/example-tree-modules`, `assets/example-tree-files` |
 | The fields of a subject around a centre | Mind map | [type-mindmap.md](references/type-mindmap.md) | `assets/example-mindmap-project` |
 | What needs what: files, modules, tasks | Dependency graph | [type-graph.md](references/type-graph.md) | `assets/example-graph-build` |
 | Classes, interfaces and their relations | Class diagram | [type-class.md](references/type-class.md) | `assets/example-class-sensors` |
@@ -76,7 +76,7 @@ No tool, no script and no network are needed. Do not add any.
 | The forces on one body | Force diagram | [type-forces.md](references/type-forces.md) | `assets/example-forces-slope` |
 | Light through a lens or on a mirror | Ray diagram | [type-rays.md](references/type-rays.md) | `assets/example-rays-converging-lens` |
 | **Numbers and time** | | | |
-| The curve of a formula: a gain, a characteristic | Plot | [type-plot.md](references/type-plot.md) | `assets/example-plot-low-pass` |
+| The curve of one formula on two axes | Plot | [type-plot.md](references/type-plot.md) | `assets/example-plot-low-pass` |
 | A few numbers to compare | Bar chart | [type-chart.md](references/type-chart.md) | `assets/example-chart-current` |
 | A few measured values in order | Line chart | [type-linechart.md](references/type-linechart.md) | `assets/example-linechart-build-time` |
 | Measured pairs of values and their trend | Scatter plot | [type-scatter.md](references/type-scatter.md) | `assets/example-scatter-offset` |
@@ -124,6 +124,8 @@ Work in the `.svg` file first.
   explain each number in the caption.
 - **Stay on the grid.** Every pin, every corner of a wire and every edge is on a multiple of 20, or as the
   reference of the type says.
+- **Compute, do not draw by eye.** A curve, a point, an angle or a bar comes from its formula or its value, with
+  the scale that the grid comment gives. Keep this comment true when you change the scale.
 - **Use the symbols.** Place one with `<use href="#name" x="..." y="..."/>`. If the schematic needs a symbol that the
   example does not have, copy its definition from [symbols.md](references/symbols.md) into `<defs>`. Do not draw a
   new shape for a part that has a symbol.
@@ -147,7 +149,7 @@ Read the `.svg` file once more and check each point:
 1. Every `href="#name"` has its definition in `<defs>`.
 2. No element has a `style`, `fill`, `stroke` or `font` attribute. No file loads a script, a font or an image.
 3. No two labels are at the same place, no label is on a line, and no text goes out of its box.
-   Count about 7 for each letter at size 14, and 9 in bold at size 16.
+   Count about 7 for each letter at size 14, 9 in bold at size 16, and 8 in `ts-code`.
 4. The schematic is true: every line ends where it must, and the check list of the type reference passes.
 5. The `<svg>` in the `.html` file is the same as the `.svg` file.
 
