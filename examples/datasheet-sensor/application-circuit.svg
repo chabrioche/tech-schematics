@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Typical application of the TH-12</title>
+  <desc id="ts-desc">The TH-12 with a capacitor C1 of 100 nF from VDD to ground, and a resistor R1 of 10 kilohms from VDD to the INT output. CS, SCLK and MOSI come from the controller. INT and MISO go to the controller.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- SYMBOLS (IEC 60617): each one is drawn from its first pin, at (0,0), or from its centre.
+       Place one with <use href="#name" x="..." y="..."/>.
+       Turn one with transform="translate(x y) rotate(90)". -->
+  <defs>
+    <!-- Resistor: pins at (0,0) and (80,0) -->
+    <g id="resistor">
+      <path class="ts-wire" d="M0,0 H20 M60,0 H80"/>
+      <rect class="ts-part" x="20" y="-8" width="40" height="16"/>
+    </g>
+    <!-- Capacitor: pins at (0,0) and (40,0) -->
+    <g id="capacitor">
+      <path class="ts-wire" d="M0,0 H17 M23,0 H40 M17,-12 V12 M23,-12 V12"/>
+    </g>
+    <!-- Ground: pin at (0,0) -->
+    <g id="ground">
+      <path class="ts-wire" d="M0,0 V10 M-12,10 H12 M-7,15 H7 M-2,20 H2"/>
+    </g>
+    <!-- Supply rail: pin at (0,0), the bar is above it -->
+    <g id="supply">
+      <path class="ts-wire" d="M0,0 V-20 M-10,-20 H10"/>
+    </g>
+    <!-- Junction of wires -->
+    <circle id="junction" class="ts-dot" r="3"/>
+    <!-- Terminal: an input or an output of the schematic -->
+    <circle id="terminal" class="ts-part" r="3.5"/>
+  </defs>
+
+  <!-- GRID: every pin and every corner of a wire is on a multiple of 20.
+       The sensor U1 is a rectangle from (280,100) to (440,300), with one pin every 40. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="899" height="399"/>
+
+  <!-- WIRES: horizontal and vertical only -->
+  <path class="ts-wire" d="M180,140 H280"/>                   <!-- CS -->
+  <path class="ts-wire" d="M180,180 H280"/>                   <!-- SCLK -->
+  <path class="ts-wire" d="M180,220 H280"/>                   <!-- MOSI -->
+  <path class="ts-wire" d="M440,140 H620"/>                   <!-- VDD pin to the supply and to C1 -->
+  <path class="ts-wire" d="M540,140 V120"/>                   <!-- supply -->
+  <path class="ts-wire" d="M440,220 H720"/>                   <!-- INT -->
+  <path class="ts-wire" d="M440,260 H720"/>                   <!-- MISO -->
+  <path class="ts-wire" d="M360,300 V320"/>                   <!-- GND pin to ground -->
+
+  <!-- PARTS -->
+  <rect class="ts-part" x="280" y="100" width="160" height="200"/>
+  <use href="#supply" x="540" y="120"/>
+  <use href="#resistor" transform="translate(540 140) rotate(90)"/>
+  <use href="#capacitor" transform="translate(620 140) rotate(90)"/>
+  <use href="#ground" x="620" y="180"/>
+  <use href="#ground" x="360" y="320"/>
+
+  <!-- JUNCTIONS, TERMINALS AND CURRENTS: draw them after the wires -->
+  <use href="#junction" x="540" y="140"/>
+  <use href="#junction" x="540" y="220"/>
+  <use href="#terminal" x="180" y="140"/>
+  <use href="#terminal" x="180" y="180"/>
+  <use href="#terminal" x="180" y="220"/>
+  <use href="#terminal" x="720" y="220"/>
+  <use href="#terminal" x="720" y="260"/>
+
+  <!-- LABELS: horizontal, and never on a line.
+       A quantity is in italics, its index is upright and lower. A unit is upright. -->
+  <text class="ts-text" x="280" y="72">U1</text>
+  <text class="ts-small" x="280" y="90">TH-12</text>
+  <text class="ts-small" x="290" y="144"><tspan text-decoration="overline">CS</tspan></text>
+  <text class="ts-small" x="290" y="184">SCLK</text>
+  <text class="ts-small" x="290" y="224">MOSI</text>
+  <text class="ts-small ts-end" x="430" y="144">VDD</text>
+  <text class="ts-small ts-end" x="430" y="224"><tspan text-decoration="overline">INT</tspan></text>
+  <text class="ts-small ts-end" x="430" y="264">MISO</text>
+  <text class="ts-small ts-mid" x="360" y="290">GND</text>
+  <text class="ts-text ts-end" x="168" y="145"><tspan text-decoration="overline">CS</tspan></text>
+  <text class="ts-text ts-end" x="168" y="185">SCLK</text>
+  <text class="ts-text ts-end" x="168" y="225">MOSI</text>
+  <text class="ts-text" x="732" y="225"><tspan text-decoration="overline">INT</tspan></text>
+  <text class="ts-text" x="732" y="265">MISO</text>
+  <text class="ts-text ts-mid" x="540" y="90"><tspan class="ts-var">V</tspan><tspan class="ts-sub" dy="3">DD</tspan></text>
+  <text class="ts-text" x="558" y="178"><tspan class="ts-var">R</tspan><tspan class="ts-sub" dy="3">1</tspan></text>
+  <text class="ts-small" x="558" y="196">10 k&#937;</text>
+  <text class="ts-text" x="640" y="158"><tspan class="ts-var">C</tspan><tspan class="ts-sub" dy="3">1</tspan></text>
+  <text class="ts-small" x="640" y="176">100 nF</text>
+</svg>

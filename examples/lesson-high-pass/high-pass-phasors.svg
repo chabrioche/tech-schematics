@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 520 360" width="520" height="360" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Phasors of the RC high-pass filter at its cut-off frequency</title>
+  <desc id="ts-desc">Three phasors from the origin. Vin is on the real axis. VR, the output, is 45 degrees ahead of it, and VC is 45 degrees behind it. VR and VC have the same length, and their sum is Vin.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the origin is at (180,200). An angle is counted from the real axis, and turns anticlockwise.
+       A phasor of length L at an angle a ends at x = 180 + L * cos(a), y = 200 - L * sin(a).
+       Vin is the reference, 200 long. At the cut-off frequency, VR and VC are 200 / sqrt(2) = 141.4 long,
+       at +45 and -45 degrees. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="519" height="359"/>
+
+  <!-- AXES: thin lines with an arrow -->
+  <path class="ts-thin" d="M80,200 H440" marker-end="url(#ts-arrow)"/>
+  <path class="ts-thin" d="M180,330 V50" marker-end="url(#ts-arrow)"/>
+  <text class="ts-text" x="448" y="205">Re</text>
+  <text class="ts-text ts-mid" x="180" y="40">Im</text>
+
+  <!-- SUM: dotted lines that close the parallelogram, VR + VC = Vin -->
+  <path class="ts-guide" d="M280,100 L380,200 L280,300"/>
+
+  <!-- ANGLE: an arc of radius 50 between the two phasors, and its name -->
+  <path class="ts-thin" d="M230,200 A50,50 0 0 0 215.4,164.6"/>
+  <text class="ts-text" x="240" y="186"><tspan class="ts-var">&#966;</tspan> = 45&#176;</text>
+
+  <!-- PHASORS: an arrow from the origin. The reference is on the real axis. -->
+  <path class="ts-flow" d="M180,200 H380"/>
+  <path class="ts-flow" d="M180,200 L280,100"/>
+  <path class="ts-flow" d="M180,200 L280,300"/>
+  <text class="ts-text" x="386" y="190"><tspan class="ts-var">V</tspan><tspan class="ts-sub" dy="3">in</tspan></text>
+  <text class="ts-text" x="292" y="92"><tspan class="ts-var">V</tspan><tspan class="ts-sub" dy="3">R</tspan></text>
+  <text class="ts-text" x="292" y="318"><tspan class="ts-var">V</tspan><tspan class="ts-sub" dy="3">C</tspan></text>
+
+  <!-- NOTE: what the figure shows, in a few words -->
+  <text class="ts-small" x="350" y="70"><tspan class="ts-var">V</tspan><tspan class="ts-sub" dy="3">R</tspan><tspan dy="-3"> is the output:</tspan></text>
+  <text class="ts-small" x="350" y="88">it is 45&#176; ahead of <tspan class="ts-var">V</tspan><tspan class="ts-sub" dy="3">in</tspan></text>
+</svg>

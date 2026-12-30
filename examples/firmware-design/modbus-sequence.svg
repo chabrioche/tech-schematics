@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 450" width="720" height="450" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">A read and a write from the supervisor</title>
+  <desc id="ts-desc">Seven messages between the supervisor, the Modbus server and the climate control: the supervisor reads the temperature in input register 1, then writes the open limit in holding register 1.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: one participant every 240, from x=120. Time goes down: one message every 40, from y=120. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="449"/>
+
+  <!-- LIFELINES: one dashed line under each participant. Draw them first. -->
+  <path class="ts-ref" d="M120,80 V380 M360,80 V380 M600,80 V380"/>
+
+  <!-- PARTICIPANTS: a rectangle of 150 by 40, and its name in bold.
+       The tint says what kind of participant it is: see the key. -->
+  <rect class="ts-tool" x="45" y="40" width="150" height="40"/>
+  <text class="ts-name ts-mid" x="120" y="66">Supervisor</text>
+  <rect class="ts-main" x="285" y="40" width="150" height="40"/>
+  <text class="ts-name ts-mid" x="360" y="66">Modbus server</text>
+  <rect class="ts-part" x="525" y="40" width="150" height="40"/>
+  <text class="ts-name ts-mid" x="600" y="66">Climate control</text>
+
+  <!-- MESSAGES, from top to bottom. A request is a solid arrow (ts-flow).
+       An answer is a dashed arrow (ts-ref with an arrow head).
+       The number of the message is in a circle, and its text is above the arrow. -->
+  <path class="ts-flow" d="M120,120 H360"/>
+  <circle class="ts-tag" cx="142" cy="108" r="9"/><text class="ts-small ts-mid" x="142" y="112">1</text>
+  <text class="ts-small ts-mid" x="250" y="112">read input register 1</text>
+  <path class="ts-flow" d="M360,160 H600"/>
+  <circle class="ts-tag" cx="382" cy="148" r="9"/><text class="ts-small ts-mid" x="382" y="152">2</text>
+  <text class="ts-small ts-mid" x="490" y="152">get_temperature()</text>
+  <path class="ts-ref" d="M600,200 H360" marker-end="url(#ts-arrow)"/>
+  <circle class="ts-tag" cx="382" cy="188" r="9"/><text class="ts-small ts-mid" x="382" y="192">3</text>
+  <text class="ts-small ts-mid" x="490" y="192">23.5 &#176;C</text>
+  <path class="ts-ref" d="M360,240 H120" marker-end="url(#ts-arrow)"/>
+  <circle class="ts-tag" cx="142" cy="228" r="9"/><text class="ts-small ts-mid" x="142" y="232">4</text>
+  <text class="ts-small ts-mid" x="250" y="232">value 235</text>
+  <path class="ts-flow" d="M120,280 H360"/>
+  <circle class="ts-tag" cx="142" cy="268" r="9"/><text class="ts-small ts-mid" x="142" y="272">5</text>
+  <text class="ts-small ts-mid" x="250" y="272">write holding register 1 = 300</text>
+  <path class="ts-flow" d="M360,320 H600"/>
+  <circle class="ts-tag" cx="382" cy="308" r="9"/><text class="ts-small ts-mid" x="382" y="312">6</text>
+  <text class="ts-small ts-mid" x="490" y="312">set_open_limit(30.0)</text>
+  <path class="ts-ref" d="M360,360 H120" marker-end="url(#ts-arrow)"/>
+  <circle class="ts-tag" cx="142" cy="348" r="9"/><text class="ts-small ts-mid" x="142" y="352">7</text>
+  <text class="ts-small ts-mid" x="250" y="352">echo of the request</text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,400 H700"/>
+  <path class="ts-flow" d="M90,425 H120"/>
+  <text class="ts-text" x="128" y="430">request</text>
+  <path class="ts-ref" d="M206,425 H236" marker-end="url(#ts-arrow)"/>
+  <text class="ts-text" x="244" y="430">answer</text>
+  <rect class="ts-part" x="318" y="417" width="30" height="16"/>
+  <text class="ts-text" x="356" y="430">our code</text>
+  <rect class="ts-main" x="442" y="417" width="30" height="16"/>
+  <text class="ts-text" x="480" y="430">library</text>
+  <rect class="ts-tool" x="550" y="417" width="30" height="16"/>
+  <text class="ts-text" x="588" y="430">device</text>
+</svg>

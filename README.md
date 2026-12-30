@@ -164,6 +164,24 @@ Each type has a complete example. Click one to open it.
   </tr>
 </table>
 
+## Examples
+
+Six fictional documents with schematics from the skill, each with the prompt that made it. Click one to open
+its PDF, or see [all the examples](examples/README.md).
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/datasheet-sensor/datasheet.pdf"><img alt="The first page of the datasheet: A temperature sensor with an SPI bus" src="examples/datasheet-sensor/preview.png" width="100%"></a><br><b>Electronics</b><br><sub>Datasheet: A temperature sensor with an SPI bus</sub></td>
+    <td align="center" width="33%"><a href="examples/firmware-design/design.pdf"><img alt="The first page of the firmware design: The firmware of a greenhouse controller" src="examples/firmware-design/preview.png" width="100%"></a><br><b>Microcontroller</b><br><sub>Firmware design: The firmware of a greenhouse controller</sub></td>
+    <td align="center" width="33%"><a href="examples/software-design/design-note.pdf"><img alt="The first page of the design note: Reminders by SMS for a library" src="examples/software-design/preview.png" width="100%"></a><br><b>Software</b><br><sub>Design note: Reminders by SMS for a library</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="examples/lesson-high-pass/lesson.pdf"><img alt="The first page of the lesson: The RC high-pass filter" src="examples/lesson-high-pass/preview.png" width="100%"></a><br><b>Analog electronics</b><br><sub>Lesson: The RC high-pass filter</sub></td>
+    <td align="center" width="33%"><a href="examples/maths-revision/revision-sheet.pdf"><img alt="The first page of the revision sheet: Geometry, vectors, intervals, probability" src="examples/maths-revision/preview.png" width="100%"></a><br><b>Mathematics</b><br><sub>Revision sheet: Geometry, vectors, intervals, probability</sub></td>
+    <td align="center" width="33%"><a href="examples/physics-worksheet/worksheet.pdf"><img alt="The first page of the worksheet: Forces, oscillations and lenses" src="examples/physics-worksheet/preview.png" width="100%"></a><br><b>Physics</b><br><sub>Worksheet: Forces, oscillations and lenses</sub></td>
+  </tr>
+</table>
+
 ## Install
 
 With any agent, one command copies the skill into your project. It asks which agents you use:
@@ -189,7 +207,7 @@ Cursor and the other agents, and for how to update and remove the skill.
 ## Learn more
 
 - [The skill](skills/tech-schematics/SKILL.md): what your agent reads first
-- [Examples](examples/README.md): three documents made with the skill, each with its prompt
+- [Examples](examples/README.md): six documents made with the skill, each with its prompt
 - [Install guide](docs/install.md): every agent, and how to update and remove the skill
 - [Style guide](skills/tech-schematics/references/style-guide.md): the classes, the rules, how to write a quantity
 - [Symbols](skills/tech-schematics/references/symbols.md): every symbol and its pins

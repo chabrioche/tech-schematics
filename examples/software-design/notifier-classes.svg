@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 720 350" width="720" height="350" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Classes of the notifications</title>
+  <desc id="ts-desc">The interface Notifier with one method send. The classes EmailNotifier and SmsNotifier implement it. The class LoanService uses one Notifier.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: a class is 200 wide. Its name is in a band of 30 (40 with a stereotype),
+       then one line of 20 for each attribute, then one line of 20 for each method. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="719" height="349"/>
+
+  <!-- RELATIONS: draw them first.
+       "Implements" is a dashed line that ends with an empty triangle. "Uses" is an arrow. -->
+  <path class="ts-ref" d="M140,170 V135 H340 V112 M440,170 V135 H340"/>
+  <path class="ts-part" d="M340,100 L333,112 H347 Z"/>
+  <path class="ts-flow" d="M500,65 H440"/>
+  <text class="ts-small ts-mid" x="470" y="57">1</text>
+
+  <!-- CLASSES: the band of the name is tinted for an interface -->
+  <rect class="ts-part" x="240" y="30" width="200" height="70"/>
+  <rect class="ts-main" x="240" y="30" width="200" height="40"/>
+  <text class="ts-small ts-mid" x="340" y="45">&#171;interface&#187;</text>
+  <text class="ts-name ts-mid" x="340" y="63">Notifier</text>
+  <text class="ts-small" x="250" y="89">+ send(member, text): bool</text>
+  <rect class="ts-part" x="500" y="30" width="200" height="100"/>
+  <rect class="ts-tool" x="500" y="30" width="200" height="30"/>
+  <text class="ts-name ts-mid" x="600" y="51">LoanService</text>
+  <text class="ts-small" x="510" y="77">&#8722; maxLoans: int</text>
+  <path class="ts-thin" d="M500,84 H700"/>
+  <text class="ts-small" x="510" y="101">+ lend(member, book)</text>
+  <text class="ts-small" x="510" y="121">+ remindLate()</text>
+  <rect class="ts-part" x="40" y="170" width="200" height="100"/>
+  <rect class="ts-tool" x="40" y="170" width="200" height="30"/>
+  <text class="ts-name ts-mid" x="140" y="191">EmailNotifier</text>
+  <text class="ts-small" x="50" y="217">&#8722; server: string</text>
+  <text class="ts-small" x="50" y="237">&#8722; sender: string</text>
+  <path class="ts-thin" d="M40,244 H240"/>
+  <text class="ts-small" x="50" y="261">+ send(member, text): bool</text>
+  <rect class="ts-part" x="340" y="170" width="200" height="100"/>
+  <rect class="ts-tool" x="340" y="170" width="200" height="30"/>
+  <text class="ts-name ts-mid" x="440" y="191">SmsNotifier</text>
+  <text class="ts-small" x="350" y="217">&#8722; gateway: string</text>
+  <text class="ts-small" x="350" y="237">&#8722; retries: int</text>
+  <path class="ts-thin" d="M340,244 H540"/>
+  <text class="ts-small" x="350" y="261">+ send(member, text): bool</text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,300 H700"/>
+  <rect class="ts-main" x="147" y="317" width="30" height="16"/>
+  <text class="ts-text" x="185" y="330">interface</text>
+  <rect class="ts-tool" x="268" y="317" width="30" height="16"/>
+  <text class="ts-text" x="306" y="330">class</text>
+  <path class="ts-ref" d="M367,325 H397"/>
+  <text class="ts-text" x="405" y="330">implements</text>
+  <path class="ts-flow" d="M506,325 H536"/>
+  <text class="ts-text" x="544" y="330">uses</text>
+</svg>

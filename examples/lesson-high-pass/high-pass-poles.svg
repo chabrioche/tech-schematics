@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 560 400" width="560" height="400" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Pole and zero of the RC high-pass filter</title>
+  <desc id="ts-desc">The complex plane in radians per second. One zero at the origin, and one pole on the real axis at minus 1000 radians per second, in the stable region.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the origin is at (340,180). One unit is 50, and one unit is 500 rad/s.
+       A point a + jb is at x = 340 + 50 * a / 500, y = 180 - 50 * b / 500. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="559" height="399"/>
+
+  <!-- STABLE REGION: the left half of the plane, as a tinted rectangle that ends on the imaginary axis. Draw it first. -->
+  <rect class="ts-tool" x="100" y="40" width="240" height="280"/>
+  <path class="ts-light" d="M240,40 V320 M290,40 V320 M190,40 V320 M140,40 V320 M100,80 H340 M100,130 H340 M100,230 H340 M100,280 H340"/>
+
+  <!-- AXES -->
+  <path class="ts-thin" d="M100,180 H480" marker-end="url(#ts-arrow)"/>
+  <path class="ts-thin" d="M340,320 V40" marker-end="url(#ts-arrow)"/>
+  <text class="ts-text" x="488" y="185">Re</text>
+  <text class="ts-text ts-mid" x="340" y="30">Im</text>
+
+  <!-- NUMBERS ON THE AXES -->
+  <text class="ts-small ts-mid" x="140" y="198">&#8722;2000</text>
+  <text class="ts-small" x="352" y="84">1000j</text>
+  <text class="ts-small" x="352" y="284">&#8722;1000j</text>
+  <text class="ts-small" x="352" y="198">0</text>
+
+  <!-- POLES: a cross. ZEROS: a small circle. A text gives the value of each one. -->
+  <path class="ts-wire" d="M233,173 L247,187 M233,187 L247,173"/>
+  <circle class="ts-part" cx="340" cy="180" r="7"/>
+  <text class="ts-small ts-mid" x="240" y="164">&#8722;1000 rad/s</text>
+
+  <!-- KEY: one sample for each symbol and for the tint -->
+  <path class="ts-light" d="M20,350 H540"/>
+  <path class="ts-wire" d="M128,368 L142,382 M128,382 L142,368"/>
+  <text class="ts-text" x="152" y="380">pole</text>
+  <circle class="ts-part" cx="225" cy="375" r="7"/>
+  <text class="ts-text" x="242" y="380">zero</text>
+  <rect class="ts-tool" x="306" y="367" width="30" height="16"/>
+  <text class="ts-text" x="344" y="380">stable region</text>
+</svg>

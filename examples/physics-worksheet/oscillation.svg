@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 660 300" width="660" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Position of a mass on a spring</title>
+  <desc id="ts-desc">Two periods of a cosine: the position x of the mass against the time t. The amplitude A is 5 cm and the period T is 2 s. The mass starts at 5 cm.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the time axis is at y=150, from x=80. One period is 240, and it is 2 s. The amplitude is 60, and it is 5 cm.
+       y = 150 - 60 * cos(2 * pi * (x - 80) / 240). -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="659" height="299"/>
+
+  <!-- AXES: thin lines with an arrow, and the name of each quantity at its end -->
+  <path class="ts-thin" d="M80,260 V40" marker-end="url(#ts-arrow)"/>
+  <path class="ts-thin" d="M80,150 H600" marker-end="url(#ts-arrow)"/>
+  <text class="ts-text ts-mid" x="80" y="30"><tspan class="ts-var">x</tspan></text>
+  <text class="ts-text" x="608" y="155"><tspan class="ts-var">t</tspan></text>
+
+  <!-- GUIDES: dotted lines from the curve to a dimension line -->
+  <path class="ts-guide" d="M320,90 V60 M560,90 V60 M320,90 H410"/>
+
+  <!-- CURVE: one point every 5 on the x axis -->
+  <path class="ts-wire" d="M80,90 L85,90.5 L90,92 L95,94.6 L100,98 L105,102.4 L110,107.6 L115,113.5 L120,120 L125,127 L130,134.5 L135,142.2 L140,150 L145,157.8 L150,165.5 L155,173 L160,180 L165,186.5 L170,192.4 L175,197.6 L180,202 L185,205.4 L190,208 L195,209.5 L200,210 L205,209.5 L210,208 L215,205.4 L220,202 L225,197.6 L230,192.4 L235,186.5 L240,180 L245,173 L250,165.5 L255,157.8 L260,150 L265,142.2 L270,134.5 L275,127 L280,120 L285,113.5 L290,107.6 L295,102.4 L300,98 L305,94.6 L310,92 L315,90.5 L320,90 L325,90.5 L330,92 L335,94.6 L340,98 L345,102.4 L350,107.6 L355,113.5 L360,120 L365,127 L370,134.5 L375,142.2 L380,150 L385,157.8 L390,165.5 L395,173 L400,180 L405,186.5 L410,192.4 L415,197.6 L420,202 L425,205.4 L430,208 L435,209.5 L440,210 L445,209.5 L450,208 L455,205.4 L460,202 L465,197.6 L470,192.4 L475,186.5 L480,180 L485,173 L490,165.5 L495,157.8 L500,150 L505,142.2 L510,134.5 L515,127 L520,120 L525,113.5 L530,107.6 L535,102.4 L540,98 L545,94.6 L550,92 L555,90.5 L560,90"/>
+
+  <!-- DIMENSIONS: the period between two peaks, and the amplitude from the axis -->
+  <path class="ts-dim" d="M320,66 H560"/>
+  <text class="ts-text ts-mid" x="440" y="58"><tspan class="ts-var">T</tspan> = 2 s</text>
+  <path class="ts-dim" d="M400,150 V90"/>
+  <text class="ts-text" x="410" y="125"><tspan class="ts-var">A</tspan> = 5 cm</text>
+
+  <!-- NUMBERS ON THE AXES -->
+  <text class="ts-small ts-end" x="72" y="154">0</text>
+  <text class="ts-small ts-end" x="72" y="94">5 cm</text>
+  <text class="ts-small ts-end" x="72" y="214">&#8722;5 cm</text>
+  <path class="ts-thin" d="M76,90 H84 M76,210 H84"/>
+</svg>

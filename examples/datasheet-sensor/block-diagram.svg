@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 1020 340" width="1020" height="340" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Block diagram of the TH-12</title>
+  <desc id="ts-desc">A sensor, a converter of 16 bits and an average feed the registers. An SPI port reads and writes the registers. A comparator compares the average with the limit of the registers and drives the INT pin.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+    <!-- Junction of wires -->
+    <circle id="junction" class="ts-dot" r="3"/>
+  </defs>
+
+  <!-- GRID: every block and every corner of a line is on a multiple of 20.
+       The measurement goes from left to right. The comparator is under the registers. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="1019" height="339"/>
+
+  <!-- SIGNALS: each line ends with an arrow on the side of a block -->
+  <path class="ts-flow" d="M160,100 H200"/>                   <!-- sensor to the converter -->
+  <path class="ts-flow" d="M320,100 H360"/>                   <!-- converter to the average -->
+  <path class="ts-flow" d="M480,100 H520"/>                   <!-- average to the registers -->
+  <path class="ts-flow" d="M500,100 V220 H520"/>              <!-- average to the comparator -->
+  <path class="ts-flow" d="M580,130 V190"/>                   <!-- limit, registers to the comparator -->
+  <path class="ts-flow" d="M680,80 H640"/>                    <!-- commands, port to the registers -->
+  <path class="ts-flow" d="M640,120 H680"/>                   <!-- data, registers to the port -->
+  <path class="ts-flow" d="M860,80 H800"/>                    <!-- bus inputs -->
+  <path class="ts-flow" d="M800,120 H860"/>                   <!-- bus output -->
+  <path class="ts-flow" d="M640,220 H860"/>                   <!-- alert output -->
+
+  <!-- BLOCKS: a rectangle of 120 by 60. Its name is in bold, and what it does is under the name.
+       The tint says what the block is for: see the key. -->
+  <rect class="ts-main" x="40" y="70" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="100" y="98">Sensor</text>
+  <text class="ts-small ts-mid" x="100" y="115">of temperature</text>
+  <rect class="ts-main" x="200" y="70" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="260" y="98">ADC</text>
+  <text class="ts-small ts-mid" x="260" y="115">16 bits</text>
+  <rect class="ts-main" x="360" y="70" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="420" y="98">Average</text>
+  <text class="ts-small ts-mid" x="420" y="115">1 to 64 samples</text>
+  <rect class="ts-part" x="520" y="70" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="580" y="106">Registers</text>
+  <rect class="ts-part" x="680" y="70" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="740" y="98">SPI port</text>
+  <text class="ts-small ts-mid" x="740" y="115">mode 0</text>
+  <rect class="ts-part" x="520" y="190" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="580" y="218">Comparator</text>
+  <text class="ts-small ts-mid" x="580" y="235">with the limit</text>
+
+  <!-- JUNCTIONS: a dot where a signal goes to two places -->
+  <use href="#junction" x="500" y="100"/>
+
+  <!-- LABELS: the name of a signal is above its line, or at its end -->
+  <text class="ts-small" x="588" y="165">limit</text>
+  <text class="ts-text" x="868" y="85">SCLK, <tspan text-decoration="overline">CS</tspan>, MOSI</text>
+  <text class="ts-text" x="868" y="125">MISO</text>
+  <text class="ts-text" x="868" y="225"><tspan text-decoration="overline">INT</tspan></text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,290 H1000"/>
+  <rect class="ts-main" x="348" y="307" width="30" height="16"/>
+  <text class="ts-text" x="386" y="320">measurement</text>
+  <rect class="ts-part" x="498" y="307" width="30" height="16"/>
+  <text class="ts-text" x="536" y="320">control and interface</text>
+</svg>
