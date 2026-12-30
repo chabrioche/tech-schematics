@@ -45,4 +45,6 @@
 
 ## Example
 
-- `assets/example-frame-serial.svg` and `.html`: five fields, one with a size that can change.
+- `assets/example-frame-serial.svg`: five fields, one with a size that can change.
+  Its caption: "**Figure 1.** Frame of a serial protocol. *N* is the value of the length field. The widths are not
+  to scale."

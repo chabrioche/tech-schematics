@@ -55,4 +55,6 @@ one state to the next.
 
 ## Example
 
-- `assets/example-state-transmitter.svg` and `.html`: three states, a loop, a return and a reset.
+- `assets/example-state-transmitter.svg`: three states, a loop, a return and a reset.
+  Its caption: "**Figure 1.** State machine of a serial transmitter (Moore). *n* is the number of bits that are
+  sent."

@@ -47,4 +47,5 @@
 
 ## Example
 
-- `assets/example-timeline-project.svg` and `.html`: four milestones on one year, and the one of today.
+- `assets/example-timeline-project.svg`: four milestones on one year, and the one of today.
+  Its caption: "**Figure 1.** Milestones of a hardware project, on one year."

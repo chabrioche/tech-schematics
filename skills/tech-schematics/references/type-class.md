@@ -47,4 +47,5 @@
 
 ## Example
 
-- `assets/example-class-sensors.svg` and `.html`: an interface, two classes that implement it and one class that uses it.
+- `assets/example-class-sensors.svg`: an interface, two classes that implement it and one class that uses it.
+  Its caption: "**Figure 1.** Classes of a sensor library. The logger reads any sensor through the interface."

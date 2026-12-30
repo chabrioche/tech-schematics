@@ -45,4 +45,6 @@
 
 ## Example
 
-- `assets/example-graph-build.svg` and `.html`: seven files in four columns, with a key.
+- `assets/example-graph-build.svg`: seven files in four columns, with a key.
+  Its caption: "**Figure 1.** Files of a firmware build. An arrow goes from a file to the file that is built from
+  it."

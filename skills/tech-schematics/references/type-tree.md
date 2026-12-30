@@ -46,5 +46,7 @@
 
 ## Example
 
-- `assets/example-tree-modules.svg` and `.html`: a root, three children and two grandchildren.
-- `assets/example-tree-files.svg` and `.html`: a tree of folders and files, as an indented list with thin lines. Use it for a file tree.
+- `assets/example-tree-modules.svg`: a root, three children and two grandchildren.
+  Its caption: "**Figure 1.** Module hierarchy of an SPI controller. A module holds the modules under it."
+- `assets/example-tree-files.svg`: a tree of folders and files, as an indented list with thin lines. Use it for a file tree.
+  Its caption: "**Figure 1.** Folders of a firmware project."

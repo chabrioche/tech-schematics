@@ -46,4 +46,5 @@
 
 ## Example
 
-- `assets/example-mindmap-project.svg` and `.html`: a subject, four branches and two leaves for each branch.
+- `assets/example-mindmap-project.svg`: a subject, four branches and two leaves for each branch.
+  Its caption: "**Figure 1.** Parts of an embedded project. Each branch is one field of work."

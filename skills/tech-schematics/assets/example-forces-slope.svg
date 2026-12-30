@@ -48,16 +48,17 @@
   <!-- BLOCK: a closed path through its four corners, computed with the angle -->
   <path class="ts-part" d="M272.2,219.7 L362.8,177.4 L337.5,123.1 L246.8,165.3 Z"/>
 
-  <!-- FORCES: an arrow from the centre of the block, in the direction of the force. Its length shows its size. -->
+  <!-- FORCES: an arrow from the centre of the block, in the direction of the force. Its length shows its size:
+       P is 100 long, N is 100 * cos(25) = 90.6 and f is 100 * sin(25) = 42.3. -->
   <path class="ts-flow" d="M304.8,171.4 V271.4"/>
-  <path class="ts-flow" d="M304.8,171.4 L266.8,89.8"/>
-  <path class="ts-flow" d="M304.8,171.4 L377.3,137.6"/>
+  <path class="ts-flow" d="M304.8,171.4 L266.5,89.3"/>
+  <path class="ts-flow" d="M304.8,171.4 L343.1,153.5"/>
   <circle class="ts-dot" cx="304.8" cy="171.4" r="3"/>
 
   <!-- NAMES: a letter in italics at the end of each arrow -->
   <text class="ts-text" x="315" y="269"><tspan class="ts-var">P</tspan></text>
   <text class="ts-text ts-end" x="259" y="96"><tspan class="ts-var">N</tspan></text>
-  <text class="ts-text" x="385" y="140"><tspan class="ts-var">f</tspan></text>
+  <text class="ts-text" x="318" y="153"><tspan class="ts-var">f</tspan></text>
 
   <!-- RELATION: the condition that the figure shows -->
   <text class="ts-text" x="40" y="60">At rest: <tspan class="ts-var">P</tspan> + <tspan class="ts-var">N</tspan> + <tspan class="ts-var">f</tspan> = 0</text>

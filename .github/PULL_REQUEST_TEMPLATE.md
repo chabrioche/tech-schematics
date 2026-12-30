@@ -8,11 +8,11 @@
 
 ## Images
 
-<!-- An image of each schematic that changed, from the .html file opened in a browser. -->
+<!-- An image of each schematic that changed, made with `ts.py view` or in a browser. -->
 
 ## Checks
 
 - [ ] The tests pass: `python3 -m unittest discover -s tests -v`
-- [ ] I opened each changed `.html` file in a browser and looked at it
-- [ ] Each `.html` file and its `.svg` file hold the same drawing
+- [ ] Each changed schematic passes `python3 skills/tech-schematics/scripts/ts.py check`
+- [ ] I looked at an image of each changed schematic
 - [ ] The style block is the one of the style guide

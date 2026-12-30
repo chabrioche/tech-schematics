@@ -45,4 +45,6 @@
 
 ## Example
 
-- `assets/example-deployment-sensor-network.svg` and `.html`: three machines, five programs and two links.
+- `assets/example-deployment-sensor-network.svg`: three machines, five programs and two links.
+  Its caption: "**Figure 1.** Where the software of a sensor network runs. A frame is a machine, and a box in it is
+  a program."

@@ -49,4 +49,5 @@
 
 ## Example
 
-- `assets/example-waveform-sine.svg` and `.html`: two periods of a sine with its period and its peak value.
+- `assets/example-waveform-sine.svg`: two periods of a sine with its period and its peak value.
+  Its caption: "**Figure 1.** A sine voltage of peak value *V*<sub>p</sub> = 2 V and of period *T* = 1 ms."

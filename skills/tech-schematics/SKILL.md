@@ -7,12 +7,13 @@ description: Draws a clean technical or scientific diagram from a template, as a
 
 Do not start from an empty file. Copy the example of the right type, and adapt it.
 
-A schematic is one SVG drawing. It exists in two files with the same drawing:
+A schematic is one SVG file, `name.svg`, with its style inside. It loads nothing, so it works in a README, in a
+document and in a browser. Its caption is not in the file: you give it as text.
 
-- `name.svg`: the drawing alone, to put in a document or a README.
-- `name.html`: the same drawing in a page with its caption, to open in a browser.
-
-No tool, no script and no network are needed. Do not add any.
+**The tool.** `scripts/ts.py`, in the folder of this skill, does what an agent gets wrong by hand: it copies the
+example, computes a curve or a width, repairs the file, finds the faults and shows the drawing as text. It needs
+Python 3.8 or later and nothing else. Below, `ts.py` means `python3 <folder of this skill>/scripts/ts.py`.
+Without Python, the skill still works: follow [by-hand.md](references/by-hand.md) where a step runs the tool.
 
 ## 1. Choose the type
 
@@ -104,15 +105,14 @@ Read the reference of the chosen type before you draw, and only this one.
 
 ## 2. Copy the example
 
-Copy the `.svg` and the `.html` of the example into the project of the user, under a name that says what the
-schematic shows. Read its comments: they say what each part draws and how to repeat it.
+Run `ts.py new TYPE NAME`, for example `ts.py new bode docs/filter-response`. The name says what the schematic
+shows. Read the comments of the new file: they say what each part draws and how to repeat it.
 
-For a schematic that looks like no example, start from `assets/template.svg` and `assets/template.html`: they have
-the style and every symbol, and no drawing.
+For a schematic that looks like no example, use the type `blank`: the style and every symbol, and no drawing.
 
 ## 3. Adapt it
 
-Work in the `.svg` file first.
+Change only what the schematic needs. Edit the file in place, do not type it all again.
 
 - **Keep the style block as it is.** Never put a colour, a font or a width on an element. Use the classes.
   [style-guide.md](references/style-guide.md) lists them, and says how to make a key, a number and a dark version.
@@ -126,36 +126,45 @@ Work in the `.svg` file first.
   reference of the type says.
 - **Compute, do not draw by eye.** A curve, a point, an angle or a bar comes from its formula or its value, with
   the scale that the grid comment gives. Keep this comment true when you change the scale.
-- **Use the symbols.** Place one with `<use href="#name" x="..." y="..."/>`. If the schematic needs a symbol that the
-  example does not have, copy its definition from [symbols.md](references/symbols.md) into `<defs>`. Do not draw a
-  new shape for a part that has a symbol.
+- **Use the symbols.** Place one with `<use href="#name" x="..." y="..."/>`. [symbols.md](references/symbols.md)
+  lists them, and `ts.py fix` adds the definition of each one you use. Do not draw a new shape for such a part.
 - **Write quantities as in a publication.** A quantity is in italics, its index is upright and lower, a unit is
   upright, with a space before it: *v*<sub>in</sub>, *R*<sub>1</sub>, 10 kΩ. The examples show how.
 - **Every label is horizontal, and touches no line.**
 - **One schematic shows one idea.** Above the size that the reference of the type gives, make two schematics.
 - **Use only what the user or the project gives:** names, values, part numbers, pins, timing. Do not invent one.
   If something is missing, ask, or leave a name without a value.
-- **Update the title, the description and the size:** `<title>`, `<desc>`, `viewBox`, `width`, `height`, and the
-  frame (the `ts-paper` rectangle, 1 smaller than the drawing).
+- **Update the title and the description:** `<title>` and `<desc>`.
 
-Then copy the whole `<svg>` element into the `.html` file, in place of the old one, and write the caption there:
-what the figure shows, then how to read it.
-The two files must hold the same drawing.
+Let the tool compute. Each command prints lines to paste into the file. Add `-h` to see its options.
+
+| You need | Run `ts.py ...` |
+| --- | --- |
+| The width of a text, and of the box around it | `width "Loop filter"` |
+| A curve from its formula | `curve "db(1/(1+j*f/1000))" --x 10 100000 --px 100 580 --log --y 0 -40 --py 60 140 --at 1000` |
+| Measured values as a line, dots or bars | `points "1,12 2,30 3,7" --x 0 4 --px 100 500 --y 0 40 --py 300 60 --as bars` |
+| The key, centred | `key --width 720 --y 300 "box:main:forward path" "line:ref:answer"` |
+| To move a part of the drawing | `move name.svg --dx 160 --lines 40-52` |
+| The frame around the drawing, when its size changed | `frame name.svg` |
+| The dark version | `dark name.svg` |
+
+For `curve` and `points`, an axis is two values and the two places where they are drawn: `--x 10 100000 --px 100 580`
+says that 10 is at x=100 and 100000 at x=580.
 
 ## 4. Check before you deliver
 
-Read the `.svg` file once more and check each point:
+1. Run `ts.py fix name.svg`. It repairs the style block, a missing symbol, the size and the frame.
+2. Run `ts.py check name.svg`. It lists each fault with its line and how to repair it. Repair every error, and
+   run it again until it finds none. Read each warning.
+3. Run `ts.py see name.svg`. It shows the drawing as text, and what each arrow links. Compare with the request:
+   every thing is there, each arrow goes from the right thing to the right thing, nothing is left of the example.
+   `ts.py view name.svg` makes an image instead: use it if you can open an image.
+4. Go through the check list of the type reference: the tool cannot tell if a schematic is true.
 
-1. Every `href="#name"` has its definition in `<defs>`.
-2. No element has a `style`, `fill`, `stroke` or `font` attribute. No file loads a script, a font or an image.
-3. No two labels are at the same place, no label is on a line, and no text goes out of its box.
-   Count about 7 for each letter at size 14, 9 in bold at size 16, and 8 in `ts-code`.
-4. The schematic is true: every line ends where it must, and the check list of the type reference passes.
-5. The `<svg>` in the `.html` file is the same as the `.svg` file.
-
-If you can open an image of the result, look at it. If you cannot, say that nobody has looked at the drawing yet.
+If nobody could look at an image of the drawing, say so.
 
 ## 5. Deliver
 
-Give the two files. Say in one or two lines what the user must check: the values that you were given, and anything
-that you could not confirm.
+Give the `.svg` file, and its caption as text: "Figure 1." then what the figure shows, then how to read it.
+Say in one or two lines what the user must check: the values that you were given, and anything that you could
+not confirm.

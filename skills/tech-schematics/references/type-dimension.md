@@ -48,4 +48,5 @@
 
 ## Example
 
-- `assets/example-dimension-board.svg` and `.html`: a board of 100 by 60 mm with four holes and four dimensions.
+- `assets/example-dimension-board.svg`: a board of 100 by 60 mm with four holes and four dimensions.
+  Its caption: "**Figure 1.** Outline of a board with its four mounting holes."

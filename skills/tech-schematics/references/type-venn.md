@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-venn-tests.svg` and `.html`: two sets, what each one has alone and what they share.
+- `assets/example-venn-tests.svg`: two sets, what each one has alone and what they share.
+  Its caption: "**Figure 1.** What simulation and hardware tests find. The two kinds of test overlap, and each one
+  finds things that the other cannot."

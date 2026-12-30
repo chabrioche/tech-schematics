@@ -47,4 +47,6 @@
 
 ## Example
 
-- `assets/example-wiring-sensor-cable.svg` and `.html`: a cable of four wires between two connectors, with two pairs that cross.
+- `assets/example-wiring-sensor-cable.svg`: a cable of four wires between two connectors, with two pairs that cross.
+  Its caption: "**Figure 1.** Cable W1 between the board and the sensor. The pins of J2 are not in the order of J1:
+  the wires cross in pairs."

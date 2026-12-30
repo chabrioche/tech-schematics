@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-encapsulation-tcp-ip.svg` and `.html`: four layers, three headers and one trailer.
+- `assets/example-encapsulation-tcp-ip.svg`: four layers, three headers and one trailer.
+  Its caption: "**Figure 1.** Encapsulation of a message sent with TCP/IP on Ethernet. Each layer adds its header
+  to what the layer above gives it. FCS is the frame check sequence."

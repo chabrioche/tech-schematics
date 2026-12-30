@@ -62,5 +62,7 @@ Write the file in this order, as in the example, with one comment before each gr
 
 ## Example
 
-- `assets/example-circuit-op-amp.svg` and `.html`: a non-inverting amplifier, with a source, a feedback divider,
+- `assets/example-circuit-op-amp.svg`: a non-inverting amplifier, with a source, a feedback divider,
   a current arrow and the equation of the gain.
+  Its caption: "**Figure 1.** Non-inverting amplifier. The feedback divider *R*<sub>1</sub>, *R*<sub>2</sub> sets
+  the voltage gain *A*<sub>v</sub> = 11."

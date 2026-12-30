@@ -50,4 +50,6 @@
 
 ## Example
 
-- `assets/example-loadline-diode.svg` and `.html`: a diode, the load line of a source with a resistor, and the operating point.
+- `assets/example-loadline-diode.svg`: a diode, the load line of a source with a resistor, and the operating point.
+  Its caption: "**Figure 1.** Operating point Q of a diode with a 1 V source and a 50 &Omega; resistor. Example
+  values."

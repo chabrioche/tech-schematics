@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-er-measurements.svg` and `.html`: three tables and two links of one to many.
+- `assets/example-er-measurements.svg`: three tables and two links of one to many.
+  Its caption: "**Figure 1.** Data model of a measurement system. PK is a primary key, FK is a foreign key. One
+  device has many sensors, and one sensor has many readings."

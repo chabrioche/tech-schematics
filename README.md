@@ -25,7 +25,7 @@
   <tr>
     <td width="80"><img alt="" src="docs/images/feature-files.svg" width="80"></td>
     <td><b>Put it in a document</b></td>
-    <td>Each schematic is an SVG file for a README, a report or a datasheet, and the same drawing in an HTML page with its caption.</td>
+    <td>Each schematic is one SVG file for a README, a report or a datasheet, with its caption as text. A small tool in Python checks it, repairs it and shows it as text, so that a small model can draw it too.</td>
   </tr>
 </table>
 
@@ -188,6 +188,7 @@ Cursor and the other agents, and for how to update and remove the skill.
 
 - [The skill](skills/tech-schematics/SKILL.md): what your agent reads first
 - [Install guide](docs/install.md): every agent, and how to update and remove the skill
+- [The tool](skills/tech-schematics/scripts/ts.py): the commands that check, repair, compute and show a schematic
 - [Style guide](skills/tech-schematics/references/style-guide.md): the classes, the rules, how to write a quantity
 - [Symbols](skills/tech-schematics/references/symbols.md): every symbol and its pins
 - [Contributing](CONTRIBUTING.md): the principles, the layout, and how to add a type

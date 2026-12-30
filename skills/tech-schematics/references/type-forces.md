@@ -49,4 +49,6 @@
 
 ## Example
 
-- `assets/example-forces-slope.svg` and `.html`: a block at rest on a slope, with three forces.
+- `assets/example-forces-slope.svg`: a block at rest on a slope, with three forces.
+  Its caption: "**Figure 1.** Forces on a block at rest on a slope: its weight *P*, the normal force *N* and the
+  friction *f*."

@@ -48,4 +48,5 @@
 
 ## Example
 
-- `assets/example-dataflow-measurement.svg` and `.html`: two outside things, two processes and one store.
+- `assets/example-dataflow-measurement.svg`: two outside things, two processes and one store.
+  Its caption: "**Figure 1.** Data flow of a measurement. An arrow is data, not an order of steps."

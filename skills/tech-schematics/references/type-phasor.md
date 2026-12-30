@@ -47,4 +47,5 @@
 
 ## Example
 
-- `assets/example-phasor-inductive-load.svg` and `.html`: a voltage, a current behind it, and the angle between them.
+- `assets/example-phasor-inductive-load.svg`: a voltage, a current behind it, and the angle between them.
+  Its caption: "**Figure 1.** Voltage and current of an inductive load. The current is 40&deg; behind the voltage."

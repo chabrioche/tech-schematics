@@ -46,4 +46,6 @@
 
 ## Example
 
-- `assets/example-compare-fifo.svg` and `.html`: a chain of two boxes, then the same chain with one more box.
+- `assets/example-compare-fifo.svg`: a chain of two boxes, then the same chain with one more box.
+  Its caption: "**Figure 1.** A receiver without and with a FIFO of 16 bytes, at 8000 bytes each second. Example
+  values."

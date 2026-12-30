@@ -47,4 +47,5 @@
 
 ## Example
 
-- `assets/example-network-lab.svg` and `.html`: a router, a switch, three machines and one zone.
+- `assets/example-network-lab.svg`: a router, a switch, three machines and one zone.
+  Its caption: "**Figure 1.** Network of a test laboratory. The dashed frame is one network."

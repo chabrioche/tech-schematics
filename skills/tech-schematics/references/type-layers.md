@@ -46,4 +46,5 @@
 
 ## Example
 
-- `assets/example-layers-firmware.svg` and `.html`: four layers, three tints and a key.
+- `assets/example-layers-firmware.svg`: four layers, three tints and a key.
+  Its caption: "**Figure 1.** Layers of an embedded firmware. A layer uses only the layers under it."

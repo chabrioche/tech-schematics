@@ -49,4 +49,5 @@
 
 ## Example
 
-- `assets/example-git-feature-branch.svg` and `.html`: a feature branch of two commits, its merge and a tag.
+- `assets/example-git-feature-branch.svg`: a feature branch of two commits, its merge and a tag.
+  Its caption: "**Figure 1.** A feature branch and its merge into the main branch."

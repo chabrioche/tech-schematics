@@ -16,7 +16,6 @@ ASSETS = SKILL / "assets"
 REFERENCES = SKILL / "references"
 
 SVG_FILES = sorted(ASSETS.glob("*.svg"))
-HTML_FILES = sorted(ASSETS.glob("*.html"))
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 # Attributes that set a look on one element. The look belongs to the style block.
@@ -36,24 +35,12 @@ def style_block_of(svg_text):
     return [line.strip() for line in block.splitlines() if line.strip()]
 
 
-def svg_of_page(html_text):
-    """The <svg> element of an HTML page, as text."""
-    return re.search(r"<svg.*?</svg>", html_text, re.S).group(0)
-
-
 class Assets(unittest.TestCase):
     def test_there_are_assets(self):
         self.assertTrue(SVG_FILES, "no .svg file in assets/")
-        self.assertTrue(HTML_FILES, "no .html file in assets/")
 
-    def test_each_file_has_its_twin(self):
-        self.assertEqual([f.stem for f in SVG_FILES], [f.stem for f in HTML_FILES])
-
-    def test_twins_hold_the_same_drawing(self):
-        for page in HTML_FILES:
-            with self.subTest(file=page.name):
-                drawing = page.with_suffix(".svg").read_text(encoding="utf-8").strip()
-                self.assertEqual(svg_of_page(page.read_text(encoding="utf-8")), drawing)
+    def test_a_schematic_is_one_svg_file(self):
+        self.assertEqual([f.name for f in ASSETS.iterdir() if f.suffix != ".svg"], [])
 
     def test_svg_files_are_well_formed(self):
         for drawing in SVG_FILES:
@@ -67,7 +54,7 @@ class Assets(unittest.TestCase):
                 self.assertIsNotNone(root.find(SVG_NS + "desc"), "no <desc>")
 
     def test_files_load_nothing(self):
-        for file in SVG_FILES + HTML_FILES:
+        for file in SVG_FILES:
             with self.subTest(file=file.name):
                 text = file.read_text(encoding="utf-8")
                 self.assertNotIn("<script", text.lower())

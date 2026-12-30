@@ -48,4 +48,6 @@
 
 ## Example
 
-- `assets/example-header-udp.svg` and `.html`: the four fields of a UDP header and the data.
+- `assets/example-header-udp.svg`: the four fields of a UDP header and the data.
+  Its caption: "**Figure 1.** Header of a UDP datagram (RFC 768). Each row is 32 bits, and the bit 0 is sent
+  first."

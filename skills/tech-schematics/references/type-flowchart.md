@@ -55,4 +55,5 @@ sequence diagram. More than about 12 shapes: cut the procedure.
 
 ## Example
 
-- `assets/example-flowchart-transfer.svg` and `.html`: two actions, one decision and a loop that waits.
+- `assets/example-flowchart-transfer.svg`: two actions, one decision and a loop that waits.
+  Its caption: "**Figure 1.** Transfer of one byte by the driver of an SPI controller."

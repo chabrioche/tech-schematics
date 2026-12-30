@@ -54,4 +54,5 @@ pins, or a grid of balls: use a table in the text.
 
 ## Example
 
-- `assets/example-pinout-soic8.svg` and `.html`: a serial flash memory with eight pins, four of them active low.
+- `assets/example-pinout-soic8.svg`: a serial flash memory with eight pins, four of them active low.
+  Its caption: "**Figure 1.** Pins of a serial flash memory in an SOIC-8 package, top view."

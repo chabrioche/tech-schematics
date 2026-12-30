@@ -47,4 +47,6 @@
 
 ## Example
 
-- `assets/example-wireframe-dashboard.svg` and `.html`: a header, a menu, two cards and a chart, with four numbers.
+- `assets/example-wireframe-dashboard.svg`: a header, a menu, two cards and a chart, with four numbers.
+  Its caption: "**Figure 1.** Wireframe of a test dashboard. (1) Header. (2) Menu. (3) Numbers of the last run. (4)
+  Chart."

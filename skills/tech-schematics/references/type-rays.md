@@ -49,4 +49,6 @@
 
 ## Example
 
-- `assets/example-rays-converging-lens.svg` and `.html`: an object at twice the focal length, three rays and the image.
+- `assets/example-rays-converging-lens.svg`: an object at twice the focal length, three rays and the image.
+  Its caption: "**Figure 1.** Image of an object at 2 *f* from a thin converging lens. (1) to (3) are the three
+  rays that are easy to draw."

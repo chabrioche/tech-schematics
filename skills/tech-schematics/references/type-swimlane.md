@@ -48,4 +48,6 @@
 
 ## Example
 
-- `assets/example-swimlane-review.svg` and `.html`: three lanes, four steps and one way back.
+- `assets/example-swimlane-review.svg`: three lanes, four steps and one way back.
+  Its caption: "**Figure 1.** Review of a change. (1) The developer opens a pull request. (2) The tests run. (3)
+  The reviewer reads the change. (4) The developer merges it."
