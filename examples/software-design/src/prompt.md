@@ -3,8 +3,9 @@
 ```text
 Write a design note in src/design-note.md for a new feature of our library loan service: a reminder
 by SMS when a loan is late. Then export it to a clean PDF beside the src folder.
-Write it in the style of a datasheet: a list of features and a short description first,
-then numbered sections, full tables, and a caption for each figure and each table.
+Write it as an internal note: a memo head (note DN-031, from the backend team, to the library software team
+and operations, 2026-12-02, a proposal for review), a summary and the decisions to review first,
+then numbered sections, and a caption for each figure and each table.
 Use the tech-schematics skill for four figures, as SVG files in the same folder.
 
 Classes: the interface Notifier has send(member, text): bool. EmailNotifier (server: string,
