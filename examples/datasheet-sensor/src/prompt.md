@@ -1,8 +1,11 @@
 # Prompt
 
 ```text
-Write a datasheet for our TH-12 temperature sensor in datasheet.md, then export it to a clean PDF.
-Use the tech-schematics skill for six figures, as SVG files beside the document:
+Write a datasheet for our TH-12 temperature sensor in src/datasheet.md, then export it to a clean PDF
+beside the src folder.
+Write it as a scientific document: a summary first, numbered sections, numbered equations,
+and a caption for each figure and each table.
+Use the tech-schematics skill for six figures, as SVG files in the same folder:
 a block diagram, the pinout, a typical application, the frame of an SPI transfer,
 the timing of the SPI bus, and the CONFIG register.
 
@@ -12,6 +15,8 @@ limit from the registers and drives the INT pin.
 
 Characteristics: supply 1.8 V to 3.6 V (3.3 V typical). 45 µA in a measurement, 0.3 µA in shutdown.
 Range -40 °C to +125 °C. Accuracy ±0.2 °C from 0 °C to 70 °C. One step is 1/128 °C. SPI up to 10 MHz.
+One sample has a noise of 40 mK r.m.s. and takes 2 ms. Give the noise and the time of a measurement
+for each average, with the equation.
 
 Package: SOIC-8.
 Pins: 1 CS (active low, chip select), 2 SCLK (serial clock), 3 MOSI (data input), 4 GND (ground),
@@ -19,6 +24,7 @@ Pins: 1 CS (active low, chip select), 2 SCLK (serial clock), 3 MOSI (data input)
 
 Typical application: U1 is the TH-12. C1 = 100 nF from VDD to ground. R1 = 10 kΩ from VDD to INT.
 CS, SCLK and MOSI come from the controller. INT and MISO go to the controller.
+The INT line has a capacitance C_L = 20 pF: give the time constant of its rise.
 
 SPI frame: a command of 1 byte, then 1 or 2 bytes of data. In the command, bit 7 is R/W (1 = read)
 and bits 6 to 0 are the address. The data are 1 byte for CONFIG and ID, 2 bytes for TEMP and LIMIT,
@@ -36,7 +42,7 @@ Registers:
 - 0x00 TEMP, 16 bits, read only, reset 0x0000: the temperature, signed, in steps of 1/128 °C.
 - 0x01 CONFIG, 8 bits, read and write, reset 0x01.
 - 0x02 LIMIT, 16 bits, read and write, reset 0x7FFF: the limit of the alert.
-- 0x03 ID, 8 bits, read only, reset 0x12.
+- 0x03 ID, 8 bits, read only, reset 0x12: the identifier of the part.
 
 CONFIG register:
 - Bit 7: SRST, write only, reset 0. Write 1 to reset the sensor.
@@ -49,7 +55,7 @@ CONFIG register:
 
 ## What the agent made
 
-- [datasheet.pdf](datasheet.pdf), from [datasheet.md](datasheet.md).
+- [datasheet.pdf](../datasheet.pdf), from [datasheet.md](datasheet.md).
 - [block-diagram.svg](block-diagram.svg): a block diagram, from `example-block-pll`.
 - [pinout.svg](pinout.svg): a pinout, from `example-pinout-soic8`.
 - [application-circuit.svg](application-circuit.svg): a circuit, from `example-circuit-op-amp`.

@@ -171,14 +171,14 @@ its PDF, or see [all the examples](examples/README.md).
 
 <table>
   <tr>
-    <td align="center" width="33%"><a href="examples/datasheet-sensor/datasheet.pdf"><img alt="The first page of the datasheet: A temperature sensor with an SPI bus" src="examples/datasheet-sensor/preview.png" width="100%"></a><br><b>Electronics</b><br><sub>Datasheet: A temperature sensor with an SPI bus</sub></td>
-    <td align="center" width="33%"><a href="examples/firmware-design/design.pdf"><img alt="The first page of the firmware design: The firmware of a greenhouse controller" src="examples/firmware-design/preview.png" width="100%"></a><br><b>Microcontroller</b><br><sub>Firmware design: The firmware of a greenhouse controller</sub></td>
-    <td align="center" width="33%"><a href="examples/software-design/design-note.pdf"><img alt="The first page of the design note: Reminders by SMS for a library" src="examples/software-design/preview.png" width="100%"></a><br><b>Software</b><br><sub>Design note: Reminders by SMS for a library</sub></td>
+    <td align="center" width="33%"><a href="examples/datasheet-sensor/datasheet.pdf"><img alt="The first page of the datasheet: A 16-bit temperature sensor with an SPI bus" src="examples/datasheet-sensor/src/preview.png" width="100%"></a><br><b>Electronics</b><br><sub>Datasheet: A 16-bit temperature sensor with an SPI bus</sub></td>
+    <td align="center" width="33%"><a href="examples/firmware-design/design.pdf"><img alt="The first page of the firmware design: A thermostat with hysteresis for a greenhouse" src="examples/firmware-design/src/preview.png" width="100%"></a><br><b>Microcontroller</b><br><sub>Firmware design: A thermostat with hysteresis for a greenhouse</sub></td>
+    <td align="center" width="33%"><a href="examples/software-design/design-note.pdf"><img alt="The first page of the design note: Reliable reminders by SMS for late loans" src="examples/software-design/src/preview.png" width="100%"></a><br><b>Software</b><br><sub>Design note: Reliable reminders by SMS for late loans</sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><a href="examples/lesson-high-pass/lesson.pdf"><img alt="The first page of the lesson: The RC high-pass filter" src="examples/lesson-high-pass/preview.png" width="100%"></a><br><b>Analog electronics</b><br><sub>Lesson: The RC high-pass filter</sub></td>
-    <td align="center" width="33%"><a href="examples/maths-revision/revision-sheet.pdf"><img alt="The first page of the revision sheet: Geometry, vectors, intervals, probability" src="examples/maths-revision/preview.png" width="100%"></a><br><b>Mathematics</b><br><sub>Revision sheet: Geometry, vectors, intervals, probability</sub></td>
-    <td align="center" width="33%"><a href="examples/physics-worksheet/worksheet.pdf"><img alt="The first page of the worksheet: Forces, oscillations and lenses" src="examples/physics-worksheet/preview.png" width="100%"></a><br><b>Physics</b><br><sub>Worksheet: Forces, oscillations and lenses</sub></td>
+    <td align="center" width="33%"><a href="examples/lesson-high-pass/lesson.pdf"><img alt="The first page of the lesson: The first-order RC high-pass filter" src="examples/lesson-high-pass/src/preview.png" width="100%"></a><br><b>Analog electronics</b><br><sub>Lesson: The first-order RC high-pass filter</sub></td>
+    <td align="center" width="33%"><a href="examples/maths-revision/revision-sheet.pdf"><img alt="The first page of the revision sheet: Triangles, vectors, intervals, probability" src="examples/maths-revision/src/preview.png" width="100%"></a><br><b>Mathematics</b><br><sub>Revision sheet: Triangles, vectors, intervals, probability</sub></td>
+    <td align="center" width="33%"><a href="examples/physics-worksheet/worksheet.pdf"><img alt="The first page of the worksheet: Equilibrium, harmonic motion and lenses" src="examples/physics-worksheet/src/preview.png" width="100%"></a><br><b>Physics</b><br><sub>Worksheet: Equilibrium, harmonic motion and lenses</sub></td>
   </tr>
 </table>
 
