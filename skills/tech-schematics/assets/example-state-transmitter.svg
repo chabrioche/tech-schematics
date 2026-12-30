@@ -69,8 +69,8 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,250 H660"/>
-  <circle class="ts-part" cx="187" cy="275" r="7"/>
-  <text class="ts-text" x="210" y="280">the line is free</text>
-  <circle class="ts-main" cx="369" cy="275" r="7"/>
-  <text class="ts-text" x="392" y="280">the line is busy</text>
+  <circle class="ts-part" cx="210" cy="275" r="7"/>
+  <text class="ts-text" x="233" y="280">the line is free</text>
+  <circle class="ts-main" cx="367" cy="275" r="7"/>
+  <text class="ts-text" x="390" y="280">the line is busy</text>
 </svg>

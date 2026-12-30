@@ -73,8 +73,8 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,350 H620"/>
-  <rect class="ts-main" x="173" y="367" width="30" height="16"/>
-  <text class="ts-text" x="211" y="380">function that runs now</text>
-  <rect class="ts-hatch" x="400" y="367" width="30" height="16"/>
-  <text class="ts-text" x="438" y="380">free</text>
+  <rect class="ts-main" x="186" y="367" width="30" height="16"/>
+  <text class="ts-text" x="224" y="380">function that runs now</text>
+  <rect class="ts-hatch" x="391" y="367" width="30" height="16"/>
+  <text class="ts-text" x="429" y="380">free</text>
 </svg>

@@ -62,8 +62,8 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,250 H720"/>
-  <rect class="ts-part" x="194" y="267" width="30" height="16"/>
-  <text class="ts-text" x="232" y="280">header, 8 bytes</text>
-  <rect class="ts-main" x="369" y="267" width="30" height="16"/>
-  <text class="ts-text" x="407" y="280">data, variable size</text>
+  <rect class="ts-part" x="212" y="267" width="30" height="16"/>
+  <text class="ts-text" x="250" y="280">header, 8 bytes</text>
+  <rect class="ts-main" x="375" y="267" width="30" height="16"/>
+  <text class="ts-text" x="413" y="280">data, variable size</text>
 </svg>

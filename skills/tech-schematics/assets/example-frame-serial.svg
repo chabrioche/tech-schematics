@@ -69,6 +69,6 @@
 
   <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
   <path class="ts-light" d="M20,190 H720"/>
-  <rect class="ts-main" x="304" y="207" width="30" height="16"/>
-  <text class="ts-text" x="342" y="220">variable size</text>
+  <rect class="ts-main" x="311" y="207" width="30" height="16"/>
+  <text class="ts-text" x="349" y="220">variable size</text>
 </svg>
