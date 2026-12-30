@@ -1,0 +1,5 @@
+{
+  "name": "tech-schematics",
+  "version": "0.1.0",
+  "description": "Draws clean technical schematics in the style of a scientific publication, from examples that your agent adapts: circuits, timing diagrams, block diagrams, state machines and more, as HTML and SVG files."
+}

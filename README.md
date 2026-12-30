@@ -78,21 +78,30 @@ Each type has a complete example. Click one to open it.
 
 ## Install
 
-The skill is the folder [`skills/tech-schematics`](skills/tech-schematics). It follows the
-[Agent Skills](https://agentskills.io) format, so any agent that reads skills can use it. Copy the folder where
-your agent looks for skills:
+With any agent, one command copies the skill into your project. It asks which agents you use:
 
 ```sh
-git clone https://github.com/chabrioche/tech-schematics.git
-cp -r tech-schematics/skills/tech-schematics <your-project>/.claude/skills/      # Claude Code
-cp -r tech-schematics/skills/tech-schematics <your-project>/.opencode/skills/    # OpenCode
+npx skills add chabrioche/tech-schematics
 ```
 
-For another agent, see where it reads its skills.
+Or install it as a plugin of your agent, to get the updates:
+
+| Agent | Install |
+| --- | --- |
+| Claude Code | `/plugin install tech-schematics --marketplace chabrioche/tech-schematics` |
+| Codex | `codex plugin marketplace add chabrioche/tech-schematics`<br>`codex plugin add tech-schematics@tech-schematics` |
+| Copilot CLI | `copilot plugin marketplace add chabrioche/tech-schematics`<br>`copilot plugin install tech-schematics@tech-schematics` |
+| Gemini CLI | `gemini extensions install https://github.com/chabrioche/tech-schematics --auto-update` |
+| Mistral Vibe | `git clone https://github.com/chabrioche/tech-schematics ~/.vibe/plugins/tech-schematics` |
+| OpenCode | `{ "plugins": ["github:chabrioche/tech-schematics#main"] }` in `opencode.json` |
+
+Then start a new session, and ask for a schematic. See [the install guide](docs/install.md) for Claude on the web,
+Cursor and the other agents, and for how to update and remove the skill.
 
 ## Learn more
 
 - [The skill](skills/tech-schematics/SKILL.md): what your agent reads first
+- [Install guide](docs/install.md): every agent, and how to update and remove the skill
 - [Style guide](skills/tech-schematics/references/style-guide.md): the classes, the rules, how to write a quantity
 - [Symbols](skills/tech-schematics/references/symbols.md): every symbol and its pins
 - [Contributing](CONTRIBUTING.md): the principles, the layout, and how to add a type
