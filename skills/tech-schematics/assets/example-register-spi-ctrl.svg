@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 230" width="740" height="230" role="img" aria-labelledby="ts-title ts-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 800 230" width="800" height="230" role="img" aria-labelledby="ts-title ts-desc">
   <title id="ts-title">Control register of an SPI controller</title>
   <desc id="ts-desc">A 16-bit register SPI_CTRL at offset 0x00, with the fields DIV, IE, LSBF, CPHA, CPOL and EN, their access and their reset values.</desc>
   <style>
@@ -35,13 +35,14 @@
     </pattern>
   </defs>
 
-  <!-- GRID: one bit is 40 wide. The most significant bit is on the left.
-       Bit b starts at x = 80 + (15 - b) * 40. A field of n bits is n * 40 wide. -->
-  <rect class="ts-paper" x="0.5" y="0.5" width="739" height="229"/>
+  <!-- GRID: one bit is 44 wide. The most significant bit is on the left.
+       Bit b starts at x = 80 + (15 - b) * 44. Each bit has its own cell.
+       Only a field of several bits is one cell, n * 44 wide, with a short tick at the top between two of its bits. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="799" height="229"/>
 
   <!-- NAME OF THE REGISTER, and its address -->
   <text class="ts-name" x="80" y="40">SPI_CTRL</text>
-  <text class="ts-text ts-end" x="720" y="40">Offset 0x00</text>
+  <text class="ts-text ts-end" x="784" y="40">Offset 0x00</text>
 
   <!-- NAMES OF THE ROWS: right-aligned at x=70 -->
   <text class="ts-small ts-end" x="70" y="72">Bit</text>
@@ -50,58 +51,75 @@
   <text class="ts-small ts-end" x="70" y="160">Reset</text>
 
   <!-- BIT NUMBERS: one above each bit -->
-  <text class="ts-small ts-mid" x="100" y="72">15</text>
-  <text class="ts-small ts-mid" x="140" y="72">14</text>
-  <text class="ts-small ts-mid" x="180" y="72">13</text>
-  <text class="ts-small ts-mid" x="220" y="72">12</text>
-  <text class="ts-small ts-mid" x="260" y="72">11</text>
-  <text class="ts-small ts-mid" x="300" y="72">10</text>
-  <text class="ts-small ts-mid" x="340" y="72">9</text>
-  <text class="ts-small ts-mid" x="380" y="72">8</text>
-  <text class="ts-small ts-mid" x="420" y="72">7</text>
-  <text class="ts-small ts-mid" x="460" y="72">6</text>
-  <text class="ts-small ts-mid" x="500" y="72">5</text>
-  <text class="ts-small ts-mid" x="540" y="72">4</text>
-  <text class="ts-small ts-mid" x="580" y="72">3</text>
-  <text class="ts-small ts-mid" x="620" y="72">2</text>
-  <text class="ts-small ts-mid" x="660" y="72">1</text>
-  <text class="ts-small ts-mid" x="700" y="72">0</text>
+  <text class="ts-small ts-mid" x="102" y="72">15</text>
+  <text class="ts-small ts-mid" x="146" y="72">14</text>
+  <text class="ts-small ts-mid" x="190" y="72">13</text>
+  <text class="ts-small ts-mid" x="234" y="72">12</text>
+  <text class="ts-small ts-mid" x="278" y="72">11</text>
+  <text class="ts-small ts-mid" x="322" y="72">10</text>
+  <text class="ts-small ts-mid" x="366" y="72">9</text>
+  <text class="ts-small ts-mid" x="410" y="72">8</text>
+  <text class="ts-small ts-mid" x="454" y="72">7</text>
+  <text class="ts-small ts-mid" x="498" y="72">6</text>
+  <text class="ts-small ts-mid" x="542" y="72">5</text>
+  <text class="ts-small ts-mid" x="586" y="72">4</text>
+  <text class="ts-small ts-mid" x="630" y="72">3</text>
+  <text class="ts-small ts-mid" x="674" y="72">2</text>
+  <text class="ts-small ts-mid" x="718" y="72">1</text>
+  <text class="ts-small ts-mid" x="762" y="72">0</text>
 
-  <!-- FIELDS, from the left. For each one: its rectangle, its name, its access, its reset value.
-       A reserved field is hatched and has no name. -->
-  <rect class="ts-hatch" x="80" y="80" width="160" height="40"/>
-  <text class="ts-small ts-mid" x="160" y="140">&#8211;</text>
-  <text class="ts-small ts-mid" x="160" y="160">0</text>
-  <rect class="ts-part" x="240" y="80" width="160" height="40"/>
-  <text class="ts-small ts-mid" x="320" y="104">DIV</text>
-  <text class="ts-small ts-mid" x="320" y="140">RW</text>
-  <text class="ts-small ts-mid" x="320" y="160">0x0</text>
-  <rect class="ts-part" x="400" y="80" width="40" height="40"/>
-  <text class="ts-small ts-mid" x="420" y="104">IE</text>
-  <text class="ts-small ts-mid" x="420" y="140">RW</text>
-  <text class="ts-small ts-mid" x="420" y="160">0</text>
-  <rect class="ts-part" x="440" y="80" width="40" height="40"/>
-  <text class="ts-small ts-mid" x="460" y="104">LSBF</text>
-  <text class="ts-small ts-mid" x="460" y="140">RW</text>
-  <text class="ts-small ts-mid" x="460" y="160">0</text>
-  <rect class="ts-part" x="480" y="80" width="40" height="40"/>
-  <text class="ts-small ts-mid" x="500" y="104">CPHA</text>
-  <text class="ts-small ts-mid" x="500" y="140">RW</text>
-  <text class="ts-small ts-mid" x="500" y="160">0</text>
-  <rect class="ts-part" x="520" y="80" width="40" height="40"/>
-  <text class="ts-small ts-mid" x="540" y="104">CPOL</text>
-  <text class="ts-small ts-mid" x="540" y="140">RW</text>
-  <text class="ts-small ts-mid" x="540" y="160">0</text>
-  <rect class="ts-hatch" x="560" y="80" width="120" height="40"/>
-  <text class="ts-small ts-mid" x="620" y="140">&#8211;</text>
-  <text class="ts-small ts-mid" x="620" y="160">0</text>
-  <rect class="ts-part" x="680" y="80" width="40" height="40"/>
-  <text class="ts-small ts-mid" x="700" y="104">EN</text>
-  <text class="ts-small ts-mid" x="700" y="140">RW</text>
-  <text class="ts-small ts-mid" x="700" y="160">0</text>
+  <!-- BITS, from the left. For each one: its cell, its name, its access, its reset value.
+       A field of several bits (DIV) is one wide cell. A reserved bit is hatched and has no name:
+       draw one cell for each reserved bit, never one wide hatched cell. -->
+  <rect class="ts-hatch" x="80" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="102" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="102" y="160">0</text>
+  <rect class="ts-hatch" x="124" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="146" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="146" y="160">0</text>
+  <rect class="ts-hatch" x="168" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="190" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="190" y="160">0</text>
+  <rect class="ts-hatch" x="212" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="234" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="234" y="160">0</text>
+  <rect class="ts-part" x="256" y="80" width="176" height="40"/>
+  <path class="ts-thin" d="M300,80 V88 M344,80 V88 M388,80 V88"/>
+  <text class="ts-small ts-mid" x="344" y="104">DIV</text>
+  <text class="ts-small ts-mid" x="344" y="140">RW</text>
+  <text class="ts-small ts-mid" x="344" y="160">0x0</text>
+  <rect class="ts-part" x="432" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="454" y="104">IE</text>
+  <text class="ts-small ts-mid" x="454" y="140">RW</text>
+  <text class="ts-small ts-mid" x="454" y="160">0</text>
+  <rect class="ts-part" x="476" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="498" y="104">LSBF</text>
+  <text class="ts-small ts-mid" x="498" y="140">RW</text>
+  <text class="ts-small ts-mid" x="498" y="160">0</text>
+  <rect class="ts-part" x="520" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="542" y="104">CPHA</text>
+  <text class="ts-small ts-mid" x="542" y="140">RW</text>
+  <text class="ts-small ts-mid" x="542" y="160">0</text>
+  <rect class="ts-part" x="564" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="586" y="104">CPOL</text>
+  <text class="ts-small ts-mid" x="586" y="140">RW</text>
+  <text class="ts-small ts-mid" x="586" y="160">0</text>
+  <rect class="ts-hatch" x="608" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="630" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="630" y="160">0</text>
+  <rect class="ts-hatch" x="652" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="674" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="674" y="160">0</text>
+  <rect class="ts-hatch" x="696" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="718" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="718" y="160">0</text>
+  <rect class="ts-part" x="740" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="762" y="104">EN</text>
+  <text class="ts-small ts-mid" x="762" y="140">RW</text>
+  <text class="ts-small ts-mid" x="762" y="160">0</text>
 
   <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
-  <path class="ts-light" d="M20,180 H720"/>
-  <rect class="ts-hatch" x="324" y="197" width="30" height="16"/>
-  <text class="ts-text" x="362" y="210">reserved</text>
+  <path class="ts-light" d="M20,180 H780"/>
+  <rect class="ts-hatch" x="344" y="197" width="30" height="16"/>
+  <text class="ts-text" x="382" y="210">reserved bit</text>
 </svg>
