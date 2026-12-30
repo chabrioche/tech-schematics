@@ -64,18 +64,6 @@ Each type has a complete example. Click one to open it.
   </tr>
 </table>
 
-More types will come: register maps, logic, state machines, block diagrams. Each new type adds a cell to this table.
-
-```mermaid
-flowchart LR
-    ask["Your request"] --> choose["Choose<br/>the type"]
-    choose --> read["Read<br/>its rules"]
-    read --> copy["Copy<br/>the example"]
-    copy --> adapt["Adapt<br/>on the grid"]
-    adapt --> check["Check<br/>the list"]
-    check --> out["HTML file<br/>and SVG file"]
-```
-
 ## Install
 
 The skill is the folder [`skills/tech-schematics`](skills/tech-schematics). It follows the
@@ -89,31 +77,6 @@ cp -r tech-schematics/skills/tech-schematics <your-project>/.opencode/skills/   
 ```
 
 For another agent, see where it reads its skills.
-
-## Use it
-
-Ask in your own words, and give the names and the values:
-
-> Draw the schematic of an inverting amplifier with R1 = 2.2 kΩ and R2 = 22 kΩ, for the README.
-
-> Draw the timing diagram of a write on our SPI bus, mode 0, 16 bits, with the setup and hold times of the datasheet.
-
-Your agent chooses the type, reads its rules, copies the example and adapts it. It gives you two files:
-
-```text
-docs/inverting-amplifier.svg     the drawing, to put in a document
-docs/inverting-amplifier.html    the same drawing in a page, with its caption
-```
-
-## Good to know
-
-- **It is not a CAD tool.** There is no netlist, no simulation and no electrical rule check.
-- **Check what you get.** The agent can look at the file, but it does not always see the image. Open the HTML
-  file before you publish it.
-- **Two types for now:** circuits and timing diagrams.
-- **Black and white.** The style is made for print. To change it, edit one block: see the
-  [style guide](skills/tech-schematics/references/style-guide.md).
-- **Resistors are rectangles.** The symbols follow IEC 60617.
 
 ## Learn more
 
