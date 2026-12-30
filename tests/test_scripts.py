@@ -29,14 +29,23 @@ BLOCK = (ASSETS / "example-block-pll.svg").read_text(encoding="utf-8")
 BODE = (ASSETS / "example-bode-low-pass.svg").read_text(encoding="utf-8")
 
 
-def codes(text, level="error"):
-    """The codes of the faults that the check finds in a schematic."""
+# A schematic of a user: the block diagram with its own title and its own names
+USER = BLOCK.replace('<title id="ts-title">', '<title id="ts-title">My ', 1)
+for _old, _new in (("Detector", "Mixer"), ("of phase", "of signals"), ("Filter", "Amplifier"), ("low-pass", "of gain"),
+                   ("VCO", "ADC"), ("oscillator", "converter"), ("Divider", "Monitor"), ("forward path", "signal path"),
+                   ("feedback path", "control path")):
+    USER = USER.replace(">%s<" % _old, ">%s<" % _new)
+
+
+def codes(text, level="error", example=False):
+    """The codes of the faults that the check finds in a schematic. Most tests change one thing in an example,
+    so the fault "this is still the example" is counted only when a test asks for it."""
     _, findings = check.check(text.encode("utf-8"))
-    return {f.code for f in findings if f.level == level}
+    return {f.code for f in findings if f.level == level and (example or f.code != "example")}
 
 
 def own(text):
-    """A schematic of the user: an example with its own title, so that only the fault under test is found."""
+    """An example with another title."""
     return text.replace("<title id=\"ts-title\">", "<title id=\"ts-title\">My ", 1)
 
 
@@ -83,6 +92,10 @@ class Check(unittest.TestCase):
             with self.subTest(fault=code):
                 self.assertNotEqual(text, BLOCK, "the test did not change the example")
                 self.assertIn(code, codes(own(text)))
+
+    def test_a_schematic_that_is_still_the_example_is_a_fault(self):
+        self.assertEqual(codes(own(BLOCK), example=True), {"example"})
+        self.assertEqual(codes(USER, example=True), set())
 
     def test_an_arrow_must_not_end_inside_a_box(self):
         self.assertIn("arrow", codes(own(BLOCK.replace('d="M640,100 V220 H420"', 'd="M640,100 V220 H400"'))))
@@ -256,9 +269,9 @@ class CommandLine(unittest.TestCase):
     def test_check_gives_1_when_there_is_an_error(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "loop.svg"
-            path.write_text(own(BLOCK), encoding="utf-8")
+            path.write_text(USER, encoding="utf-8")
             self.assertEqual(run("check", path)[0], 0)
-            path.write_text(own(BLOCK).replace(">Detector<", ">Phase and frequency detector<"), encoding="utf-8")
+            path.write_text(USER.replace(">Mixer<", ">Phase and frequency detector<"), encoding="utf-8")
             code, output = run("check", path)
             self.assertEqual(code, 1)
             self.assertIn("[overflow]", output)
@@ -284,6 +297,10 @@ class CommandLine(unittest.TestCase):
             self.assertTrue((Path(folder) / "loop-dark.svg").exists())
 
     def test_a_wrong_use_says_what_to_write(self):
+        code, output = run("curve", "-atan(200/f)", "--x", "1", "1000", "--px", "0", "100", "--y", "-2", "0", "--py", "0", "100")
+        self.assertEqual(code, 0, output)
+        code, output = run("curve", "atan(200/f)", "--x", "1", "1000", "--px", "0", "100", "--y", "-90", "-10", "--py", "0", "100")
+        self.assertIn("radians", output)
         for arguments, word in ((("curve", "foo(x)", "--x", "0", "1", "--px", "0", "1", "--y", "0", "1", "--py", "0", "1"), "functions"),
                                 (("curve", "x"), "--x FIRST LAST"),
                                 (("key", "--width", "720", "--y", "300", "forward path"), "KIND:CLASS:WORDS"),
