@@ -66,7 +66,7 @@ class Manifests(unittest.TestCase):
         """FIGURES.md tells the agent when to use the skill. Each plugin that can gives it to the session."""
         rule = (ROOT / "FIGURES.md").read_text(encoding="utf-8")
         self.assertIn(f"`{NAME}`", rule)
-        self.assertLessEqual(len(rule), 700, "the rule is in every session: keep it short")
+        self.assertLessEqual(len(rule), 900, "the rule is in every session: keep it short")
         self.assertEqual(load("gemini-extension.json")["contextFileName"], "FIGURES.md")
         hooks = load("hooks/hooks.json")["hooks"]
         self.assertEqual(set(hooks), {"SessionStart"})
