@@ -189,6 +189,7 @@ Cursor and the other agents, and for how to update and remove the skill.
 ## Learn more
 
 - [The skill](skills/tech-schematics/SKILL.md): what your agent reads first
+- [Examples](examples/README.md): three documents made with the skill, each with its prompt
 - [Install guide](docs/install.md): every agent, and how to update and remove the skill
 - [Style guide](skills/tech-schematics/references/style-guide.md): the classes, the rules, how to write a quantity
 - [Symbols](skills/tech-schematics/references/symbols.md): every symbol and its pins

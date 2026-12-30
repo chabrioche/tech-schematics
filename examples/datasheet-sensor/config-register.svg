@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">CONFIG register of the TH-12</title>
+  <desc id="ts-desc">The CONFIG register of 8 bits at address 0x01: SRST in bit 7, two reserved bits, IEN in bit 4, AVG in bits 3 to 2, OS in bit 1 and SD in bit 0.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Hatching: a value that does not matter -->
+    <pattern id="ts-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path class="ts-thin" d="M0,0 V6"/>
+    </pattern>
+  </defs>
+
+  <!-- GRID: one bit is 44 wide. The most significant bit is on the left.
+       Bit b starts at x = 80 + (7 - b) * 44. Each bit has its own cell.
+       Only a field of several bits is one cell, n * 44 wide, with a short tick at the top between two of its bits. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="479" height="229"/>
+
+  <!-- NAME OF THE REGISTER, and its address -->
+  <text class="ts-name" x="80" y="40">CONFIG</text>
+  <text class="ts-text ts-end" x="432" y="40">Address 0x01</text>
+
+  <!-- NAMES OF THE ROWS: right-aligned at x=70 -->
+  <text class="ts-small ts-end" x="70" y="72">Bit</text>
+  <text class="ts-small ts-end" x="70" y="104">Field</text>
+  <text class="ts-small ts-end" x="70" y="140">Access</text>
+  <text class="ts-small ts-end" x="70" y="160">Reset</text>
+
+  <!-- BIT NUMBERS: one above each bit -->
+  <text class="ts-small ts-mid" x="102" y="72">7</text>
+  <text class="ts-small ts-mid" x="146" y="72">6</text>
+  <text class="ts-small ts-mid" x="190" y="72">5</text>
+  <text class="ts-small ts-mid" x="234" y="72">4</text>
+  <text class="ts-small ts-mid" x="278" y="72">3</text>
+  <text class="ts-small ts-mid" x="322" y="72">2</text>
+  <text class="ts-small ts-mid" x="366" y="72">1</text>
+  <text class="ts-small ts-mid" x="410" y="72">0</text>
+
+  <!-- BITS, from the left. For each one: its cell, its name, its access, its reset value.
+       A field of several bits (AVG) is one wide cell. A reserved bit is hatched and has no name:
+       draw one cell for each reserved bit, never one wide hatched cell. -->
+  <rect class="ts-part" x="80" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="102" y="104">SRST</text>
+  <text class="ts-small ts-mid" x="102" y="140">WO</text>
+  <text class="ts-small ts-mid" x="102" y="160">0</text>
+  <rect class="ts-hatch" x="124" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="146" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="146" y="160">0</text>
+  <rect class="ts-hatch" x="168" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="190" y="140">&#8211;</text>
+  <text class="ts-small ts-mid" x="190" y="160">0</text>
+  <rect class="ts-part" x="212" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="234" y="104">IEN</text>
+  <text class="ts-small ts-mid" x="234" y="140">RW</text>
+  <text class="ts-small ts-mid" x="234" y="160">0</text>
+  <rect class="ts-part" x="256" y="80" width="88" height="40"/>
+  <path class="ts-thin" d="M300,80 V88"/>
+  <text class="ts-small ts-mid" x="300" y="104">AVG</text>
+  <text class="ts-small ts-mid" x="300" y="140">RW</text>
+  <text class="ts-small ts-mid" x="300" y="160">0x0</text>
+  <rect class="ts-part" x="344" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="366" y="104">OS</text>
+  <text class="ts-small ts-mid" x="366" y="140">RW</text>
+  <text class="ts-small ts-mid" x="366" y="160">0</text>
+  <rect class="ts-part" x="388" y="80" width="44" height="40"/>
+  <text class="ts-small ts-mid" x="410" y="104">SD</text>
+  <text class="ts-small ts-mid" x="410" y="140">RW</text>
+  <text class="ts-small ts-mid" x="410" y="160">1</text>
+
+  <!-- KEY: one sample and one to four words for each tint, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,180 H460"/>
+  <rect class="ts-hatch" x="184" y="197" width="30" height="16"/>
+  <text class="ts-text" x="222" y="210">reserved bit</text>
+</svg>
