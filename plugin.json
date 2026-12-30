@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tech-schematics",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Agent skill that draws technical diagrams as SVG files, in the style of a figure in a scientific article: circuit diagrams, timing diagrams, block diagrams, state machines, flowcharts, sequence diagrams and more than 50 other types, each from an example that your agent adapts.",
   "author": {
     "name": "Pierre",
