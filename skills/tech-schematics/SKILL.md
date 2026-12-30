@@ -1,6 +1,6 @@
 ---
 name: tech-schematics
-description: Draws a clean technical diagram from a template, as a self-contained HTML file and as an SVG file, in the style of a figure in a scientific article. Use it when the user asks for a diagram, a schematic, a figure or a chart for a technical document, a README, a datasheet, a report or a course: a circuit, a timing diagram, a register or memory map, a logic schematic, a truth table, a pinout, a plot, a state machine, a flowchart, a block diagram, layers, a sequence diagram, a swimlane, a cycle, a tree, a class diagram, a data model, a network, a git graph, a timeline, a schedule, a bar chart, a quadrant, a dimension drawing or a wireframe. Not for a PCB layout, a simulation, a chart of a large data set, a photo or an illustration.
+description: Draws a clean technical diagram from a template, as a self-contained HTML file and as an SVG file, in the style of a figure in a scientific article. Use it when the user asks for a diagram, a schematic, a figure or a chart for a technical document, a README, a datasheet, a report or a course. It draws a circuit, a timing diagram, a register or memory map, a logic schematic, a truth table, a pinout, a plot, a state machine, a flowchart, a block diagram, layers, a sequence diagram, a swimlane, a cycle, a tree, a class diagram, a data model, a network, a git graph, a timeline, a schedule, a bar chart, a quadrant, a dimension drawing or a wireframe. Not for a PCB layout, a simulation, a chart of a large data set, a photo or an illustration.
 ---
 
 # Tech schematics
