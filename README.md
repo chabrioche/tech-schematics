@@ -20,7 +20,7 @@
   <tr>
     <td width="80"><img alt="" src="docs/images/feature-timing.svg" width="80"></td>
     <td><b>Explain a system</b></td>
-    <td>Its structure: blocks, layers, trees, classes, data models, networks. Its behaviour: timing, states, flowcharts, sequences, swimlanes, cycles. Its numbers: plots, bar charts, timelines, schedules.</td>
+    <td>Its structure: blocks, layers, trees, classes, data models, networks, dependencies. Its behaviour: timing, states, flowcharts, sequences, swimlanes, cycles, pipelines, decisions. Its numbers: plots, charts, timelines, schedules.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/feature-files.svg" width="80"></td>
@@ -49,6 +49,10 @@ Each type has a complete example. Click one to open it.
   <tr>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-pinout-soic8.svg"><img alt="The eight pins of a serial flash memory" src="skills/tech-schematics/assets/example-pinout-soic8.svg" width="100%"></a><br><b>Pinout</b><br><sub>Pins, names and functions</sub></td>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-dimension-board.svg"><img alt="A board of 100 by 60 mm with four holes and its dimensions" src="skills/tech-schematics/assets/example-dimension-board.svg" width="100%"></a><br><b>Dimension drawing</b><br><sub>An outline with its sizes</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-wiring-sensor-cable.svg"><img alt="A cable of four wires between two connectors" src="skills/tech-schematics/assets/example-wiring-sensor-cable.svg" width="100%"></a><br><b>Wiring diagram</b><br><sub>Which pin goes to which pin</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-frame-serial.svg"><img alt="A frame of five fields with their sizes in bytes" src="skills/tech-schematics/assets/example-frame-serial.svg" width="100%"></a><br><b>Frame</b><br><sub>The fields of a message, in bytes</sub></td>
   </tr>
 </table>
 
@@ -67,6 +71,22 @@ Each type has a complete example. Click one to open it.
   </tr>
   <tr>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-wireframe-dashboard.svg"><img alt="A page with a header, a menu, two cards and a chart" src="skills/tech-schematics/assets/example-wireframe-dashboard.svg" width="100%"></a><br><b>Wireframe</b><br><sub>Where things are on a screen</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-nested-shift-register.svg"><img alt="Four boxes, each inside the one before" src="skills/tech-schematics/assets/example-nested-shift-register.svg" width="100%"></a><br><b>Nested boxes</b><br><sub>Things inside other things</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-mindmap-project.svg"><img alt="A subject with four branches and their leaves" src="skills/tech-schematics/assets/example-mindmap-project.svg" width="100%"></a><br><b>Mind map</b><br><sub>The fields of a subject</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-graph-build.svg"><img alt="Seven files of a build and the arrows between them" src="skills/tech-schematics/assets/example-graph-build.svg" width="100%"></a><br><b>Dependency graph</b><br><sub>What needs what</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-tree-files.svg"><img alt="The folders and the files of a project" src="skills/tech-schematics/assets/example-tree-files.svg" width="100%"></a><br><b>File tree</b><br><sub>Folders and files</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-usecase-test-bench.svg"><img alt="Two actors and the four things they do with a test bench" src="skills/tech-schematics/assets/example-usecase-test-bench.svg" width="100%"></a><br><b>Use case diagram</b><br><sub>Who uses a system, and for what</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-venn-tests.svg"><img alt="Two circles that overlap" src="skills/tech-schematics/assets/example-venn-tests.svg" width="100%"></a><br><b>Venn diagram</b><br><sub>Sets that share something</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-pyramid-tests.svg"><img alt="A pyramid of three levels of tests" src="skills/tech-schematics/assets/example-pyramid-tests.svg" width="100%"></a><br><b>Pyramid</b><br><sub>Levels that get wider</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-matrix-buses.svg"><img alt="A table that compares three serial buses" src="skills/tech-schematics/assets/example-matrix-buses.svg" width="100%"></a><br><b>Comparison table</b><br><sub>A few things on the same criteria</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-compare-fifo.svg"><img alt="A receiver without and with a FIFO" src="skills/tech-schematics/assets/example-compare-fifo.svg" width="100%"></a><br><b>Before and after</b><br><sub>The same thing in two states</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-callout-transfer.svg"><img alt="Six lines of C code with three notes" src="skills/tech-schematics/assets/example-callout-transfer.svg" width="100%"></a><br><b>Annotated code</b><br><sub>A few lines of code with notes</sub></td>
   </tr>
 </table>
 
@@ -83,6 +103,10 @@ Each type has a complete example. Click one to open it.
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-cycle-test-bench.svg"><img alt="A loop of four numbered steps" src="skills/tech-schematics/assets/example-cycle-test-bench.svg" width="100%"></a><br><b>Cycle</b><br><sub>Steps that repeat</sub></td>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-git-feature-branch.svg"><img alt="A feature branch of two commits, its merge and a tag" src="skills/tech-schematics/assets/example-git-feature-branch.svg" width="100%"></a><br><b>Git graph</b><br><sub>Branches, commits and merges</sub></td>
   </tr>
+  <tr>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-decision-bus.svg"><img alt="Two questions that lead to one of three buses" src="skills/tech-schematics/assets/example-decision-bus.svg" width="100%"></a><br><b>Decision tree</b><br><sub>A choice from a few questions</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-pipeline-release.svg"><img alt="Five stages of a release in a row" src="skills/tech-schematics/assets/example-pipeline-release.svg" width="100%"></a><br><b>Pipeline</b><br><sub>Stages in a row</sub></td>
+  </tr>
 </table>
 
 **Numbers and time**
@@ -96,6 +120,7 @@ Each type has a complete example. Click one to open it.
   <tr>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-timeline-project.svg"><img alt="Four milestones of a project on one year" src="skills/tech-schematics/assets/example-timeline-project.svg" width="100%"></a><br><b>Timeline</b><br><sub>Dates in order</sub></td>
     <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-gantt-board.svg"><img alt="Five tasks on eight weeks, with one milestone" src="skills/tech-schematics/assets/example-gantt-board.svg" width="100%"></a><br><b>Schedule</b><br><sub>Tasks with a start and an end</sub></td>
+    <td align="center" width="33%"><a href="skills/tech-schematics/assets/example-linechart-build-time.svg"><img alt="The build time of six versions and a limit" src="skills/tech-schematics/assets/example-linechart-build-time.svg" width="100%"></a><br><b>Line chart</b><br><sub>Measured values in order</sub></td>
   </tr>
 </table>
 

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline of a firmware release</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 760px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 760 270" width="760" height="270" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Pipeline of a firmware release</title>
+  <desc id="ts-desc">A pipeline of five stages in a row: lint, build, test, package and deploy. The first four are automatic. Deploy needs the approval of a person. If a test fails, the pipeline stops and sends a report.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the stages are in one row, from left to right. A stage is 120 by 60, one every 150 from x=20.
+       What happens when a stage fails is under it. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="759" height="269"/>
+
+  <!-- ARROWS: from each stage to the next one. A dashed arrow is what happens on a failure. -->
+  <path class="ts-flow" d="M140,70 H170"/>
+  <path class="ts-flow" d="M290,70 H320"/>
+  <path class="ts-flow" d="M440,70 H470"/>
+  <path class="ts-flow" d="M590,70 H620"/>
+  <path class="ts-ref" d="M380,100 V150" marker-end="url(#ts-arrow)"/>
+  <text class="ts-small" x="388" y="130">fail</text>
+
+  <!-- STAGES: a number, a name in bold, and what the stage works on -->
+  <rect class="ts-main" x="20" y="40" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="80" y="68">Lint</text>
+  <text class="ts-small ts-mid" x="80" y="85">style and types</text>
+  <circle class="ts-tag" cx="20" cy="40" r="9"/><text class="ts-small ts-mid" x="20" y="44">1</text>
+  <rect class="ts-main" x="170" y="40" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="230" y="68">Build</text>
+  <text class="ts-small ts-mid" x="230" y="85">all targets</text>
+  <circle class="ts-tag" cx="170" cy="40" r="9"/><text class="ts-small ts-mid" x="170" y="44">2</text>
+  <rect class="ts-main" x="320" y="40" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="380" y="68">Test</text>
+  <text class="ts-small ts-mid" x="380" y="85">unit and bench</text>
+  <circle class="ts-tag" cx="320" cy="40" r="9"/><text class="ts-small ts-mid" x="320" y="44">3</text>
+  <rect class="ts-main" x="470" y="40" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="530" y="68">Package</text>
+  <text class="ts-small ts-mid" x="530" y="85">signed image</text>
+  <circle class="ts-tag" cx="470" cy="40" r="9"/><text class="ts-small ts-mid" x="470" y="44">4</text>
+  <rect class="ts-part" x="620" y="40" width="120" height="60"/>
+  <text class="ts-name ts-mid" x="680" y="68">Deploy</text>
+  <text class="ts-small ts-mid" x="680" y="85">to the fleet</text>
+  <circle class="ts-tag" cx="620" cy="40" r="9"/><text class="ts-small ts-mid" x="620" y="44">5</text>
+  <rect class="ts-tool" x="320" y="150" width="120" height="44"/>
+  <text class="ts-name ts-mid" x="380" y="178">Report</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,220 H740"/>
+  <rect class="ts-main" x="157" y="237" width="30" height="16"/>
+  <text class="ts-text" x="195" y="250">automatic</text>
+  <rect class="ts-part" x="288" y="237" width="30" height="16"/>
+  <text class="ts-text" x="326" y="250">needs an approval</text>
+  <path class="ts-ref" d="M478,245 H508" marker-end="url(#ts-arrow)"/>
+  <text class="ts-text" x="516" y="250">on a failure</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Pipeline of a firmware release. (1) to (4) run alone on each change. (5) starts when a person approves it.</figcaption>
+</figure>
+</body>
+</html>

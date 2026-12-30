@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files of a firmware build</title>
+<style>
+  /* PAGE: only the page around the schematic. The style of the schematic is inside the SVG. */
+  body   { margin: 0; padding: 40px 20px; background: #ffffff; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+  figure { margin: 0 auto; max-width: 740px; }
+  svg    { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: #111111; text-align: center; }
+</style>
+</head>
+<body>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 740 300" width="740" height="300" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Files of a firmware build</title>
+  <desc id="ts-desc">A graph of dependencies. main.c gives main.o, spi.c gives spi.o. The two object files and linker.ld give firmware.elf, which gives firmware.bin.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: one column for each step, 180 apart. A node is 130 by 36. One node every 70 in a column.
+       An arrow goes from a thing to the thing that needs it. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="739" height="299"/>
+
+  <!-- ARROWS: when several arrows enter one node, they enter 10 apart -->
+  <path class="ts-flow" d="M160,58 H210"/>
+  <path class="ts-flow" d="M160,128 H210"/>
+  <path class="ts-flow" d="M340,58 H365 V118 H390"/>
+  <path class="ts-flow" d="M340,128 H390"/>
+  <path class="ts-flow" d="M160,198 H365 V138 H390"/>
+  <path class="ts-flow" d="M520,128 H570"/>
+
+  <!-- NODES: the tint says what the file is: see the key -->
+  <rect class="ts-part" x="30" y="40" width="130" height="36"/>
+  <text class="ts-code ts-mid" x="95" y="63">main.c</text>
+  <rect class="ts-part" x="30" y="110" width="130" height="36"/>
+  <text class="ts-code ts-mid" x="95" y="133">spi.c</text>
+  <rect class="ts-part" x="30" y="180" width="130" height="36"/>
+  <text class="ts-code ts-mid" x="95" y="203">linker.ld</text>
+  <rect class="ts-tool" x="210" y="40" width="130" height="36"/>
+  <text class="ts-code ts-mid" x="275" y="63">main.o</text>
+  <rect class="ts-tool" x="210" y="110" width="130" height="36"/>
+  <text class="ts-code ts-mid" x="275" y="133">spi.o</text>
+  <rect class="ts-tool" x="390" y="110" width="130" height="36"/>
+  <text class="ts-code ts-mid" x="455" y="133">firmware.elf</text>
+  <rect class="ts-main" x="570" y="110" width="130" height="36"/>
+  <text class="ts-code ts-mid" x="635" y="133">firmware.bin</text>
+
+  <!-- KEY: one sample and one to four words for each colour, line style or symbol that has a meaning -->
+  <path class="ts-light" d="M20,250 H720"/>
+  <rect class="ts-part" x="128" y="267" width="30" height="16"/>
+  <text class="ts-text" x="166" y="280">source</text>
+  <rect class="ts-tool" x="238" y="267" width="30" height="16"/>
+  <text class="ts-text" x="276" y="280">built file</text>
+  <rect class="ts-main" x="377" y="267" width="30" height="16"/>
+  <text class="ts-text" x="415" y="280">result</text>
+  <path class="ts-flow" d="M486,275 H516"/>
+  <text class="ts-text" x="524" y="280">is needed by</text>
+</svg>
+  <figcaption><b>Figure 1.</b> Files of a firmware build. An arrow goes from a file to the file that is built from it.</figcaption>
+</figure>
+</body>
+</html>
