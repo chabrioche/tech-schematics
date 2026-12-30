@@ -1,10 +1,8 @@
+<div align="center">
+
 <h1><img alt="Tech Schematics" src="docs/images/banner.svg" width="100%"></h1>
 
-<a href="https://github.com/chabrioche/tech-schematics/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chabrioche/tech-schematics/actions/workflows/ci.yml/badge.svg?branch=main" height="26"></a>
-<a href="https://agentskills.io"><img alt="An Agent Skill" src="docs/images/badges/agent-skill.svg" height="26"></a>
-<img alt="Output: HTML and SVG" src="docs/images/badges/output.svg" height="26">
-<img alt="Needs nothing to install" src="docs/images/badges/needs.svg" height="26">
-<a href="LICENSE"><img alt="License: MIT" src="docs/images/badges/license.svg" height="26"></a>
+</div>
 
 **Give your agent a good example, and it draws a schematic that you can publish.**
 
