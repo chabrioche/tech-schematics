@@ -1,7 +1,39 @@
-# Examples
+<div align="center">
 
-Six technical documents with schematics from the skill. The documents are fictional: an agent wrote each one
-from the prompt beside it. Click one to open its PDF.
+<h1><img alt="Tech Schematics" src="../docs/images/banner.svg" width="100%"></h1>
+
+**Six fictional documents with schematics from the skill, each with its prompt**
+
+</div>
+
+## What is here
+
+<table>
+  <tr>
+    <th width="80">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th align="left">You want to</th>
+    <th align="left">How it helps</th>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="../docs/images/feature-files.svg" width="80"></td>
+    <td><b>See a whole document</b></td>
+    <td>Each example is a PDF file of two to four pages: a datasheet, a design document, a lesson, a worksheet. The schematics are in their place, with a caption.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="../docs/images/feature-timing.svg" width="80"></td>
+    <td><b>Copy a prompt</b></td>
+    <td>Each folder has the prompt that made the document, with every fact that the schematics use. Change the facts, and ask your agent.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="../docs/images/feature-circuit.svg" width="80"></td>
+    <td><b>Reuse a schematic</b></td>
+    <td>Each schematic is an SVG file beside its document: 26 schematics of 26 types, in electronics, software, mathematics and physics.</td>
+  </tr>
+</table>
+
+### The documents
+
+The documents are fictional: an agent wrote each one from its prompt. Click one to open its PDF.
 
 <table>
   <tr>
@@ -16,8 +48,6 @@ from the prompt beside it. Click one to open its PDF.
   </tr>
 </table>
 
-## The documents
-
 | Field | Document | Prompt | Schematics |
 | --- | --- | --- | --- |
 | Electronics | [Datasheet: A temperature sensor with an SPI bus](datasheet-sensor/datasheet.pdf) | [prompt.md](datasheet-sensor/prompt.md) | Block diagram, pinout, circuit, frame, timing diagram, register map |
@@ -29,7 +59,7 @@ from the prompt beside it. Click one to open its PDF.
 
 Each folder holds the prompt, the document as a PDF file and as a Markdown file, and each schematic as an SVG file.
 
-## How to write a good prompt
+## Write a good prompt
 
 - **Say what the schematic must show,** not how to draw it. The skill chooses the type and the layout.
 - **Give every fact:** names, values, pins, bits, timing. The skill does not invent one. If a fact is missing,
@@ -37,11 +67,21 @@ Each folder holds the prompt, the document as a PDF file and as a Markdown file,
 - **Say where the files go** and what the document is for.
 - **For a timing diagram, give the mode:** which edge changes the data, and which edge samples it.
 
-## About these examples
+## Good to know
 
 - The parts, the projects, the courses and their values are invented. They describe no real product.
 - Claude wrote the six documents from these prompts, with the skill, and looked at an image of each schematic.
 - The skill draws the schematics. The PDF file is the Markdown file, printed from a browser.
 - A schematic is not the same at each run: an agent can choose another layout for the same prompt.
+
+## Learn more
+
+- [The project](../README.md): what the skill draws, and how to install it
+- [The skill](../skills/tech-schematics/SKILL.md): what your agent reads first
+- [Style guide](../skills/tech-schematics/references/style-guide.md): the classes, the rules, how to write a quantity
+
+## License
+
+[MIT](../LICENSE)
 
 <p><img alt="" src="../docs/images/footer.svg" width="100%"></p>
