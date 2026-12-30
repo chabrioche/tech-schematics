@@ -2,7 +2,8 @@
 
 <h1><img alt="Tech Schematics" src="docs/images/banner.svg" width="100%"></h1>
 
-**A small skill for generating technical documentation using SVG assets.**
+**A small skill for generating technical documentation using SVG assets**
+
 :copilot:
 
 </div>
