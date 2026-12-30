@@ -1,0 +1,44 @@
+name: Wrong schematic
+description: An example, a symbol or a schematic that an agent made with the skill is wrong or badly drawn.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your help! Simple English is fine.
+        This page is public: do not share a private design, a password or private information.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Which type of schematic?
+      options:
+        - Circuit
+        - Timing diagram
+        - A symbol
+        - Another part of the skill
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Which file?
+      description: The file of the skill, or "a schematic made by my agent".
+      placeholder: skills/tech-schematics/assets/example-timing-spi.svg
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Say what you see, and add an image if you can. For a schematic made by an agent, add your request and the SVG file.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent and which model made it?
+      placeholder: OpenCode with mistral-5-flash

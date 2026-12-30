@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Non-inverting amplifier</title>
+  <desc id="ts-desc">An op-amp U1 with a divider R1, R2 in its feedback path. The voltage gain is 1 + R2/R1 = 11.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: 'STIX Two Text', 'Latin Modern Roman', 'Times New Roman', Times, 'Liberation Serif', serif; }
+    .ts-paper { fill: #ffffff; }
+    .ts-wire  { fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-dot   { fill: #000000; }
+    .ts-thin  { fill: none; stroke: #000000; stroke-width: 0.75; }
+    .ts-ref   { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #000000; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #000000; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #000000; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-text  { font-size: 14px; fill: #000000; }
+    .ts-small { font-size: 12px; fill: #000000; }
+    .ts-var   { font-style: italic; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <!-- SYMBOLS (IEC 60617): each one is drawn from its first pin, at (0,0), or from its centre.
+       Place one with <use href="#name" x="..." y="..."/>.
+       Turn one with transform="translate(x y) rotate(90)". -->
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L8,3 L0,6 Z"/>
+    </marker>
+    <!-- Resistor: pins at (0,0) and (80,0) -->
+    <g id="resistor">
+      <path class="ts-wire" d="M0,0 H20 M60,0 H80"/>
+      <rect class="ts-part" x="20" y="-8" width="40" height="16"/>
+    </g>
+    <!-- Op-amp: + input at (0,20), - input at (0,60), output at (80,40),
+         supply pins at (40,20) and (40,60) -->
+    <g id="opamp">
+      <path class="ts-part" d="M0,0 V80 L80,40 Z"/>
+      <path class="ts-thin" d="M9,20 H17 M13,16 V24 M9,60 H17"/>
+    </g>
+    <!-- Voltage source, alternating: the centre is at (0,0), the pins are at (0,-20) and (0,20) -->
+    <g id="source-ac">
+      <circle class="ts-part" r="20"/>
+      <path class="ts-thin" d="M-10,0 q5,-12 10,0 t10,0"/>
+    </g>
+    <!-- Ground: pin at (0,0) -->
+    <g id="ground">
+      <path class="ts-wire" d="M0,0 V10 M-12,10 H12 M-7,15 H7 M-2,20 H2"/>
+    </g>
+    <!-- Supply rail: pin at (0,0), the bar is above it -->
+    <g id="supply">
+      <path class="ts-wire" d="M0,0 V-20 M-10,-20 H10"/>
+    </g>
+    <!-- Junction of wires -->
+    <circle id="junction" class="ts-dot" r="3"/>
+    <!-- Terminal: an input or an output of the schematic -->
+    <circle id="terminal" class="ts-part" r="3.5"/>
+    <!-- Direction of a current: the arrow points to the right, its tip is at (0,0) -->
+    <path id="current" class="ts-dot" d="M0,0 L-10,-4 V4 Z"/>
+  </defs>
+
+  <!-- GRID: every pin and every corner of a wire is on a multiple of 20. -->
+  <rect class="ts-paper" width="640" height="380"/>
+
+  <!-- WIRES: horizontal and vertical only -->
+  <path class="ts-wire" d="M100,160 V100 H280"/>              <!-- source to the + input -->
+  <path class="ts-wire" d="M100,200 V240"/>                   <!-- source to ground -->
+  <path class="ts-wire" d="M360,120 H540"/>                   <!-- output -->
+  <path class="ts-wire" d="M280,140 H240 V240 H300"/>         <!-- - input to the divider -->
+  <path class="ts-wire" d="M380,240 H440 V120"/>              <!-- feedback -->
+  <path class="ts-wire" d="M320,140 V180"/>                   <!-- negative supply pin -->
+
+  <!-- PARTS -->
+  <use href="#source-ac" x="100" y="180"/>
+  <use href="#ground" x="100" y="240"/>
+  <use href="#opamp" x="280" y="80"/>
+  <use href="#supply" x="320" y="100"/>
+  <use href="#ground" x="320" y="180"/>
+  <use href="#resistor" x="300" y="240"/>
+  <use href="#resistor" transform="translate(240 240) rotate(90)"/>
+  <use href="#ground" x="240" y="320"/>
+
+  <!-- JUNCTIONS, TERMINALS AND CURRENTS: draw them after the wires -->
+  <use href="#junction" x="240" y="240"/>
+  <use href="#junction" x="440" y="120"/>
+  <use href="#terminal" x="540" y="120"/>
+  <use href="#current" transform="translate(402 240) rotate(180)"/>
+
+  <!-- LABELS: horizontal, and never on a line.
+       A quantity is in italics, its index is upright and lower: v<sub>in</sub>. A unit is upright. -->
+  <text class="ts-text" x="130" y="184"><tspan class="ts-var">v</tspan><tspan class="ts-sub" dy="3">in</tspan></text>
+  <text class="ts-small ts-mid" x="86" y="158">+</text>
+  <text class="ts-text ts-mid" x="540" y="104"><tspan class="ts-var">v</tspan><tspan class="ts-sub" dy="3">out</tspan></text>
+  <text class="ts-text ts-mid" x="320" y="70"><tspan class="ts-var">V</tspan><tspan class="ts-sub" dy="3">CC</tspan></text>
+  <text class="ts-text" x="352" y="92">U1</text>
+  <text class="ts-text ts-mid" x="410" y="228"><tspan class="ts-var">i</tspan></text>
+  <text class="ts-text ts-mid" x="340" y="266"><tspan class="ts-var">R</tspan><tspan class="ts-sub" dy="3">2</tspan></text>
+  <text class="ts-small ts-mid" x="340" y="284">10 k&#937;</text>
+  <text class="ts-text" x="258" y="278"><tspan class="ts-var">R</tspan><tspan class="ts-sub" dy="3">1</tspan></text>
+  <text class="ts-small" x="258" y="296">1 k&#937;</text>
+
+  <!-- EQUATION: a fraction is two texts and one thin line -->
+  <text class="ts-text" x="400" y="326"><tspan class="ts-var">A</tspan><tspan class="ts-sub" dy="3">v</tspan></text>
+  <text class="ts-text" x="424" y="326">=</text>
+  <text class="ts-text ts-mid" x="458" y="317"><tspan class="ts-var">v</tspan><tspan class="ts-sub" dy="3">out</tspan></text>
+  <path class="ts-thin" d="M442,322 H474"/>
+  <text class="ts-text ts-mid" x="458" y="336"><tspan class="ts-var">v</tspan><tspan class="ts-sub" dy="3">in</tspan></text>
+  <text class="ts-text" x="482" y="326">= 1 +</text>
+  <text class="ts-text ts-mid" x="534" y="317"><tspan class="ts-var">R</tspan><tspan class="ts-sub" dy="3">2</tspan></text>
+  <path class="ts-thin" d="M522,322 H546"/>
+  <text class="ts-text ts-mid" x="534" y="336"><tspan class="ts-var">R</tspan><tspan class="ts-sub" dy="3">1</tspan></text>
+  <text class="ts-text" x="554" y="326">= 11</text>
+</svg>

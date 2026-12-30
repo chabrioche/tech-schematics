@@ -1,0 +1,13 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Images made to look at a schematic
+*.preview.png
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/

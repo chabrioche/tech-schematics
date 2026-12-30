@@ -1,0 +1,35 @@
+name: New type
+description: A kind of schematic that the skill does not draw yet.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your help! Simple English is fine.
+        Read "Adding a type" in CONTRIBUTING.md first.
+  - type: input
+    id: type
+    attributes:
+      label: Which type?
+      placeholder: Register map
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you draw with it?
+      description: One or two real examples.
+    validations:
+      required: true
+  - type: textarea
+    id: conventions
+    attributes:
+      label: Which conventions should it follow?
+      description: A standard, the style of a kind of document, or a public example that is drawn well.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can write the reference of the type
+        - label: I can draw the example
