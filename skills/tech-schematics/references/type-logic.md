@@ -28,8 +28,22 @@ The gates follow IEC 60617-12, as the circuit symbols do: a gate is the rectangl
 | Buffer | `1` |
 | NAND, NOR, NOT | The same gate, with a `bubble` on its output |
 
-The text is at 20 from the left side of the gate and 28 from its top. A flip-flop is the symbol `dff`.
+The text is at 20 from the left side of the gate and 28 from its top.
 For a gate with more than two inputs, draw a taller rectangle of class `ts-part`, with one input every 20.
+
+The parts with a memory, and the multiplexer, have their own symbols:
+
+| Part | Symbol |
+| --- | --- |
+| A flip-flop, a register | `dff`. With a reset: `dffr`. With an enable and a reset: `dffre` |
+| A latch | `latch` |
+| A choice between two signals | `mux` |
+
+- **In a schematic of RTL, draw each register, latch and multiplexer with its symbol,** not as a box with a name.
+  The clock triangle tells a flip-flop from a latch at once.
+- **A register of several bits is one flip-flop symbol.** Write its width beside its output, as `[7:0]`.
+- **Each flip-flop has its clock wire, and its reset wire if it has a reset.** Bring them from below, on two rails.
+- **Logic that is not the subject stays a rectangle** of class `ts-part` with its function inside, as "+1".
 
 ## Rules that keep it true
 
@@ -51,6 +65,7 @@ For a gate with more than two inputs, draw a taller rectangle of class `ts-part`
 - Two wires that cross with a dot by mistake, or that join without one.
 - An input that is left without a wire.
 - Gates placed at any height: align the inputs with the wires that come to them.
+- A register drawn as a grey box with "FF" inside, or a latch drawn with a clock triangle.
 
 ## Check list
 
