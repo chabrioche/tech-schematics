@@ -44,8 +44,7 @@
 
   <!-- GRID: time goes left to right, from x=160. One clock period is 60.
        A row is 80 high. In a row, the high level is 20 above the low level.
-       An edge of a signal takes 8: it goes from 4 before its time to 4 after it.
-       An edge of the clock takes no time.
+       Every signal is ideal: an edge is vertical and takes no time.
        SPI mode 0: the clock rises at 220 + 60 k and falls at 250 + 60 k. The data change on the falling edge
        and are sampled on the rising edge. -->
   <rect class="ts-paper" x="0.5" y="0.5" width="819" height="459"/>
@@ -60,11 +59,11 @@
   <text class="ts-text ts-end" x="140" y="255">MOSI</text>
   <text class="ts-text ts-end" x="140" y="335">MISO</text>
 
-  <!-- ROW 1, a clock. High is 80, low is 100. The clock is ideal: its edges are vertical. -->
+  <!-- ROW 1, a clock. High is 80, low is 100. Its edges are vertical. -->
   <path class="ts-wire" d="M160,100 H220 V80 H250 V100 H280 V80 H310 V100 H340 V80 H370 V100 H400 V80 H430 V100 H460 V80 H490 V100 H520 V80 H550 V100 H580 V80 H610 V100 H640 V80 H670 V100 H780"/>
 
   <!-- ROW 2, a signal of one bit. High is 160, low is 180. -->
-  <path class="ts-wire" d="M160,160 L186,160 L194,180 L726,180 L734,160 L780,160"/>
+  <path class="ts-wire" d="M160,160 H190 V180 H730 V160 H780"/>
 
   <!-- ROW 3, a bus that the controller drives. High is 240. The first bit starts when CS falls,
        and each next one starts on a falling edge of the clock. -->
