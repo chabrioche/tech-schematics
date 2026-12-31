@@ -29,7 +29,7 @@ Without Python, the skill still works: follow [by-hand.md](references/by-hand.md
 | Poles and zeros in the complex plane | Pole-zero map | [type-polezero.md](references/type-polezero.md) | `assets/example-polezero-filter` |
 | The curve of a part and its operating point | Characteristic | [type-loadline.md](references/type-loadline.md) | `assets/example-loadline-diode` |
 | Signals in time: a protocol, a clock and its data | Timing diagram | [type-timing.md](references/type-timing.md) | `assets/example-timing-spi` |
-| Gates and flip-flops: a small logic function | Logic schematic | [type-logic.md](references/type-logic.md) | `assets/example-logic-full-adder` |
+| Gates, flip-flops, multiplexers: a small logic function, a piece of RTL | Logic schematic | [type-logic.md](references/type-logic.md) | `assets/example-logic-full-adder` |
 | A logic function as a table and its simplification | Truth table, Karnaugh map | [type-truth.md](references/type-truth.md) | `assets/example-truth-majority` |
 | The bits of one register, with their names | Register map | [type-register.md](references/type-register.md) | `assets/example-register-spi-ctrl` |
 | The fields of a frame or of a packet, in bytes | Frame | [type-frame.md](references/type-frame.md) | `assets/example-frame-serial` |

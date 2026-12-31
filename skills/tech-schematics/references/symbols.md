@@ -4,7 +4,7 @@ Every symbol is a definition to copy into the `<defs>` of the schematic, then to
 `assets/template.svg` has all of them. `assets/symbols.svg` shows them.
 
 The circuit symbols follow IEC 60617: a resistor is a rectangle, and a logic gate is a rectangle with its
-function inside.
+function inside. The multiplexer is the exception: it has the trapezoid that RTL schematics use.
 
 ## How to place a symbol
 
@@ -39,6 +39,10 @@ A symbol is drawn from its first pin, at (0,0), or from its centre. All its pins
 | `#gate` | Logic gate, a rectangle of 40 by 80 | inputs (0,20) and (0,60), output (40,40), from its top left corner |
 | `#bubble` | Negation of a pin | the pin that it inverts |
 | `#dff` | D flip-flop | D (0,20), clock (0,60), Q (60,20), inverted Q (60,60) |
+| `#dffr` | D flip-flop with a reset | D (0,20), clock (0,60), Q (60,20), reset (20,80) |
+| `#dffre` | D flip-flop with an enable and a reset | D (0,20), enable (0,40), clock (0,60), Q (60,20), reset (20,80) |
+| `#latch` | D latch | D (0,20), enable (0,60), Q (60,20) |
+| `#mux` | Multiplexer with two inputs | input 0 (0,20), input 1 (0,60), output (40,40), select (20,80) |
 | `#value` | One value of a bus, 60 wide | x is its start, y is the high level |
 | `#ts-arrow` | Arrow head, used by `ts-dim` | a marker, not placed with `<use>` |
 | `#ts-hatch` | Hatching, used by `ts-hatch` | a pattern, not placed with `<use>` |
@@ -179,6 +183,60 @@ A symbol is drawn from its first pin, at (0,0), or from its centre. All its pins
   <text class="ts-small" x="7" y="24">D</text>
   <text class="ts-small ts-end" x="53" y="24">Q</text>
   <text class="ts-small ts-end" x="53" y="64"><tspan text-decoration="overline">Q</tspan></text>
+</g>
+```
+
+### dffr
+
+```svg
+<!-- D flip-flop with a reset: D at (0,20), clock at (0,60), Q at (60,20), reset at (20,80) -->
+<g id="dffr">
+  <rect class="ts-part" width="60" height="80"/>
+  <path class="ts-thin" d="M0,53 L10,60 L0,67"/>
+  <text class="ts-small" x="7" y="24">D</text>
+  <text class="ts-small ts-end" x="53" y="24">Q</text>
+  <text class="ts-small ts-mid" x="20" y="74">R</text>
+</g>
+```
+
+### dffre
+
+```svg
+<!-- D flip-flop with an enable and a reset: D at (0,20), enable at (0,40), clock at (0,60), Q at (60,20),
+     reset at (20,80). It takes D on a clock edge only while the enable is 1. -->
+<g id="dffre">
+  <rect class="ts-part" width="60" height="80"/>
+  <path class="ts-thin" d="M0,53 L10,60 L0,67"/>
+  <text class="ts-small" x="7" y="24">D</text>
+  <text class="ts-small" x="7" y="44">EN</text>
+  <text class="ts-small ts-end" x="53" y="24">Q</text>
+  <text class="ts-small ts-mid" x="20" y="74">R</text>
+</g>
+```
+
+### latch
+
+```svg
+<!-- D latch: D at (0,20), enable at (0,60), Q at (60,20).
+     It has no clock triangle: Q follows D while the enable is 1, and keeps its value while it is 0. -->
+<g id="latch">
+  <rect class="ts-part" width="60" height="80"/>
+  <text class="ts-small" x="7" y="24">D</text>
+  <text class="ts-small" x="7" y="64">EN</text>
+  <text class="ts-small ts-end" x="53" y="24">Q</text>
+</g>
+```
+
+### mux
+
+```svg
+<!-- Multiplexer with two inputs: input 0 at (0,20), input 1 at (0,60), output at (40,40), select at (20,80).
+     The output is input 1 while the select is 1, and input 0 while it is 0. -->
+<g id="mux">
+  <path class="ts-part" d="M0,0 L40,20 V60 L0,80 Z"/>
+  <path class="ts-wire" d="M20,70 V80"/>
+  <text class="ts-small" x="6" y="24">0</text>
+  <text class="ts-small" x="6" y="64">1</text>
 </g>
 ```
 
