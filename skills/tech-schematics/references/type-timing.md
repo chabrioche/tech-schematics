@@ -17,8 +17,7 @@ transfer, draw the first and the last periods and cut the middle with two short 
 
 | Thing | How |
 | --- | --- |
-| The clock | It is ideal: vertical edges. `H` draws a level, `V` draws an edge. |
-| A signal of one bit | An edge takes 8: it goes from 4 before its time to 4 after it. |
+| The clock, a signal of one bit | They are ideal: an edge is vertical and takes no time. `H` draws a level, `V` draws an edge. |
 | A value of a bus | The `value` symbol for one period, or a path of the same shape for a longer value. Its name is inside. |
 | A value that does not matter | The same shape with the class `ts-hatch`. |
 | A line that nobody drives | A line at mid level, with "Hi-Z" above it once. |
@@ -67,7 +66,7 @@ transfer, draw the first and the last periods and cut the middle with two short 
 - Two signals from two devices that change at exactly the same x.
 - A guide or a reference line through a text.
 - A parameter without its two extension lines: nobody can tell what it measures.
-- Slanted edges on the clock in one diagram and vertical ones in another.
+- A slanted edge on a clock or on a signal of one bit. Signals are ideal: draw a delay as a later edge, not as a slope.
 
 ## Check list
 
